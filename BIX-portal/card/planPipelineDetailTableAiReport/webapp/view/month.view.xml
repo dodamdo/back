@@ -1,0 +1,521 @@
+<mvc:View
+    controllerName="bix.card.planPipelineDetailTableAiReport.controller.month"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    width="100%"
+    height="100%"
+    displayBlock="true"
+    busyIndicatorDelay="0"
+>
+    <table:Table
+        id="table"
+        rows="{path:'/'}"
+        class="custom-table-container custom-table-header custom-table-body custom-pl-detail-table custom-uiTable-selection custom-inherit-height"
+        selectionMode="Single"
+        selectionBehavior="RowOnly"
+        rowsUpdated=".onRowsUpdated"
+        fixedColumnCount="1"
+        busyIndicatorDelay="0"
+        visibleRowCountMode="Auto"
+        noData=" "
+    >
+        <table:extension>
+            <OverflowToolbar width="100%" height="3rem" style="Standard">
+                <Image src="./resource/icon/aipopup/aipopup_icon01.png" width="24px" height="24px"/>
+                <Text text="세부 데이터" class="table-title"/>
+                <ToolbarSpacer visible="false"/>
+                <Button text="엑셀 다운로드" class="custom-text-semibold" icon="sap-icon://excel-attachment" type="Neutral" press="onExcelDownload" visible="false" />
+                <ToolbarSeparator />
+                <Text emptyIndicatorMode="On"  text="단위 (억)" visible="false"/>
+            </OverflowToolbar>
+        </table:extension>
+
+
+            <table:layoutData>
+                <FlexItemData growFactor="1" />
+            </table:layoutData>
+
+            <table:columns>
+                <table:Column
+                    hAlign="Center"
+                    headerSpan="1"
+                    autoResizable="true"
+                    width="10rem"
+                >
+                    <Label
+                        text="조직"
+                        wrapping="true"
+                    />
+                    <table:template>
+                        <Text
+                            emptyIndicatorMode="On"
+                            text="{name}"
+                            tooltip="{name}"
+                            wrapping="false"
+                            width="100%"
+                            textAlign="Begin"
+                        />
+                    </table:template>
+                    <table:customData>
+                        <core:CustomData key="mergeKey" value="name" />
+                    </table:customData>
+                </table:Column>
+
+                <table:Column
+                    hAlign="Center"
+                    autoResizable="true"
+                    width="7rem"
+                >
+                    <Label
+                        text="Total"
+                        wrapping="true"
+                    />
+                    <table:template>
+                        <Text
+                            emptyIndicatorMode="On"
+                            text="{
+                        parts:[
+                            {path:'total_data', targetType: 'any'},
+                            {path:'type', targetType: 'any'}
+                        ],
+                        formatter: '.onFormatValue'
+                    }"
+                            tooltip="{
+                        parts:[
+                            {path:'total_data', targetType: 'any'},
+                            {value:''},
+                            {value:'tooltip'}
+                        ],
+                        formatter: '.onFormatValue'                                
+                    }"
+                            wrapping="false"
+                            width="100%"
+                            textAlign="End"
+                        />
+                    </table:template>
+                </table:Column>
+
+                <table:Column
+                    hAlign="Center"
+                    autoResizable="true"
+                    width="7rem"
+                    visible="{oColumnsVisibleModel>/m_01_data}"
+                >
+                    <Label
+                        text="1월"
+                        wrapping="true"
+                    />
+                    <table:template>
+                        <Text
+                            emptyIndicatorMode="On"
+                            text="{
+                        parts:[
+                            {path:'m_01_data', targetType: 'any'},
+                            {path:'type', targetType: 'any'}
+                        ],
+                        formatter: '.onFormatValue'
+                    }"
+                            tooltip="{
+                        parts:[
+                            {path:'m_01_data', targetType: 'any'},
+                            {value:''},
+                            {value:'tooltip'}
+                        ],
+                        formatter: '.onFormatValue'                                
+                    }"
+                            wrapping="false"
+                            width="100%"
+                            textAlign="End"
+                        />
+                    </table:template>
+                </table:Column>
+
+                <table:Column
+                    hAlign="Center"
+                    autoResizable="true"
+                    width="7rem"
+                    visible="{oColumnsVisibleModel>/m_02_data}"
+                >
+                    <Label
+                        text="2월"
+                        wrapping="true"
+                    />
+                    <table:template>
+                        <Text
+                            emptyIndicatorMode="On"
+                            text="{
+                        parts:[
+                            {path:'m_02_data', targetType: 'any'},
+                            {path:'type', targetType: 'any'}
+                        ],
+                        formatter: '.onFormatValue'
+                    }"
+                            tooltip="{
+                        parts:[
+                            {path:'m_02_data', targetType: 'any'},
+                            {value:''},
+                            {value:'tooltip'}
+                        ],
+                        formatter: '.onFormatValue'                                
+                    }"
+                            wrapping="false"
+                            width="100%"
+                            textAlign="End"
+                        />
+                    </table:template>
+                </table:Column>
+
+                <table:Column
+                    hAlign="Center"
+                    autoResizable="true"
+                    width="7rem"
+                    visible="{oColumnsVisibleModel>/m_03_data}"
+                >
+                    <Label
+                        text="3월"
+                        wrapping="true"
+                    />
+                    <table:template>
+                        <Text
+                            emptyIndicatorMode="On"
+                            text="{
+                        parts:[
+                            {path:'m_03_data', targetType: 'any'},
+                            {path:'type', targetType: 'any'}
+                        ],
+                        formatter: '.onFormatValue'
+                    }"
+                            tooltip="{
+                        parts:[
+                            {path:'m_03_data', targetType: 'any'},
+                            {value:''},
+                            {value:'tooltip'}
+                        ],
+                        formatter: '.onFormatValue'                                
+                    }"
+                            wrapping="false"
+                            width="100%"
+                            textAlign="End"
+                        />
+                    </table:template>
+                </table:Column>
+
+                <table:Column
+                    hAlign="Center"
+                    autoResizable="true"
+                    width="7rem"
+                    visible="{=${oColumnsVisibleModel>/m_04_data}}"
+                >
+                    <Label
+                        text="4월"
+                        wrapping="true"
+                    />
+                    <table:template>
+                        <Text
+                            emptyIndicatorMode="On"
+                            text="{
+                        parts:[
+                            {path:'m_04_data', targetType: 'any'},
+                            {path:'type', targetType: 'any'}
+                        ],
+                        formatter: '.onFormatValue'
+                    }"
+                            tooltip="{
+                        parts:[
+                            {path:'m_04_data', targetType: 'any'},
+                            {value:''},
+                            {value:'tooltip'}
+                        ],
+                        formatter: '.onFormatValue'                                
+                    }"
+                            wrapping="false"
+                            width="100%"
+                            textAlign="End"
+                        />
+                    </table:template>
+                </table:Column>
+
+                <table:Column
+                    hAlign="Center"
+                    autoResizable="true"
+                    width="7rem"
+                    visible="{oColumnsVisibleModel>/m_05_data}"
+                >
+                    <Label
+                        text="5월"
+                        wrapping="true"
+                    />
+                    <table:template>
+                        <Text
+                            emptyIndicatorMode="On"
+                            text="{
+                        parts:[
+                            {path:'m_05_data', targetType: 'any'},
+                            {path:'type', targetType: 'any'}
+                        ],
+                        formatter: '.onFormatValue'
+                    }"
+                            tooltip="{
+                        parts:[
+                            {path:'m_05_data', targetType: 'any'},
+                            {value:''},
+                            {value:'tooltip'}
+                        ],
+                        formatter: '.onFormatValue'                                
+                    }"
+                            wrapping="false"
+                            width="100%"
+                            textAlign="End"
+                        />
+                    </table:template>
+                </table:Column>
+
+                <table:Column
+                    hAlign="Center"
+                    autoResizable="true"
+                    width="7rem"
+                    visible="{oColumnsVisibleModel>/m_06_data}"
+                >
+                    <Label
+                        text="6월"
+                        wrapping="true"
+                    />
+                    <table:template>
+                        <Text
+                            emptyIndicatorMode="On"
+                            text="{
+                        parts:[
+                            {path:'m_06_data', targetType: 'any'},
+                            {path:'type', targetType: 'any'}
+                        ],
+                        formatter: '.onFormatValue'
+                    }"
+                            tooltip="{
+                        parts:[
+                            {path:'m_06_data', targetType: 'any'},
+                            {value:''},
+                            {value:'tooltip'}
+                        ],
+                        formatter: '.onFormatValue'                                
+                    }"
+                            wrapping="false"
+                            width="100%"
+                            textAlign="End"
+                        />
+                    </table:template>
+                </table:Column>
+
+                <table:Column
+                    hAlign="Center"
+                    autoResizable="true"
+                    width="7rem"
+                    visible="{oColumnsVisibleModel>/m_07_data}"
+                >
+                    <Label
+                        text="7월"
+                        wrapping="true"
+                    />
+                    <table:template>
+                        <Text
+                            emptyIndicatorMode="On"
+                            text="{
+                        parts:[
+                            {path:'m_07_data', targetType: 'any'},
+                            {path:'type', targetType: 'any'}
+                        ],
+                        formatter: '.onFormatValue'
+                    }"
+                            tooltip="{
+                        parts:[
+                            {path:'m_07_data', targetType: 'any'},
+                            {value:''},
+                            {value:'tooltip'}
+                        ],
+                        formatter: '.onFormatValue'                                
+                    }"
+                            wrapping="false"
+                            width="100%"
+                            textAlign="End"
+                        />
+                    </table:template>
+                </table:Column>
+
+                <table:Column
+                    hAlign="Center"
+                    autoResizable="true"
+                    width="7rem"
+                    visible="{oColumnsVisibleModel>/m_08_data}"
+                >
+                    <Label
+                        text="8월"
+                        wrapping="true"
+                    />
+                    <table:template>
+                        <Text
+                            emptyIndicatorMode="On"
+                            text="{
+                        parts:[
+                            {path:'m_08_data', targetType: 'any'},
+                            {path:'type', targetType: 'any'}
+                        ],
+                        formatter: '.onFormatValue'
+                    }"
+                            tooltip="{
+                        parts:[
+                            {path:'m_08_data', targetType: 'any'},
+                            {value:''},
+                            {value:'tooltip'}
+                        ],
+                        formatter: '.onFormatValue'                                
+                    }"
+                            wrapping="false"
+                            width="100%"
+                            textAlign="End"
+                        />
+                    </table:template>
+                </table:Column>
+
+                <table:Column
+                    hAlign="Center"
+                    autoResizable="true"
+                    width="7rem"
+                    visible="{oColumnsVisibleModel>/m_09_data}"
+                >
+                    <Label
+                        text="9월"
+                        wrapping="true"
+                    />
+                    <table:template>
+                        <Text
+                            emptyIndicatorMode="On"
+                            text="{
+                        parts:[
+                            {path:'m_09_data', targetType: 'any'},
+                            {path:'type', targetType: 'any'}
+                        ],
+                        formatter: '.onFormatValue'
+                    }"
+                            tooltip="{
+                        parts:[
+                            {path:'m_09_data', targetType: 'any'},
+                            {value:''},
+                            {value:'tooltip'}
+                        ],
+                        formatter: '.onFormatValue'                                
+                    }"
+                            wrapping="false"
+                            width="100%"
+                            textAlign="End"
+                        />
+                    </table:template>
+                </table:Column>
+
+                <table:Column
+                    hAlign="Center"
+                    autoResizable="true"
+                    width="7rem"
+                    visible="{oColumnsVisibleModel>/m_10_data}"
+                >
+                    <Label
+                        text="10월"
+                        wrapping="true"
+                    />
+                    <table:template>
+                        <Text
+                            emptyIndicatorMode="On"
+                            text="{
+                        parts:[
+                            {path:'m_10_data', targetType: 'any'},
+                            {path:'type', targetType: 'any'}
+                        ],
+                        formatter: '.onFormatValue'
+                    }"
+                            tooltip="{
+                        parts:[
+                            {path:'m_10_data', targetType: 'any'},
+                            {value:''},
+                            {value:'tooltip'}
+                        ],
+                        formatter: '.onFormatValue'                                
+                    }"
+                            wrapping="false"
+                            width="100%"
+                            textAlign="End"
+                        />
+                    </table:template>
+                </table:Column>
+
+                <table:Column
+                    hAlign="Center"
+                    autoResizable="true"
+                    width="7rem"
+                    visible="{oColumnsVisibleModel>/m_11_data}"
+                >
+                    <Label
+                        text="11월"
+                        wrapping="true"
+                    />
+                    <table:template>
+                        <Text
+                            emptyIndicatorMode="On"
+                            text="{
+                        parts:[
+                            {path:'m_11_data', targetType: 'any'},
+                            {path:'type', targetType: 'any'}
+                        ],
+                        formatter: '.onFormatValue'
+                    }"
+                            tooltip="{
+                        parts:[
+                            {path:'m_11_data', targetType: 'any'},
+                            {value:''},
+                            {value:'tooltip'}
+                        ],
+                        formatter: '.onFormatValue'                                
+                    }"
+                            wrapping="false"
+                            width="100%"
+                            textAlign="End"
+                        />
+                    </table:template>
+                </table:Column>
+
+                <table:Column
+                    hAlign="Center"
+                    autoResizable="true"
+                    width="7rem"
+                    visible="{oColumnsVisibleModel>/m_12_data}"
+                >
+                    <Label
+                        text="12월"
+                        wrapping="true"
+                    />
+                    <table:template>
+                        <Text
+                            emptyIndicatorMode="On"
+                            text="{
+                        parts:[
+                            {path:'m_12_data', targetType: 'any'},
+                            {path:'type', targetType: 'any'}
+                        ],
+                        formatter: '.onFormatValue'
+                    }"
+                            tooltip="{
+                        parts:[
+                            {path:'m_12_data', targetType: 'any'},
+                            {value:''},
+                            {value:'tooltip'}
+                        ],
+                        formatter: '.onFormatValue'                                
+                    }"
+                            wrapping="false"
+                            width="100%"
+                            textAlign="End"
+                        />
+                    </table:template>
+                </table:Column>
+            </table:columns>
+    </table:Table>
+</mvc:View>

@@ -1,0 +1,272 @@
+<mvc:View controllerName="bix.card.plUiTable.Main"
+    xmlns:tnt="sap.tnt"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    width="100%"
+    height="100%"
+    displayBlock="true"
+>
+     <table:Table
+        id="table"
+        class="custom-table-container custom-table-header custom-table-body custom-pl-table custom-table-first-emphasis custom-uiTable-selection custom-inherit-height" 
+        selectionMode="Single" 
+        selectionBehavior="RowOnly" 
+        rowSelectionChange=".onRowSelectionChange"
+        enableColumnReordering="false"
+        fixedColumnCount="1"
+        busyIndicatorDelay="0"
+        noData=" "
+        alternateRowColors= "true">
+
+        <table:extension>
+            <OverflowToolbar width="100%" height="2rem" style="Standard" class="custom-pl-table-bar">
+                <Title text="PL"/>
+                <ToolbarSpacer />
+                <Text text="단위 (억)"/>
+            </OverflowToolbar>
+            <SegmentedButton selectedKey="{tableColumnSet>/PL_Column}" class="custom-segment-btn-intable" width="100%">
+                <items>
+                    <SegmentedButtonItem text="실적" key="valueGap"/>
+                    <SegmentedButtonItem text="진척도" key="progressGap"/>
+                </items>
+            </SegmentedButton>
+        </table:extension>
+        
+        <table:rowMode>
+            <rowmodes:Fixed rowCount="8" />
+        </table:rowMode>
+
+        <table:columns>
+            <table:Column hAlign="Center" width="6rem" resizable="false" name="type" >
+                <Label text="구분" wrapping="true"/>
+                <table:template>
+                    <Text text="{pl>type}" wrapping="false" width="100%" textAlign="Begin"
+                        emptyIndicatorMode="On" />
+                    
+                </table:template>
+                <table:customData>
+                    <core:CustomData key="mergeKey" value="type" />
+                </table:customData>
+            </table:Column>
+
+            <table:Column hAlign="Center" width="auto" resizable="false" >
+                <Label text="연간 목표"/>
+                <table:template>
+                    <Text text="{
+                            parts: [
+                                {path: 'pl>type', targetType: 'any' },
+                                {path: 'pl>target_curr_y_value', targetType: 'any' },
+                                {value:''},
+                                {value:'target'}
+                            ],
+                            formatter: '.onFormatPerformance'
+                        }" 
+                        tooltip="{parts: [
+                                {path: 'pl>type', targetType: 'any' },
+                                {path: 'pl>target_curr_y_value', targetType: 'any' },
+                                {value:''},
+                                {value:'targetTooltip'}
+                            ],
+                            formatter: '.onFormatPerformance'}"
+                        wrapping="false" width="100%" textAlign="End" emptyIndicatorMode="On">
+                        <customData>
+                            <core:CustomData key="kpi" value="{= !${pl>kpi} ? 'hide':'show'}" writeToDom="true"/>
+                        </customData>
+                    </Text>
+                </table:template>
+            </table:Column>
+
+            <table:Column hAlign="Center" width="auto" resizable="false" visible="{= ${tableColumnSet>/PL_Column} === 'valueGap'}">
+                <Label text="당월 누계" wrapping="true" textAlign="Center" width="100%"/>
+                <table:template>
+                    <Text text="{
+                        parts: [
+                            {path: 'pl>type', targetType: 'any' },
+                            {path: 'pl>actual_curr_ym_value', targetType: 'any' }
+                        ],
+                        formatter: '.onFormatPerformance'
+                    }" 
+                    tooltip="{parts: [
+                            {path: 'pl>type', targetType: 'any' },
+                            {path: 'pl>actual_curr_ym_value', targetType: 'any' },
+                            {value:''},
+                            {value:'tooltip'}
+                        ],
+                        formatter: '.onFormatPerformance'}"
+                    wrapping="false" width="100%" textAlign="End"  emptyIndicatorMode="On">
+                        <customData>
+                            <core:CustomData key="kpi" value="{= !${pl>kpi} ? 'hide':'show'}" writeToDom="true"/>
+                        </customData>
+                    </Text>
+                </table:template><!--{= ${tableColumnSet>/PL_Column} === 'valueGap' ? 'End' : 'Center'}-->
+            </table:Column>
+
+            <table:Column hAlign="Center" width="auto" resizable="false" visible="{= ${tableColumnSet>/PL_Column} === 'valueGap'}">
+                <Label text="전년 동기"/>
+                <table:template>
+                    <Text
+                    text="{
+                        parts: [
+                            {path: 'pl>type', targetType: 'any' },
+                            {path: 'pl>actual_last_ym_value', targetType: 'any'}
+                        ],
+                        formatter: '.onFormatPerformance'
+                    }"
+                    tooltip="{parts: [
+                            {path: 'pl>type', targetType: 'any' },
+                            {path: 'pl>actual_last_ym_value', targetType: 'any' },
+                            {value:''},
+                            {value:'tooltip'}
+                        ],
+                        formatter: '.onFormatPerformance'}"
+                    wrapping="false" width="100%" textAlign="End" emptyIndicatorMode="On">
+                        <customData>
+                            <core:CustomData key="kpi" value="{= !${pl>kpi} ? 'hide':'show'}" writeToDom="true"/>
+                        </customData>
+                    </Text>
+                </table:template>
+            </table:Column>
+
+            <table:Column hAlign="Center" width="auto" resizable="false" visible="{= ${tableColumnSet>/PL_Column} === 'valueGap'}">
+                <Label text="GAP"/>
+                <table:template>
+                    <tnt:InfoLabel text="{
+                        parts: [
+                            {path: 'pl>type', targetType: 'any' },
+                            {path: 'pl>actual_curr_ym_value', targetType: 'any' },
+                            {path: 'pl>actual_last_ym_value', targetType: 'any' },
+                            {value: 'infoLabel'}
+                        ],
+                        formatter: '.onFormatPerformance'
+                    }" 
+                    tooltip="{parts: [
+                            {path: 'pl>type', targetType: 'any' },
+                            {path: 'pl>actual_curr_ym_value', targetType: 'any' },
+                            {path: 'pl>actual_last_ym_value', targetType: 'any' },
+                            {value:'tooltip'}
+                        ],
+                        formatter: '.onFormatPerformance'}"
+                    colorScheme="{
+                        parts: [
+                            {path: 'pl>actual_curr_ym_value', targetType: 'any' },
+                            {path: 'pl>actual_last_ym_value', targetType: 'any' },
+                            {value: ''}
+                        ],
+                        formatter: '.onFormatInfoLabel'}"
+                    icon="{
+                        parts: [
+                            {path: 'pl>actual_curr_ym_value', targetType: 'any' },
+                            {path: 'pl>actual_last_ym_value', targetType: 'any' },
+                            {value: 'icon'}
+                        ],
+                        formatter: '.onFormatInfoLabel'}"
+                    class="custom-pl-cell-color"
+                    width="100%">
+                        <tnt:customData>
+                            <core:CustomData key="kpi" value="{= !${pl>kpi} ? 'hide':'show'}" writeToDom="true"/>
+                        </tnt:customData>
+                    </tnt:InfoLabel>
+                </table:template>
+            </table:Column>
+            
+            <table:Column hAlign="Center" width="auto" resizable="false" visible="{= ${tableColumnSet>/PL_Column} === 'progressGap'}">
+                <Label text="당월 누계" wrapping="true"/>
+                <table:template>
+                    <Text text="{
+                        parts: [
+                            {value:'percent'},
+                            {path: 'pl>actual_curr_ym_rate', targetType: 'any' },
+                            {value:''},
+                            {value:''}
+                        ],
+                        formatter: '.onFormatPerformance'}"
+                        tooltip="{
+                            parts: [
+                                {value:'percent'},
+                                {path: 'pl>actual_curr_ym_rate', targetType: 'any' },
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatPerformance'}"
+                        wrapping="false" width="100%" textAlign="End" emptyIndicatorMode="On">
+                        <customData>
+                            <core:CustomData key="kpi" value="{= !${pl>kpi} ? 'hide':'show'}" writeToDom="true"/>
+                        </customData>
+                    </Text>
+                </table:template>
+            </table:Column>
+
+            <table:Column hAlign="Center" width="auto" headerSpan="1" resizable="false" visible="{= ${tableColumnSet>/PL_Column} === 'progressGap'}">
+                <Label text="전년 동기"/>
+                <table:template>
+                    <Text text="{
+                        parts: [
+                            {value:'percent'},
+                            {path: 'pl>actual_last_ym_rate', targetType: 'any' },
+                            {value:''},
+                            {value:''}
+                        ],
+                        formatter: '.onFormatPerformance'}"
+                        tooltip="{
+                            parts: [
+                                {value:'percent'},
+                                {path: 'pl>actual_last_ym_rate', targetType: 'any' },
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatPerformance'}"
+                    wrapping="false" width="100%" textAlign="End" emptyIndicatorMode="On">
+                        <customData>
+                            <core:CustomData key="kpi" value="{= !${pl>kpi} ? 'hide':'show'}" writeToDom="true"/>
+                        </customData>
+                    </Text>
+                </table:template>
+            </table:Column>
+
+            <table:Column hAlign="Center" width="auto" resizable="false"  visible="{= ${tableColumnSet>/PL_Column} === 'progressGap'}">
+                <Label text="GAP"/>
+                <table:template>
+                    <tnt:InfoLabel text="{
+                        parts: [
+                            {value:'percent'},
+                            {path: 'pl>actual_curr_ym_rate', targetType: 'any' },
+                            {path: 'pl>actual_last_ym_rate', targetType: 'any' },
+                            {value:'infoLabel'}
+                        ],
+                        formatter: '.onFormatPerformance'}"
+                        tooltip="{
+                            parts: [
+                                {value:'percent'},
+                                {path: 'pl>actual_curr_ym_rate', targetType: 'any' },
+                                {path: 'pl>actual_last_ym_rate', targetType: 'any' },
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatPerformance'}"
+                        colorScheme="{
+                            parts: [
+                                {path: 'pl>actual_curr_ym_rate', targetType: 'any' },
+                                {path: 'pl>actual_last_ym_rate', targetType: 'any' },
+                                {value: ''}
+                            ],
+                            formatter: '.onFormatInfoLabel'}"
+                        icon="{
+                            parts: [
+                                {path: 'pl>actual_curr_ym_rate', targetType: 'any' },
+                                {path: 'pl>actual_last_ym_rate', targetType: 'any' },
+                                {value: 'icon'}
+                            ],
+                            formatter: '.onFormatInfoLabel'}"
+                        class="custom-pl-cell-color"
+                        width="100%">
+                        <tnt:customData>
+                            <core:CustomData key="kpi" value="{= !${pl>kpi} ? 'hide':'show'}" writeToDom="true"/>
+                        </tnt:customData>
+                    </tnt:InfoLabel>
+                </table:template>
+            </table:Column>
+        </table:columns>
+    </table:Table>
+</mvc:View>

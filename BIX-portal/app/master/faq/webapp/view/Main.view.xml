@@ -1,0 +1,78 @@
+<mvc:View controllerName="bix.master.faq.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:unified="sap.ui.unified"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    xmlns:f="sap.f"
+    busyIndicatorDelay="0"
+    width="100%"
+    height="100%"
+    displayBlock="true">
+    <Page class="sapUiContentPadding" showHeader="false">
+        <content>
+            <form:SimpleForm editable="true" class="custom-search-container">
+                <form:content>
+                    <HBox gap="50px">
+                        <Title text="문의 관리" class="custom-mg-title">
+                        </Title>
+                        <HeaderContainer id="toggleContainer" showDividers="false" width="100%"
+                            class="depth-container">
+                            <ToggleButton press="onTogglePress" class="custom-depth-btn custom-mg"
+                                text="FAQ" />
+                            <ToggleButton press="onTogglePress" class="custom-depth-btn custom-mg"
+                                text="문의 하기" />
+                        </HeaderContainer>
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M12 S12" />
+                        </layoutData>
+                    </HBox>
+                    <HBox class="custom-search-field-box" alignItems="Center">
+                        <Label text="{= ${visibleModel>/label} === 'FAQ' ? '카테고리' : '문의 유형' }" labelFor="category" />
+                        <Select id="category"  width="100%" selectedKey="{searchModel>/selectedKey}"
+                            forceSelection="false"
+                            class="custom-mg-select">
+                        </Select>
+                        <layoutData>
+                            <layout:GridData span="XL3 L3 M3 S12" />
+                        </layoutData>
+                    </HBox>
+                    <HBox class="custom-search-field-box" alignItems="Center">
+                        <Label text="제목" labelFor="searchTitle" />
+                        <Input id="searchTitle"
+                            width="100%"
+                            value="{searchModel>/title}"
+                            fieldGroupIds="Search"
+                            placeholder="제목을 입력해주세요." />
+                        <layoutData>
+                            <layout:GridData span="XL3 L3 M3 S12" />
+                        </layoutData>
+                    </HBox>
+
+                    <HBox width="100%" justifyContent="End" class="custom-search-btn-container">
+                        <Button text="초기화" press=".onSearch($event,'refresh')"
+                            class="custom-mg-small-btn" icon="sap-icon://refresh" />
+                        <Button text="검색" type="Accept" press=".onSearch($event,'search')"
+                            class="custom-mg-small-btn" icon="sap-icon://search" />
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M12 S12" />
+                        </layoutData>
+                    </HBox>
+                </form:content>
+            </form:SimpleForm>
+
+            <Panel width="100%" height="calc(100% - 13rem)" class="sapUiSmallMarginTop">
+                <mvc:XMLView id="FaqMain" viewName="bix.master.faq.view.FaqMain"
+                    async="true" width="100%" height="100%"
+                    visible="{= ${visibleModel>/table} === 'FaqMain'}"
+                />
+                <mvc:XMLView id="InquiryMain" viewName="bix.master.faq.view.InquiryMain"
+                    async="true" width="100%" height="100%"
+                    visible="{= ${visibleModel>/table} === 'InquiryMain'}" />
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>

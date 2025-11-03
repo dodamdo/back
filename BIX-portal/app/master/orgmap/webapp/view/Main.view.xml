@@ -1,0 +1,417 @@
+<mvc:View controllerName="bix.master.orgmap.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    xmlns:mdc="sap.ui.mdc"     
+    busyIndicatorDelay="0" 
+    displayBlock="true"
+    width="100%"
+    height="100%" >
+    <Page class="sapUiContentPadding" showHeader="false">
+        <content>
+            <FlexBox width="100%" height="100%" fitContainer="true" direction="Column" >
+                <form:SimpleForm editable="true" class="custom-search-container">
+                    <form:content>
+                        <Title text="조직 변경 관리" class="custom-mg-title">
+                            <layoutData>
+                                <layout:GridData span="XL12 L12 M12 S12" />
+                            </layoutData>
+                        </Title>
+
+                        <HBox class="custom-search-field-box" alignItems="Center">
+                            <Label text="조직명" wrapping="false" />
+                            <Input
+                                value="{searchModel>/name}"
+                                fieldGroupIds="Search"/>
+                            <layoutData>
+                                <layout:GridData span="XL3 L3 M3 S12" />
+                            </layoutData>
+                        </HBox>
+                        
+                        <HBox class="custom-search-field-box" alignItems="Center">
+                            <Label text="코스트센터" wrapping="false" />
+                            <Input
+                                value="{searchModel>/ccorg_cd}"
+                                fieldGroupIds="Search"/>
+                            <layoutData>
+                                <layout:GridData span="XL3 L3 M3 S12" />
+                            </layoutData>
+                        </HBox>
+
+                        <HBox id="verBox" visible="false" class="custom-search-field-box" alignItems="Center" >
+                            <Label text="버전" wrapping="false" />
+                            <Select 
+                                selectedKey="{searchModel>/ver}"
+                                class="custom-mg-select"
+                                width="100%"
+                                items="{verModel>/}">
+                                <core:Item key="{verModel>ver}" text="{verModel>ver}" />
+                            </Select>
+                            <layoutData>
+                                <layout:GridData span="XL3 L3 M3 S12" />
+                            </layoutData>
+                        </HBox>
+
+                        <HBox justifyContent="End" class="custom-search-btn-container">
+                            <Button text="연결 데이터 전체 삭제" press=".onDeleteAll" class="custom-mg-small-btn"  visible="false"/>
+                            <Button text="초기화" press=".onSearchReset" class="custom-mg-small-btn" icon="sap-icon://refresh"/>
+                            <Button id="searchButton" text="검색" type="Accept" press=".onSearch($event,'search')" class="custom-mg-small-btn" icon="sap-icon://search"/>
+                            <layoutData>
+                                <layout:GridData span="XL12 L12 M12 S12" />
+                            </layoutData>
+                        </HBox>
+                    </form:content>
+                </form:SimpleForm>
+                <layout:ResponsiveSplitter id="splitter" defaultPane="splitPane1" height="calc(100% - 2.0rem)" class ="sapUiSmallMarginTop">
+                    <layout:PaneContainer>
+                        <layout:SplitPane id="splitPane1">
+                            <layout:layoutData>
+                                <layout:SplitterLayoutData size="520px" resizable="false" />
+                            </layout:layoutData>
+                        <Panel width="100%" height="100%">
+                            <table:TreeTable
+                                id="treeTable"
+                                rowActionCount="1"
+                                selectionMode="None"
+                                enableColumnReordering="false"
+                                
+                                class="custom-mg-uiTable custom-table-rounding-border"
+                                rows="{ 
+                                    path: 'treeModel>/',
+                                    parameters: {
+                                        $count: true,
+                                        arrayNames: ['children'],
+                                        numberOfExpandedLevels: 6
+                                    }
+                                }"
+                                noData="데이터가 없습니다."
+                                busyIndicatorDelay="0">
+                                <table:rowMode>
+                                    <rowmodes:Auto />
+                                </table:rowMode>
+                                <table:extension>
+                                    <OverflowToolbar width="100%" height="3rem" style="Clear" >
+                                        <Title id="originOrgTitle" visible="{= ${searchModel>/orgType} === 'origin' }" class="custom-text-medium"/>
+                                        <Title id="closeOrgTitle" visible="{= ${searchModel>/orgType} === 'close' }" class="custom-text-medium"/>
+                                        <ToolbarSpacer />
+                                        <SegmentedButton id="orgTypeSegmentedButton" selectionChange=".onOrgTypeSelectionChange" class="custom-segment-btn" >
+                                            <items>
+                                                <SegmentedButtonItem key="origin" text="구조직" tooltip="실적" />
+                                                <SegmentedButtonItem key="close" text="폐쇄조직" tooltip="계획" />
+                                            </items>
+                                            <layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+                                        </SegmentedButton>
+                                    </OverflowToolbar>
+                                </table:extension>
+
+                                <table:rowSettingsTemplate>
+                                    <table:RowSettings 
+                                        highlight="{= %{treeModel>conversion_target} ? 'Error' : 'None' }"/>
+                                </table:rowSettingsTemplate>
+
+                                <table:rowActionTemplate>
+                                    <table:RowAction>
+                                        <!-- <table:RowActionItem type="Custom" icon="sap-icon://edit" press=".onCustomerTableButton($event,'Update')" /> -->
+                                        <table:RowActionItem type="Navigation" press=".onNavDetail"></table:RowActionItem>
+                                    </table:RowAction>
+                                </table:rowActionTemplate>
+
+                                <table:columns>
+                                    <table:Column width="100%" visible="{= ${searchModel>/orgType} === 'origin'}">
+                                        <Label
+                                            text="조직명"
+                                            textAlign="Center"
+                                            width="100%"
+                                            wrapping="false" 
+                                        />
+                                        <table:template>
+                                            <Text
+                                                text="{treeModel>name}"
+                                                tooltip="{treeModel>name}"
+                                                wrapping="false"
+                                            />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column width="8rem">
+                                        <Label
+                                            text="코스트센터 코드"
+                                            textAlign="Center"
+                                            width="100%"
+                                            wrapping="false" 
+                                        />
+                                        <table:template>
+                                            <Text
+                                                text="{treeModel>ccorg_cd}"
+                                                tooltip="{treeModel>ccorg_cd}"
+                                                textAlign="Center"
+                                                width="100%"
+                                                wrapping="false"
+                                            />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column visible="{= ${searchModel>/orgType} === 'close'}" width="100%">
+                                        <Label
+                                            text="Source"
+                                            textAlign="Center"
+                                            width="100%"
+                                            wrapping="false" 
+                                        />
+                                        <table:template>
+                                            <Text
+                                                text="{
+                                                    path: 'treeModel>source',
+                                                    targetType: 'any',
+                                                    formatter: '.onSourceFormatter'
+                                                }"
+                                                tooltip="{
+                                                    path: 'treeModel>source',
+                                                    targetType: 'any',
+                                                    formatter: '.onSourceFormatter'
+                                                }"
+                                                textAlign="Center"
+                                                width="100%"
+                                                wrapping="false"
+                                            />
+                                        </table:template>
+                                    </table:Column>                           
+                                </table:columns>
+                            </table:TreeTable>
+                        </Panel>
+                        </layout:SplitPane>
+
+                        <layout:SplitPane id="splitPane2">
+                            <layout:layoutData>
+                                <layout:SplitterLayoutData size="auto"  />
+                            </layout:layoutData>
+                        <Panel width="100%" height="100%">
+                            <table:Table id="updatedOrgTable"
+                                selectionMode="{= ${uiModel>/edit} ? 'MultiToggle' : 'None' }"
+                                rowSelectionChange="onUpdatedOrgTableSelect"
+                                enableColumnReordering="false"
+                                class="custom-mg-uiTable custom-selection-uiTable custom-table-rounding-border" 
+                                rowActionCount="1" selectionBehavior="Row" busyIndicatorDelay="0"
+                                noData="{= ${convertTableModel>/name} ? '데이터가 없습니다.'  :'기존조직을 선택해주세요.'} ">
+                                <table:rowMode>
+                                    <rowmodes:Auto />
+                                </table:rowMode>
+                                <table:extension>
+                                    <OverflowToolbar width="100%" height="3rem" style="Clear" >
+                                        <Title id="updateOrgCount" text="{= ${$count} ? '총 ' + ${$count} + ' 개' : '총 0개'}" class="custom-text-medium"/>  
+                                        <Title id="updateOrgTitle" text="{= ${treeModel>name} ? '(' + ${treeModel>name} + ')' : (${treeModel>ccorg_cd} ? '(' + ${treeModel>ccorg_cd} + ')' : '') }" class="custom-text-medium sapUiTinyMarginBegin"/>  
+                                        <ToolbarSpacer />
+                                        <Button id="addOrg" icon="sap-icon://add" visible="{= ${uiModel>/edit}  }" text="행추가" press="onUpdateOrgTableButton($event,'Create')" class="custom-mg-small-btn" />
+                                        <Button id="deleteOrg" icon="sap-icon://less" visible="{= ${uiModel>/edit}}" text="행삭제" enabled="false" press="onUpdateOrgTableButton($event,'Delete')" class="custom-mg-small-btn" />
+                                    </OverflowToolbar>
+                                </table:extension>
+
+                                <table:columns>
+                                    <table:Column hAlign="Center" width="10rem" autoResizable="true">
+                                        <Label text="기존조직코드" wrapping="false" />
+                                        <table:template>
+                                            <Text text="{path: 'origin_ccorg_cd', targetType: 'any'}" wrapping="false" width="100%" textAlign="Center"/>
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column hAlign="Center" width="10rem" autoResizable="true">
+                                        <Label text="개편조직코드" wrapping="false" required="{uiModel>/edit}" />
+                                        <table:template>
+                                            <mdc:Field width="100%" editMode="{= ${uiModel>/edit} ? 'Editable' : 'Display'}">
+                                                <mdc:contentEdit>
+                                                    <Input value="{convert_ccorg_cd}"
+                                                        showClearIcon="true" startSuggestion="0"
+                                                        showValueHelp="true" valueHelpRequest=".onOrgSelectDialogOpen" 
+                                                        showSuggestion="true" suggestionItemSelected=".onSuggestionItemSelected($event,'convert_ccorg_cd')"
+                                                        change=".onInputChange($event,'convert_ccorg_cd')" valueStateText="입력한 조직이 존재하지 않습니다."
+                                                        fieldGroupIds="Input" valueLiveUpdate="true"
+                                                        suggestionItems="{ 
+                                                            path: 'convertOrgModel>/', 
+                                                            sorter: { path: 'org_name' }, 
+                                                            length: 2000,
+                                                            templateShareable: true
+                                                        }" >
+                                                        <suggestionItems>
+                                                            <core:ListItem key="{convertOrgModel>org_ccorg_cd}" 
+                                                                text="{convertOrgModel>org_name}" 
+                                                                additionalText="{convertOrgModel>org_ccorg_cd}" />
+                                                        </suggestionItems>
+                                                    </Input>                                            
+                                                </mdc:contentEdit>
+                                                <mdc:contentDisplay>
+                                                    <Text text="{path: 'convert_ccorg_cd', targetType: 'any'}" 
+                                                        wrapping="false" width="100%" textAlign="Center" />
+                                                </mdc:contentDisplay>
+                                            </mdc:Field>
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column hAlign="Center" width="10rem" autoResizable="true">
+                                        <Label text="개편조직 명" wrapping="false" />
+                                        <table:template>
+                                            <Text text="{convert_org_name}" emptyIndicatorMode="On"
+                                                wrapping="false" width="100%" textAlign="{= ${convert_org_name} ? 'Begin' : 'Center' }" />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column hAlign="Center" width="8rem" autoResizable="true">
+                                        <Label text="타입" wrapping="false" />
+                                        <table:template>
+                                            <mdc:Field width="100%" editMode="{= ${uiModel>/edit} ? 'Editable' : 'Display'}">
+                                                <mdc:contentEdit>
+                                                    <Select 
+                                                        selectedKey="{convert_tp}"
+                                                        forceSelection="false"
+                                                        change=".onTypeSelectChange"
+                                                        width="100%"
+                                                        items="{ path: 'typeModel>/', templateShareable: true }">
+                                                        <core:Item key="{typeModel>key}" text="{typeModel>value}" />
+                                                    </Select>
+                                                </mdc:contentEdit>
+                                                <mdc:contentDisplay>
+                                                    <Text text="{path: 'convert_tp', formatter: '.onFormatType'}" 
+                                                        wrapping="false" width="100%" textAlign="Center" />
+                                                </mdc:contentDisplay>
+                                            </mdc:Field>
+                                        </table:template>
+                                    </table:Column>
+                                    
+                                    <table:Column hAlign="Center" width="15rem" autoResizable="true">
+                                        <Label text="중계정코드" wrapping="false" required="{uiModel>/edit}"/>
+                                        <table:template>
+                                            <mdc:Field width="100%" editMode="{= ${uiModel>/edit} ? 'Editable' : 'Display'}">
+                                                <mdc:contentEdit>
+                                                    <Input value="{commitment_item} ({= ${commitment_item_description} || '-' })" 
+                                                        editable="{= %{convert_tp} === 'labor' || %{convert_tp} === 'invest' || %{convert_tp} === 'all' ? false : true}"
+                                                        showClearIcon="true" startSuggestion="0" 
+                                                        showSuggestion="true" suggestionItemSelected=".onSuggestionItemSelected($event,'commitment_item')"
+                                                        change=".onInputChange($event,'commitment_item')" valueStateText="입력한 계정이 존재하지 않습니다."
+                                                        fieldGroupIds="Input,commitment_item" valueLiveUpdate="true"
+                                                        suggestionItems="{ 
+                                                            path: 'itemModel>/', 
+                                                            filters: {
+                                                                filters: [
+                                                                    { path: 'commitment_item', operator: 'NE', value1: 'C701101' },
+                                                                    { path: 'commitment_item', operator: 'NE', value1: 'C713101' }
+                                                                ],
+                                                                and: true
+                                                            },
+                                                            length: 2000,
+                                                            templateShareable: true
+                                                        }" >
+                                                        <suggestionItems>
+                                                            <core:ListItem key="{itemModel>commitment_item}" 
+                                                                text="{itemModel>description}" 
+                                                                additionalText="{itemModel>commitment_item}" />
+                                                        </suggestionItems>
+                                                    </Input>
+                                                </mdc:contentEdit>
+                                                <mdc:contentDisplay>
+                                                    <Text text="{commitment_item} ({= ${commitment_item_description} || '-' })" 
+                                                        wrapping="false" width="100%" textAlign="Center" />
+                                                </mdc:contentDisplay>
+                                            </mdc:Field>
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column hAlign="Center" width="8rem" autoResizable="true">
+                                        <Label text="비율(%)" wrapping="false" required="{uiModel>/edit}"/>
+                                        <table:template>    
+                                            <mdc:Field width="100%" editMode="{= ${uiModel>/edit} ? 'Editable' : 'Display'}">
+                                                <mdc:contentEdit>
+                                                    <Input 
+                                                        id="ratioInput"
+                                                        value="{
+                                                            path: 'ratio_int',
+                                                            type: 'sap.ui.model.type.Integer',
+                                                            constraints: { 
+                                                                minimum: 1,
+                                                                maximum: 100
+                                                            }
+                                                        }" 
+                                                        type="Number"
+                                                        liveChange=".onRatioLiveChange" 
+                                                        fieldWidth="100%"
+                                                        fieldGroupIds="Input,Ratio"
+                                                        valueState="{
+                                                            parts: [
+                                                                {path: 'commitment_item', targetType: 'any'},
+                                                                {path: 'ratio_int', targetType: 'any'}
+                                                            ],
+                                                            targetType: 'any', 
+                                                            formatter: '.onFormatRatioValueState'
+                                                        }"/>
+                                                </mdc:contentEdit>
+                                                <mdc:contentDisplay>
+                                                    <ObjectNumber number="{ratio_int}" textAlign="End" unit="%" />
+                                                </mdc:contentDisplay>
+                                            </mdc:Field>
+                                        </table:template>
+                                    </table:Column>
+                                </table:columns>
+                            </table:Table>
+                        </Panel>
+                            
+                        </layout:SplitPane>
+                    </layout:PaneContainer>
+				
+				<layout:layoutData>
+					<FlexItemData growFactor="1"></FlexItemData>
+				</layout:layoutData>
+			</layout:ResponsiveSplitter>
+            </FlexBox>
+        </content>
+
+        <footer >
+            <OverflowToolbar
+                style="Clear"
+                class="custom-mg-footer sapUiTinyMargin"
+            >
+                <ToolbarSpacer />
+
+                <Button
+                    type="Accept"
+                    class="custom-mg-btn"
+                    icon="sap-icon://edit"
+                    text="수정"
+                    tooltip="수정"                    
+                    press=".onFooterButton($event,'Edit')"
+                    visible="{= !${uiModel>/edit}}"
+                >
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+                <Button
+                    type="Accept"
+                    class="custom-mg-btn"
+                    icon="sap-icon://save"
+                    text="저장"
+                    tooltip="저장"                    
+                    press=".onFooterButton($event,'Save')"
+                    visible="{= ${uiModel>/edit}}"
+                >
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+                <Button
+                    class="custom-mg-btn"
+                    icon="sap-icon://cancel"
+                    text="취소"
+                    tooltip="취소"                    
+                    press=".onFooterButton($event,'Cancel')"
+                    visible="{=${uiModel>/edit} }"
+                >
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

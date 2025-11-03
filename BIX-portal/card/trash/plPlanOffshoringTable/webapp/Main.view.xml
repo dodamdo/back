@@ -1,0 +1,132 @@
+<mvc:View
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    width="100%"
+    displayBlock="true"
+    controllerName="bix.card.plPlanOffshoringTable.Main"
+    
+>
+
+    <Panel
+        expandable="false"
+        expanded="true"
+        width="auto"
+        height="100%"
+        class="sapUiNoContentPadding"
+    >
+        
+        <content>
+            <VBox width="100%" height="100%">
+                <OverflowToolbar
+                    width="100%"
+                    height="2.6rem"
+                    class="custom-overflow-toolbar"                    
+                >
+                    <Title id="tempMessage" text="※ 개발 보류" />
+                
+                    <ToolbarSpacer />
+                    <SegmentedButton 
+                        items="{conditionSelect>/}"                        
+                        class="custom-detail-select-btn" 
+                        width="30%" 
+                        selectionChange=".onChange">
+                        <items>
+                            <SegmentedButtonItem key="{conditionSelect>key}" text="{conditionSelect>value}"/>
+                        </items>
+                    </SegmentedButton>
+                    
+                        <!-- <Button text="상세보기" press="" type="Transparent" class="customTableButton"/> -->
+                </OverflowToolbar>
+
+
+                <VBox id="planSaleMarginBox1" busyIndicatorDelay="0" visible="{=${uiModel>/tableKind} === 'org'}" class="custom-vbox-wrap-table" height="100%">
+                    <table:Table
+                        id="plPlanOffshoringTable"
+                        class="custom-table-container custom-table-header custom-table-body custom-pl-detail-table custom-uiTable-selection custom-inherit-height"
+                        selectionMode="Single" 
+                        selectionBehavior="RowOnly" 
+                        rowSelectionChange="onRowSelectionChange"
+                        enableColumnReordering="false"
+                        fixedColumnCount="1"
+                        busyIndicatorDelay="0">
+
+                        
+                        <table:rowMode>
+                            <rowmodes:Fixed rowCount="8" />
+                        </table:rowMode>
+
+                        <table:columns>
+                            <table:Column hAlign="Center" width="5rem" resizable="false" name="type" >
+                                <table:multiLabels>
+                                    <Label text="구분" wrapping="true"/>
+                                    <Label text=""/>
+                                    <Label text=""/>
+                                </table:multiLabels>
+                                <table:template>
+                                    <Text text="{type}" wrapping="false" width="100%" textAlign="Center"
+                                        emptyIndicatorMode="On" />
+                                </table:template>
+                            </table:Column>            
+                            <table:Column hAlign="Center" headerSpan="2" resizable="false">
+                                <table:multiLabels>
+                                    <Label text="활용 MM" wrapping="true" class="testaaa"/>
+                                    <HBox justifyContent="Begin" width="100%">
+                                    <Label text="연간 추정"/>                   
+                                    </HBox>
+                                    <Label text=""/>
+                                </table:multiLabels>
+                                <table:template>
+                                    <Text text="" 
+                                    tooltip=""
+                                    wrapping="false" width="100%" textAlign="End" emptyIndicatorMode="On"/>
+                                </table:template>
+                            </table:Column>
+                            <table:Column hAlign="Center" width="auto" resizable="false">
+                                <table:multiLabels>
+                                    <Label text="활용 MM" wrapping="true"/>
+                                    <Label text=""/>                    
+                                    <Label text="계획비"/>
+                                </table:multiLabels>
+                                <table:template>
+                                    <Text text="" 
+                                    tooltip=""
+                                    wrapping="false" width="100%" textAlign="End" emptyIndicatorMode="On"/>
+                                </table:template>
+                            </table:Column>
+                            <table:Column hAlign="Center" resizable="false"  headerSpan="2" >
+                                <table:multiLabels>
+                                    <Label text="O/I 효과" wrapping="true"/>
+                                    <HBox justifyContent="Begin" width="100%">
+                                    <Label text="연간 추정"/>                   
+                                    </HBox>
+                                    <Label text=""/>
+                                </table:multiLabels>
+                                <table:template>
+                                    <Text text="" 
+                                    tooltip=""
+                                    wrapping="false" width="100%" textAlign="End" emptyIndicatorMode="On"/>
+                                </table:template>
+                            </table:Column>
+                            <table:Column hAlign="Center" resizable="false" name="type" >
+                                <table:multiLabels>
+                                    <Label text="O/I 효과" wrapping="true"/>
+                                    <Label text="" textAlign="Begin"/>
+                                    <Label text="계획비"/>
+                                </table:multiLabels>
+                                <table:template>
+                                    <Text text="" 
+                                    tooltip=""
+                                    wrapping="false" width="100%" textAlign="End" emptyIndicatorMode="On"/>
+                                </table:template>
+                            </table:Column>            
+                        </table:columns>
+                    </table:Table>
+            
+                </VBox>
+            </VBox>
+        </content>
+    </Panel>
+</mvc:View>

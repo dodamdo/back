@@ -1,0 +1,1185 @@
+<mvc:View controllerName="bix.master.projectorg.controller.ProjectOrg"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:table="sap.ui.table"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns="sap.m">
+    <Page
+        class="sapUiContentPadding"
+        showHeader="false"
+    >
+        <content>
+            <form:SimpleForm
+                editable="true"
+                class="custom-search-container"
+            >
+                <form:content>
+                    <Title
+                        text="프로젝트 조직정보 점검목록"
+                        class="custom-mg-title"
+                    >
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M12 S12" />
+                        </layoutData>
+                    </Title>
+
+                    <HBox
+                        width="100%"
+                        class="custom-search-field-box"
+                        alignItems="Center"
+                    >
+                        <Label
+                            text="수행계획코드"
+                            labelFor="projectNo"
+                        />
+                        <Input
+                            id="projectNo"
+                            width="100%"
+                            value="{searchModel>/prj_no}"
+                        />
+                        <layoutData>
+                            <layout:GridData span="XL3 L3 M3 S12" />
+                        </layoutData>
+                    </HBox>
+
+                    <HBox
+                        class="custom-search-field-box"
+                        alignItems="Center"
+                    >
+                        <Label
+                            text="프로젝트 명"
+                            labelFor="projectName"
+                        />
+                        <Input
+                            id="projectName"
+                            width="100%"
+                            value="{searchModel>/prj_nm}"
+                        />
+                        <layoutData>
+                            <layout:GridData span="XL3 L3 M3 S12" />
+                        </layoutData>
+                    </HBox>
+                    <HBox
+                        class="custom-search-field-box"
+                        alignItems="Center"
+                    >
+                        <Label
+                            text="마감년월"
+                            labelFor="yearMonth"
+                            tooltip="마감년월"
+                        />
+                        <Select width="100%" selectedKey="{searchModel>/tag}" 
+                            forceSelection="false"
+                            items="{dateModel>/}" class="custom-mg-select">
+                            <core:Item key="{dateModel>tag}" text="{= ${dateModel>tag} === 'Y' ? ${dateModel>year} : ${dateModel>year} + '-' + ${dateModel>month}}" />
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M2 S12" />
+                            </layoutData>
+                        </Select>
+                        <layoutData>
+                            <layout:GridData span="XL3 L3 M3 S12" />
+                        </layoutData>
+                    </HBox>
+                    <HBox
+                        class="custom-search-field-box"
+                        alignItems="Center"
+                    >
+                        <Label
+                            text="조건"
+                            labelFor="condition"
+                            tooltip="조건"
+                        />
+                        <Select width="100%" selectedKey="{searchModel>/search_condition}" 
+                            items="{conditionModel>/}" class="custom-mg-select">
+                            <core:Item key="{conditionModel>key}" text="{conditionModel>text}" />
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M2 S12" />
+                            </layoutData>
+                        </Select>
+                        <layoutData>
+                            <layout:GridData span="XL3 L3 M3 S12" />
+                        </layoutData>
+                    </HBox>
+
+                    <HBox
+                        width="100%"
+                        justifyContent="End"
+                        class="custom-search-btn-container sapUiSmallMarginTop"
+                    >
+                        <Button
+                            text="초기화"
+                            press=".onSearch($event, 'refresh')"
+                            class="custom-mg-small-btn"
+                            icon="sap-icon://refresh"
+                        />
+                        <Button
+                            text="검색"
+                            type="Accept"
+                            id="searchButton"
+                            press=".onSearch($event, 'search')"
+                            class="custom-mg-small-btn"
+                            icon="sap-icon://search"
+                        />
+                        <layoutData>
+                            <layout:GridData linebreak="true" span="XL12 L12 M12 S12" />
+                        </layoutData>
+                    </HBox>
+                </form:content>
+            </form:SimpleForm>
+
+            <Panel
+                width="100%"
+                height="calc(100% - 14rem)"
+                class="sapUiSmallMarginTop sapUiSmallMarginEnd"
+            >
+                <table:Table
+                    id="projectOrgTable"
+                    rows="{prj>/}"
+                    selectionMode="None"
+                    class="custom-mg-uiTable custom-table-rounding-border"
+                    selectionBehavior="Row"
+                    rowActionCount="1"
+                    busyIndicatorDelay="0"
+                >
+                    <table:rowMode>
+                        <rowmodes:Auto />
+                    </table:rowMode>
+
+                    <table:extension>
+                        <OverflowToolbar
+                            width="100%"
+                            height="4rem"
+                            style="Clear"
+                        >
+                            <Title
+                                id="projectOrgTitle"
+                                text="{= ${prj>/}.length>0 ? '총 ' + ${prj>/}.length + ' 개' : '총 0개'}"
+                                class="custom-text-medium"
+                            />
+                            <ToolbarSpacer />
+                            <Button icon="sap-icon://download" text="엑셀 Export" press="onOpenExcelExport" class="custom-mg-small-btn" />
+                            
+                        </OverflowToolbar>
+                    </table:extension>
+                    <table:columns>
+                        <table:Column hAlign="Center" width='6rem'>
+                            <Label text = '회계연도'/>
+                            <table:template>
+                                <Text text='{prj>year}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='4rem'>
+                            <Label text = '마감월'/>
+                            <table:template>
+                                <Text text='{prj>month}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='8rem'>
+                            <Label text = '영업기회'/>
+                            <table:template>
+                                <Text text='{prj>biz_opp_no}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='12rem'>
+                            <Label text = '수행계획코드'/>
+                            <table:template>
+                                <Text text='{prj>prj_no}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='4rem'>
+                            <Label text = 'SEQ'/>
+                            <table:template>
+                                <Text text='{prj>seq}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '데이터 구분'/>
+                            <table:template>
+                                <Text text='{prj>src_type}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='20rem'>
+                            <Label text = '프로젝트명'/>
+                            <table:template>
+                                <Text text='{prj>prj_nm}' wrapping="false" width="100%"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='8rem'>
+                            <Label text = '예상계약일'/>
+                            <table:template>
+                                <Text text='{prj>expected_contract_date}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='8rem'>
+                            <Label text = '수행 시작일'/>
+                            <table:template>
+                                <Text text='{prj>prj_prfm_str_dt}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='8rem'>
+                            <Label text = '수행 종료일'/>
+                            <table:template>
+                                <Text text='{prj>prj_prfm_end_dt}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='15rem'>
+                            <Label text = '고객사'/>
+                            <table:template>
+                                <Text text='{prj>cstco_nm}' wrapping="false" width="100%"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='8rem'>
+                            <Label text = '고객코드'/>
+                            <table:template>
+                                <Text text='{prj>cstco_cd}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = 'Account구분'/>
+                            <table:template>
+                                <Text text='{prj>biz_tp_account_nm}' wrapping="false" width="100%"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = 'Account구분코드'/>
+                            <table:template>
+                                <Text text='{prj>biz_tp_account_cd}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='8rem'>
+                            <Label text = '수주조직 코드'/>
+                            <table:template>
+                                <Text text='{prj>rodr_ccorg_cd}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='8rem'>
+                            <Label text = '매출조직 코드'/>
+                            <table:template>
+                                <Text text='{prj>sale_ccorg_cd}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '수주부문'/>
+                            <table:template>
+                                <Text text='{prj>rodr_div_name}' wrapping="false" width="100%"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='8rem'>
+                            <Label text = '수주부문 코드'/>
+                            <table:template>
+                                <Text text='{prj>rodr_div_ccorg_cd}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '수주본부'/>
+                            <table:template>
+                                <Text text='{prj>rodr_hdqt_name}' wrapping="false" width="100%"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='8rem'>
+                            <Label text = '수주본부 코드'/>
+                            <table:template>
+                                <Text text='{prj>rodr_hdqt_ccorg_cd}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '수주팀'/>
+                            <table:template>
+                                <Text text='{prj>rodr_team_name}' wrapping="false" width="100%"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='8rem'>
+                            <Label text = '수주팀 코드'/>
+                            <table:template>
+                                <Text text='{prj>rodr_team_ccorg_cd}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출부문'/>
+                            <table:template>
+                                <Text text='{prj>div_name}' wrapping="false" width="100%"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='8rem'>
+                            <Label text = '매출부문 코드'/>
+                            <table:template>
+                                <Text text='{prj>div_ccorg_cd}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출본부'/>
+                            <table:template>
+                                <Text text='{prj>hdqt_name}' wrapping="false" width="100%"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='8rem'>
+                            <Label text = '매출본부 코드'/>
+                            <table:template>
+                                <Text text='{prj>hdqt_ccorg_cd}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출팀'/>
+                            <table:template>
+                                <Text text='{prj>team_name}' wrapping="false" width="100%"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='8rem'>
+                            <Label text = '매출팀 코드'/>
+                            <table:template>
+                                <Text text='{prj>team_ccorg_cd}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='8rem'>
+                            <Label text = '신규/이월여부'/>
+                            <table:template>
+                                <CheckBox selected="{prj>crov_div_yn}" editable="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = 'Deal Stage'/>
+                            <table:template>
+                                <Text text='{prj>deal_stage_cd}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='8rem'>
+                            <Label text = '해외사업여부'/>
+                            <table:template>
+                                <CheckBox selected="{prj>ovse_biz_yn}" editable="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='8rem'>
+                            <Label text = '관계사여부'/>
+                            <table:template>
+                                <CheckBox selected="{prj>relsco_yn}" editable="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='8rem'>
+                            <Label text = '융복합사업여부'/>
+                            <table:template>
+                                <CheckBox selected="{prj>cnvg_biz_yn}" editable="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '견적대상번호'/>
+                            <table:template>
+                                <Text text='{prj>quote_target_no}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '견적발행번호'/>
+                            <table:template>
+                                <Text text='{prj>quote_issue_no}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='7rem'>
+                            <Label text = '프로젝트 유형'/>
+                            <table:template>
+                                <Text text='{prj>prj_tp_cd}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '프로젝트 타입명'/>
+                            <table:template>
+                                <Text text='{prj>prj_tp_nm}' wrapping="false" width="100%"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = 'SI/OS구분'/>
+                            <table:template>
+                                <Text text='{prj>si_os_div_cd}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='8rem'>
+                            <Label text = 'ISTM여부'/>
+                            <table:template>
+                                <CheckBox selected="{prj>itsm_div_yn}" editable="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '적용기술'/>
+                            <table:template>
+                                <Text text='{prj>tech_nm}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='14rem'>
+                            <Label text = '브랜드명'/>
+                            <table:template>
+                                <Text text='{prj>brand_nm}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = 'DT과제코드'/>
+                            <table:template>
+                                <Text text='{prj>dgtr_task_cd}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='15rem'>
+                            <Label text = 'DT과제명'/>
+                            <table:template>
+                                <Text text='{prj>dgtr_task_nm}' wrapping="false" width="100%"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출BD1'/>
+                            <table:template>
+                                <Text text='{prj>bd_n1_cd}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출BD2'/>
+                            <table:template>
+                                <Text text='{prj>bd_n2_cd}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출BD3'/>
+                            <table:template>
+                                <Text text='{prj>bd_n3_cd}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출BD4'/>
+                            <table:template>
+                                <Text text='{prj>bd_n4_cd}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출BD5'/>
+                            <table:template>
+                                <Text text='{prj>bd_n5_cd}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출BD6'/>
+                            <table:template>
+                                <Text text='{prj>bd_n6_cd}' wrapping="false"/>
+                            </table:template>
+                        </table:Column>
+                        
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출 1월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>sale_m1_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출 2월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>sale_m2_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출 3월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>sale_m3_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출 4월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>sale_m4_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출 5월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>sale_m5_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출 6월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>sale_m6_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출 7월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>sale_m7_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출 8월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>sale_m8_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출 9월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>sale_m9_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출 10월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>sale_m10_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출 11월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>sale_m11_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출 12월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>sale_m12_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출 1Q'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>sale_q1_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출 2Q'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>sale_q2_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출 3Q'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>sale_q3_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '매출 4Q'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>sale_q4_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '연간 매출금액'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>sale_year_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '수행금액 1월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>prj_prfm_m1_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '수행금액 2월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>prj_prfm_m2_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '수행금액 3월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>prj_prfm_m3_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '수행금액 4월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>prj_prfm_m4_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '수행금액 5월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>prj_prfm_m5_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '수행금액 6월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>prj_prfm_m6_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '수행금액 7월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>prj_prfm_m7_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '수행금액 8월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>prj_prfm_m8_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '수행금액 9월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>prj_prfm_m9_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '수행금액 10월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>prj_prfm_m10_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '수행금액 11월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>prj_prfm_m11_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '수행금액 12월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>prj_prfm_m12_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '수행금액 1Q'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>prj_prfm_q1_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '수행금액 2Q'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>prj_prfm_q2_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '수행금액 3Q'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>prj_prfm_q3_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '수행금액 4Q'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>prj_prfm_q4_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '연간 수행금액'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>prj_prfm_year_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '마진금액 1월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>margin_m1_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '마진금액 2월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>margin_m2_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '마진금액 3월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>margin_m3_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '마진금액 4월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>margin_m4_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '마진금액 5월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>margin_m5_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '마진금액 6월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>margin_m6_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '마진금액 7월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>margin_m7_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '마진금액 8월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>margin_m8_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '마진금액 9월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>margin_m9_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '마진금액 10월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>margin_m10_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '마진금액 11월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>margin_m11_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '마진금액 12월'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>margin_m12_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '마진금액 1Q'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>margin_q1_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '마진금액 2Q'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>margin_q2_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '마진금액 3Q'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>margin_q3_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '마진금액 4Q'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>margin_q4_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width='10rem'>
+                            <Label text = '연간 마진금액'/>
+                            <table:template>
+                                <Text text='{
+                                    parts:[
+                                        {path:"prj>margin_year_amt", targetType:"any"}
+                                    ],
+                                    formatter: ".onFormatValue"}' 
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign='End'
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+                </table:Table>
+                <layoutData>
+                    <FlexItemData growFactor="1" />
+                </layoutData>
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>

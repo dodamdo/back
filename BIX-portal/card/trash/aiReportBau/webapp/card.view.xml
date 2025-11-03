@@ -1,0 +1,80 @@
+<mvc:View controllerName="bix.card.aiReportBau.card"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form" 
+    height="100%" 
+    width="100%" 
+    displayBlock="true">
+    <form:SimpleForm id="cardContent" class="custom-back-white">
+        <form:content>
+            <VBox class="ai-report-box">
+                <HBox width="100%" justifyContent="Start" alignItems="Center" class="custom-ai-report-subtitle-box" visible="{uiModel>/bFlg}" id="cardTitle">
+                    <Text text="BAU Pipeline : " class="custom-negative-state sapUiTinyMarginEnd"/>
+                    <Text text="{LLMModel>/pipeline_summary/total_rodr}" class="custom-total-title sapUiTinyMarginEnd"/>
+                    <Text text="{LLMModel>/pipeline_summary/total_gap}" class="custom-negative-state sapUiTinyMarginEnd"/>
+                </HBox>
+
+                <VBox width="100%">
+                      <VBox >
+                        <HBox>
+                            <Text text="{LLMModel>/ai_content/title}" class="custom-ai-report-subtitle-box sapUiTinyMarginBegin" />
+                        </HBox>
+                    </VBox>
+
+                    <VBox class="custom-card-box-padding">
+                        <VBox class="custom-card-box-padding">
+                            <VBox busy="{LLMModel>/isLoading}">
+                                <List items="{LLMModel>/ai_content/summary}" showSeparators="None" backgroundDesign="Transparent"
+                                    noDataText="{= ${LLMModel>/isLoading} ? 'AI 보고서 생성중입니다.' : '데이터가 없습니다.'}">
+                                    <CustomListItem >
+                                        <HBox width="100%">
+                                            <core:Icon src="sap-icon://circle-task-2" class="custom-ai-report-test-aiIcon sapUiTinyMarginEnd" size="7px"/>
+                                            <Text text="{LLMModel>}" wrapping="true" class="custom-ai-report-test-card-content"/>
+                                        </HBox>
+                                    </CustomListItem>
+                                </List>
+                            </VBox>
+                        </VBox>
+                        <!-- <VBox >
+                            <HBox>
+                                <VBox justifyContent="Center">
+                                    <core:Icon src="sap-icon://circle-task-2" size="0.5rem"/>
+                                </VBox>
+                                <Text text=" AI Report" class="sapUiTinyMarginBegin"/>
+                            </HBox>
+                        </VBox>
+
+                        <VBox >
+                            <HBox>
+                                <VBox justifyContent="Center">
+                                    <core:Icon src="sap-icon://circle-task-2" size="0.5rem"/>
+                                </VBox>
+                                <Text text=" AI Report" class="sapUiTinyMarginBegin"/>
+                            </HBox>
+                        </VBox>
+
+                        <VBox >
+                            <HBox>
+                                <VBox justifyContent="Center">
+                                    <core:Icon src="sap-icon://circle-task-2" size="0.5rem"/>
+                                </VBox>
+                                <Text text="AI Report" class="sapUiTinyMarginBegin"/>
+                            </HBox>
+                        </VBox>
+
+                        <VBox >
+                            <HBox>
+                                <VBox justifyContent="Center">
+                                    <core:Icon src="sap-icon://circle-task-2" size="0.5rem"/>
+                                </VBox>
+                                <Text text=" AI Report" class="sapUiTinyMarginBegin"/>
+                            </HBox>
+                        </VBox> -->
+                    </VBox>
+                </VBox>
+            </VBox>
+
+        </form:content>
+    </form:SimpleForm>
+</mvc:View>

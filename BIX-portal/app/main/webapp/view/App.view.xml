@@ -1,0 +1,113 @@
+<mvc:View
+    controllerName="bix.main.controller.App"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:tnt="sap.tnt"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    core:require="{ formatMessage: 'sap/base/strings/formatMessage' }"
+>
+    <tnt:ToolPage
+        id="toolPage"
+        sideExpanded="true"
+        class="custom-portal-wrapper"
+    >
+        <tnt:header>
+            <tnt:ToolHeader id="toolHeader" width="100%" style="Standard" height="3.75rem" class="custom-portalheader">
+                <FlexBox id="pinBox" height="100%"/>
+                <Image
+                    id="logo"
+                    width="4.5rem"
+                    src="./resource/image/sk.svg"
+                    tooltip="{i18n>p_t_homebtn}"
+                    class="sapUiTinyMarginBeginEnd custom-logo"
+                    press="onNavToApp"
+                    >
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" shrinkable="false" />
+                    </layoutData>
+                    <customData>
+                        <core:CustomData value=''></core:CustomData>
+                    </customData>
+                </Image>
+                    <IconTabHeader id="iconTab"
+                        class="custom-menutab"                        
+                        visible="true" maxNestingLevel="0"
+                        backgroundDesign="Transparent" select="onNavToApp"
+                        items="{path: 'main_menuModel>/',
+                                filters: [{path: 'use_yn', operator: 'EQ', value1: true}]}" >
+                        <items>
+                            <IconTabFilter
+                                text="{ path:'main_menuModel>name'}"
+                                enabled="{main_menuModel>use_yn}"
+                                key="{main_menuModel>ID}">
+                            </IconTabFilter>
+                        </items>
+                    </IconTabHeader>
+                <ObjectStatus text="{main_endModel>/text}" state="{main_endModel>/state}" inverted="true" visible="{main_endModel>/visible}" class="customObjectStatusLarge" />
+                
+                <ObjectStatus text="{main_envModel>/text}" state="{main_envModel>/state}" inverted="true" visible="{main_envModel>/visible}" class="sapMObjectStatusLarge" />
+                <Button text="사용자 매뉴얼" icon="sap-icon://course-book" tooltip="사용자 매뉴얼" press="onMenual">
+                    <layoutData>
+                            <OverflowToolbarLayoutData priority="NeverOverflow" shrinkable="false" />
+                    </layoutData>
+                </Button>
+                <!-- <Button text="문의하기" icon="sap-icon://travel-request" tooltip="문의하기" press="onQuestion">
+                    <layoutData>
+                            <OverflowToolbarLayoutData priority="NeverOverflow" shrinkable="false" />
+                    </layoutData>
+                </Button> -->
+                <VBox class="custom-profile sapUiTinyMarginEnd">
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" shrinkable="false" />
+                    </layoutData>
+                    <Text text="{main_userModel>/name} 님 ({main_userModel>/emp_no})" renderWhitespace="true"/>
+                    <Text text="{main_userModel>/org_name} [ {main_userModel>/auth} ]"/>
+                </VBox>
+                <Button icon="sap-icon://log" press="doLogout" tooltip="로그아웃">
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" shrinkable="false" />
+                    </layoutData>
+                </Button>
+                <Button icon="sap-icon://grid" press="onViewAllMenu" tooltip="사이트맵">
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" shrinkable="false" />
+                    </layoutData>
+                </Button>
+
+            </tnt:ToolHeader>
+        </tnt:header>
+        <tnt:subHeader>
+            <tnt:ToolHeader visible="false" class="submenu">
+                <IconTabHeader />
+            </tnt:ToolHeader>
+        </tnt:subHeader>
+        <tnt:sideContent>
+            <tnt:SideNavigation id="sideNav"
+                visible="{menuStr>/sideVisible}"
+                expanded="true"
+                selectedKey="{menuStr>/sideSelectedkey}"
+                itemSelect=".onItemSelect"
+                width="10rem"
+                design="Decorated"
+            >
+                <tnt:NavigationList id="navList">
+                </tnt:NavigationList>
+                <tnt:fixedItem>
+                    <tnt:NavigationList>
+                        <tnt:NavigationListItem icon="sap-icon://decline" press="onCloseSideMenu" selectable="false"/>
+                        
+                    </tnt:NavigationList>
+                    
+                </tnt:fixedItem>
+                
+            </tnt:SideNavigation>
+        </tnt:sideContent>
+        <tnt:mainContents>
+            <f:FlexibleColumnLayout class="custom-main-flexible-app" id="fcl" stateChange="onStateChanged" layout="{mainControl>/layout}" backgroundDesign="Solid" />
+        </tnt:mainContents>
+    </tnt:ToolPage>
+</mvc:View>

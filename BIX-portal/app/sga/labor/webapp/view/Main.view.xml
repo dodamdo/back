@@ -1,0 +1,86 @@
+<mvc:View controllerName="bix.sga.labor.controller.Main"
+    id="Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    busyIndicatorDelay="0"
+    width="100%"
+    height="100%"
+    displayBlock="true">
+
+    <Page class="sapUiContentPadding" showFooter="true" showHeader="false">
+        <content>
+            <form:SimpleForm  editable="true" class="custom-search-container">
+                <form:content>
+                    <HBox gap="50px">
+                        <Title text="인건비 현황" class="custom-mg-title"/>
+                        <HeaderContainer id="toggleContainer" showDividers="false" width="100%" class="depth-container">
+                            <ToggleButton id="BrForecast" press="onTogglePress" class="custom-depth-btn custom-mg" text="인력추정" pressed="true"/>
+                            <ToggleButton id="BrRate" press="onTogglePress" class="custom-depth-btn custom-mg" text="추정치" />
+                        </HeaderContainer>                    
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M12 S12" />
+                        </layoutData>
+                    </HBox>
+
+                    <HBox class="custom-search-field-box" alignItems="Center">
+                        <Label  text="년월" tooltip="년월" wrapping="false" required="true"/>
+                        <DatePicker 
+                            id ="searchMonthYear"
+                            value="{
+                                path: 'searchModel>/yearMonth',
+                                type: 'sap.ui.model.type.Date',
+                                formatOptions: {
+                                    format: 'yyyyMM',
+                                    pattern: 'yyyy-MM'
+                                }
+                            }"
+                            fieldGroupIds="Search,Required" change="onChangeSearch($event,'month')"/>
+                        <layoutData>
+                            <layout:GridData span="XL3 L3 M3 S12" />
+                        </layoutData>
+                    </HBox>
+
+                    <!-- 매출조직명 -->
+                    <HBox class="custom-search-field-box" alignItems="Center">
+                        <Label  text="매출조직명" required="true"/>
+                        <Input                     
+                            width="100%" showValueHelp="true" valueHelpRequest=".onOrgSingleSelectDialogOpen($event,'Department')" 
+                            showSuggestion="true" change="onChangeSearch($event,'org')" valueStateText="입력한 조직이 존재하지 않습니다."
+                            suggestionItems="{ path: 'cm>/get_available_org_list(minLevel=\'hdqt\')', length: 2000 }"
+                            value="{searchModel>/orgNm}" name="{searchModel>/orgId}"                    
+                            fieldGroupIds="Search,Required" showValueStateMessage="true">
+                            <suggestionItems>
+                                <core:Item key="{cm>org_id}" text="{cm>org_name}" />
+                            </suggestionItems>
+                        </Input>
+                        <layoutData>
+                            <layout:GridData span="XL3 L3 M3 S12" />
+                        </layoutData>
+                    </HBox>
+
+                    <HBox  width="100%" class="custom-search-btn-container" justifyContent="End" >
+                        <Button icon="sap-icon://refresh" text="초기화" press="onSearch($event,'Refresh')" class="custom-mg-small-btn" />
+                        <Button icon="sap-icon://search" id="btnSearch" type="Accept" text="검색" press=".onSearch($event,'Search')" class="custom-mg-small-btn"/>                                
+                        <layoutData>
+                            <layout:GridData span="XL6 L6 M6 S12" />
+                        </layoutData>
+                    </HBox>
+                </form:content>
+
+            </form:SimpleForm>
+
+            <Panel id="tableContainer" busyIndicatorDelay="0" height="calc(100% - 10.5rem)" class="sapUiSmallMarginTop">
+                <mvc:XMLView viewName="bix.sga.labor.view.BrForecast" async="true"
+                    width="100%" height="100%" visible="{= ${searchModel>/category} === 'BrForecast'}" />
+                <mvc:XMLView viewName="bix.sga.labor.view.BrRate" async="true"
+                    width="100%" height="100%" visible="{= ${searchModel>/category} === 'BrRate'}" />
+            </Panel>
+        </content>
+    </Page>
+   
+</mvc:View>

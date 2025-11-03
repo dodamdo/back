@@ -1,0 +1,205 @@
+<core:FragmentDefinition 
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    xmlns:mdc="sap.ui.mdc"
+    xmlns:table="sap.ui.table"
+	busyIndicatorDelay="0"
+>
+    <Dialog id="excelUploadDialog" class="sapUiContentPadding" contentWidth="80%" >
+		<customHeader>
+			<OverflowToolbar>
+				<content>
+					<Title text="엑셀 업로드 (기존 : {uiModel>/excelUploadTotalCount}개 / 업로드 : {uiModel>/excelUploadChangeCount}개)" />
+					<ToolbarSpacer/>
+				</content>
+			</OverflowToolbar>
+		</customHeader>
+        
+        <IconTabHeader mode="Inline" select="onFilterSelect($event)">
+            <items>
+                <IconTabFilter key="new" text="추가({uiModel>/excelUploadNewCount})"/>
+                <IconTabFilter key="update" text="변경({uiModel>/excelUploadUpdateCount})"/>
+                <IconTabFilter key="delete" text="삭제({uiModel>/excelUploadDeleteCount})"/>
+            </items>
+        </IconTabHeader>
+        <content>
+			<VBox visible="{=${uiModel>/excelUpload}==='new'}">
+                <table:Table
+                    id="Table"
+                    selectionMode="Multi"
+                    class="custom-selection-uiTable  highlight-custom"                    
+                    fieldGroupIds="tabinTable"                                        
+                    rows="{excelUploadModel_new>/}"                            
+                    >
+                    <!-- <table:extension>
+                        <OverflowToolbar style="Standard" height="2rem" >
+                            <ToolbarSpacer />
+                            <core:Icon src="sap-icon://color-fill" color="red"/>
+                            <Text text="삭제"/>
+                            <core:Icon src="sap-icon://color-fill" color="orange"/>
+                            <Text text="변경"/>
+                            <core:Icon src="sap-icon://color-fill" color="greenyellow"/>
+                            <Text text="추가"/>
+                        </OverflowToolbar>
+                    </table:extension> -->
+
+                    <!-- <table:rowSettingsTemplate>
+                        <table:RowSettings highlight="{excelUploadModel_new>state}"></table:RowSettings>
+                    </table:rowSettingsTemplate> -->
+
+                    <table:columns>
+                        <table:Column  width="8rem" resizable="false">
+                            <Label text="Account 코드" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>								
+                                <Text text="{excelUploadModel_new>biz_tp_account_cd}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column  width="8rem" resizable="false">
+                            <Label text="Account 명" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>								
+                                <Text text="{excelUploadModel_new>biz_tp_account_nm}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="6rem" resizable="false">
+                            <Label text="Customer 코드" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_new>cstco_cd}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="Customer 명" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_new>cstco_nm}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>                   
+                    </table:columns>
+                </table:Table>
+            </VBox>
+            <VBox visible="{=${uiModel>/excelUpload}==='update'}">
+                <table:Table
+                    id="Table2"
+                    selectionMode="Multi"
+                    class="custom-selection-uiTable  highlight-custom"
+                    
+                    fieldGroupIds="tabinTable"
+                    rows="{excelUploadModel_update>/}"
+                    
+                    >
+                    <!-- <table:extension>
+                        <OverflowToolbar style="Standard" height="2rem" >
+                            <ToolbarSpacer />
+                            <core:Icon src="sap-icon://color-fill" color="red"/>
+                            <Text text="삭제"/>
+                            <core:Icon src="sap-icon://color-fill" color="orange"/>
+                            <Text text="변경"/>
+                            <core:Icon src="sap-icon://color-fill" color="greenyellow"/>
+                            <Text text="추가"/>
+                        </OverflowToolbar>
+                    </table:extension> -->
+
+                    <!-- <table:rowSettingsTemplate>
+                        <table:RowSettings highlight="{excelUploadModel_update>state}"></table:RowSettings>
+                    </table:rowSettingsTemplate> -->
+
+                    <table:columns>
+                        <table:Column  width="8rem" resizable="false">
+                            <Label text="Account 코드" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>								
+                                <Text text="{excelUploadModel_update>biz_tp_account_cd}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column  width="8rem" resizable="false">
+                            <Label text="Account 명" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>								
+                                <Text text="{excelUploadModel_update>biz_tp_account_nm}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="6rem" resizable="false">
+                            <Label text="Customer 코드" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_update>cstco_cd}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="Customer 명" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_update>cstco_nm}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>                         
+                    </table:columns>
+                </table:Table>
+            </VBox>
+            <VBox visible="{=${uiModel>/excelUpload}==='delete'}">
+                <table:Table
+                    id="Table3"
+                    selectionMode="None"
+                    class="custom-selection-uiTable  highlight-custom"
+                    
+                    fieldGroupIds="tabinTable"
+                    rows="{excelUploadModel_delete>/}"
+                    
+                    >
+                    <!-- <table:extension>
+                        <OverflowToolbar style="Standard" height="2rem" >
+                            <ToolbarSpacer />
+                            <core:Icon src="sap-icon://color-fill" color="red"/>
+                            <Text text="삭제"/>
+                            <core:Icon src="sap-icon://color-fill" color="orange"/>
+                            <Text text="변경"/>
+                            <core:Icon src="sap-icon://color-fill" color="greenyellow"/>
+                            <Text text="추가"/>
+                        </OverflowToolbar>
+                    </table:extension> -->
+
+                    <!-- <table:rowSettingsTemplate>
+                        <table:RowSettings highlight="{excelUploadModel_delete>state}"></table:RowSettings>
+                    </table:rowSettingsTemplate> -->
+
+                    <table:columns>
+                        <table:Column  width="8rem" resizable="false">
+                            <Label text="Account 코드" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>								
+                                <Text text="{excelUploadModel_delete>biz_tp_account_cd}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+                        <table:Column  width="8rem" resizable="false">
+                            <Label text="Account 명" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>								
+                                <Text text="{excelUploadModel_delete>biz_tp_account_nm}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="6rem" resizable="false">
+                            <Label text="Customer 코드" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_delete>cstco_cd}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="Customer 명" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_delete>cstco_nm}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>                         
+                    </table:columns>
+                </table:Table>
+            </VBox>
+        </content>
+
+		<footer>
+            <OverflowToolbar>
+                <ToolbarSpacer/>
+                <Button type="Emphasized" text="삭제" press=".onExcelUploadDialogButton($event,'Delete')"/>
+                <Button type="Emphasized" text="등록" press=".onExcelUploadDialogButton($event,'Save')"/>
+                <Button type="Ghost" text="취소" press=".onExcelUploadDialogButton($event,'Close')"/>
+            </OverflowToolbar>
+        </footer>
+    </Dialog>
+</core:FragmentDefinition>

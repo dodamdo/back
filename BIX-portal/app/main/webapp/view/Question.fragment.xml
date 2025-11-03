@@ -1,0 +1,179 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:richtexteditor="sap.ui.richtexteditor"
+    xmlns:mdc="sap.ui.mdc"
+    xmlns:layout="sap.ui.layout"
+    xmlns:upload="sap.m.upload"
+    xmlns:plugin="sap.m.plugins"
+    xmlns:dnd="sap.ui.core.dnd" busyIndicatorDelay="0"
+    xmlns:mvc="sap.ui.core.mvc">
+    <Dialog showHeader="false" contentWidth="1000px"
+        class="custom-inquiry-dialog sapUiContentPadding" afterOpen="onInquiryAfterOpen"
+        beforeOpen="onInquiryBeforeOpen" verticalScrolling="false" id="questionDialog"
+        contentHeight="750px">
+        <content>
+            <FlexBox width="100%" height="100%" direction="Column"
+                fitContainer="true">
+                <!-- 상단 토글 버튼 -->
+                <Toolbar style="Clear" height="60px">
+                    <HeaderContainer id="toggleContainer" showDividers="false" width="100%"
+                        class="depth-container">
+                        <ToggleButton text="FAQ" press="onPressInquiryButton($event, 'FAQ')"
+                            class="custom-inquiry-depth-btn" />
+                        <ToggleButton text="문의하기"
+                            press="onPressInquiryButton($event, 'QuestionTable')"
+                            class="custom-inquiry-depth-btn" />
+                    </HeaderContainer>
+                    <Button icon="sap-icon://decline" class="custom-button-color"
+                        press=".onInquiryNavigate($event, 'close')" visible="true">
+                        <layoutData>
+                            <OverflowToolbarLayoutData priority="NeverOverflow" />
+                        </layoutData>
+                    </Button>
+                </Toolbar>
+                <!-- 싱단 헤더 -->
+                <HBox renderType="Bare" fitContainer="true" justifyContent="SpaceBetween"
+                    alignItems="End"
+                    visible="{= ${uiInquiryPopupModel>/view} !== 'QuestionDetail'}"
+                    class="sapUiSmallMargin">
+                    <Title text="{uiInquiryPopupModel>/titleText}" class="custom-inquiry-mg-title"
+                        titleStyle="H2" />
+                    <Button type="Ghost"
+                        text="1:1 문의하기"
+                        press=".onInquiryNavigate($event, 'create')"
+                        class="custom-inquiry-btn-ghost"
+                        visible="{= ${uiInquiryPopupModel>/view} === 'QuestionTable'}">
+                        <layoutData>
+                            <OverflowToolbarLayoutData priority="NeverOverflow" />
+                        </layoutData>
+                    </Button>
+                </HBox>
+                <!-- 검색 Input -->
+                <HBox visible="{= ${uiInquiryPopupModel>/view} === 'FAQ'}"
+                    class="custom-inquiry-search-box sapUiSmallMarginBegin sapUiSmallMarginEnd"
+                    renderType="Bare"
+                    fitContainer="true">
+                    <core:Icon src="sap-icon://search" />
+                    <Input class="custom-inquiry-search-box-input"
+                        placeholder="궁금하신 질문 키워드를 입력하세요. ex) 매출" value="{uiInquiryPopupModel>/search}" />
+                    <Button text="검색하기" class="custom-inquiry-search-box-btn" press="onSearchFAQ">
+                    </Button>
+                </HBox>
+
+                <!-- FAQ -->
+                <ScrollContainer visible="{= ${uiInquiryPopupModel>/view} === 'FAQ'}"
+                    class="sapUiContentPadding" vertical="true" height="470px">
+                    <OverflowToolbar class="sapUiSmallMarginBottom custom-inquiry-toolbar"
+                        height="30px">
+                        <Label id="faqPanelTitle" design="Bold"
+                            text="{= ${cm>$count} ? '총 ' + ${cm>$count} + '건' : '총 0건'}" />
+                        <ToolbarSpacer />
+                    </OverflowToolbar>
+                    <VBox visible="{= ${uiInquiryPopupModel>/view} === 'FAQ'}" height="100%"
+                        gap="10px" id="faqVBox">
+                    </VBox>
+                </ScrollContainer>
+
+                <!-- 문의 하기 -->
+                <ScrollContainer visible="{= ${uiInquiryPopupModel>/view} === 'QuestionTable'}">
+                    <Panel width="100%"
+                        height="100%" visible="{= ${uiInquiryPopupModel>/view} === 'QuestionTable'}">
+                        <table:Table selectionMode="Single"
+                            visible="{= ${uiInquiryPopupModel>/view} === 'QuestionTable'}"
+                            id="pInquiryTable"
+                            class="custom-inquiry-table"
+                            selectionBehavior="RowOnly" busyIndicatorDelay="0"
+                            rowSelectionChange=".onInquiryNavigate($event,'detail')"
+                            noData="데이터가 없습니다." columnHeaderVisible="false">
+                            <table:dependents>
+                                <plugin:UploadSetwithTable
+                                    multiple="true"
+                                    beforeUploadStarts="onBeforeUploadStarts"
+                                    uploadCompleted="onUploadCompleted"
+                                    onActivated="onPluginActivated"
+                                    actions="uploadButton">
+                                    <upload:UploadItemConfiguration
+                                        fileNamePath="name"
+                                        mediaTypePath="type"
+                                        urlPath="url"
+                                        fileSizePath="size" />
+                                </plugin:UploadSetwithTable>
+                            </table:dependents>
+                            <table:extension>
+                                <OverflowToolbar width="100%" height="3rem" style="Clear">
+                                    <Title
+                                        id="pInquiryTitle"
+                                        text="{= ${cm>$count} ? '총 ' + ${cm>$count} + ' 건' : '총 0건'}"
+                                        class="custom-text-medium" />
+                                    <ToolbarSpacer />
+                                </OverflowToolbar>
+                            </table:extension>
+                            <table:columns>
+                                <table:Column hAlign="Center" width="6rem" autoResizable="true">
+                                    <Label text="구분 유형" wrapping="true" />
+                                    <table:template>
+                                        <Text text="{cm>category/name}" wrapping="false"
+                                            width="100%" textAlign="Center"
+                                            class="custom-iquiry-table-text" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column hAlign="Center" width="35.8rem" autoResizable="true">
+                                    <Label text="제목" wrapping="true" />
+                                    <table:template>
+                                        <Text text="{cm>title}" wrapping="false" width="100%"
+                                            textAlign="Begin" class="custom-text-medium" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column hAlign="Center" width="10rem" autoResizable="true">
+                                    <Label text="작성일" wrapping="true" />
+                                    <table:template>
+                                        <Text
+                                            text="{path : 'cm>createdAt', formatter: '.onDateFormat'}"
+                                            wrapping="false"
+                                            width="100%" textAlign="Center"
+                                            class="custom-iquiry-table-date" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column hAlign="Center" width="6.2rem" autoResizable="true">
+                                    <Label text="처리 상태" wrapping="true" />
+                                    <table:template>
+                                        <Text
+                                            text="{path: 'cm>status/name', formatter: '.onFormatStatus'}"
+                                            wrapping="false"
+                                            width="100%" textAlign="Center"
+                                        />
+                                    </table:template>
+                                </table:Column>
+                            </table:columns>
+                        </table:Table>
+                    </Panel>
+                </ScrollContainer>
+
+                <!-- 문의 하기 작성 페이지 -->
+                <ScrollContainer visible="{= ${uiInquiryPopupModel>/view} === 'QuestionCreate'}"
+                    class="custom-inquiry-page">
+                    <mvc:XMLView id="QuestionCreate" viewName="bix.main.view.QuestionCreate"
+                        async="true" width="100%" height="100%"
+                        visible="{= ${uiInquiryPopupModel>/view} === 'QuestionCreate'}" />
+                </ScrollContainer>
+
+                <!-- 문의 하기 상세페이지 -->
+                <mvc:XMLView id="QuestionDetail" viewName="bix.main.view.QuestionDetail"
+                    async="true"
+                    visible="{= ${uiInquiryPopupModel>/view} === 'QuestionDetail'}" />
+
+                <!-- FAQ , 문의하기 footer -->
+                <Toolbar class="custom-inquiry-footer"
+                    visible="{= ${uiInquiryPopupModel>/view} === 'FAQ' ||  ${uiInquiryPopupModel>/view} === 'QuestionTable'}">
+                    <ToolbarSpacer />
+                    <Button text="더 보기" class="custom-inquiry-btn-ghost"
+                        type="Ghost"></Button>
+                    <ToolbarSpacer />
+                </Toolbar>
+            </FlexBox>
+        </content>
+    </Dialog>
+</core:FragmentDefinition>

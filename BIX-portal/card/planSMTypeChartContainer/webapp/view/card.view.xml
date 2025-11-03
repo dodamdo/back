@@ -1,0 +1,42 @@
+<mvc:View
+    controllerName="bix.card.planSMTypeChartContainer.controller.card"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:microchart="sap.suite.ui.microchart"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:viz.data="sap.viz.ui5.data"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    width="100%"
+    height="100%"
+    displayBlock="true"
+>
+    <Panel id="flexBox" class="sapUiTinyMarginTop chart"
+       backgroundDesign="Solid">
+        <headerToolbar>
+            <OverflowToolbar style="Clear" width="100%" height="2.5rem">
+                <ToolbarSpacer />
+
+                <SegmentedButton
+                    id="detailSelect"
+                    selectionChange=".onUiChange"
+                    selectedKey="{uiModel>/sub_key}"
+                    class="custom-detail-select-btn"
+                    items="{path: 'selectModel>/'}">
+                        <items>
+                            <SegmentedButtonItem key="{selectModel>sub_key}" text="{selectModel>sub_text}"/>
+                        </items>
+                </SegmentedButton>
+            </OverflowToolbar>
+        </headerToolbar>
+
+        <content>            
+            <VBox id="contentBox" height="100%" busyIndicatorDelay=" 0"  class="custom-loading-box">
+                <mvc:XMLView viewName="bix.card.planSMTypeChartContainer.view.account" id="account" height="100%" visible="{= ${uiModel>/sub_key} === 'account'}" />
+                <mvc:XMLView viewName="bix.card.planSMTypeChartContainer.view.org" id="org" height="100%" visible="{= ${uiModel>/sub_key} === 'org'}" />
+                <mvc:XMLView viewName="bix.card.planSMTypeChartContainer.view.org_delivery" id="org_delivery" height="100%" visible="{= ${uiModel>/sub_key} === 'org_delivery'}" />
+                <mvc:XMLView viewName="bix.card.planSMTypeChartContainer.view.org_account" id="org_account" height="100%" visible="{= ${uiModel>/sub_key} === 'org_account'}" />        
+            </VBox>
+        </content>
+    </Panel>
+</mvc:View>

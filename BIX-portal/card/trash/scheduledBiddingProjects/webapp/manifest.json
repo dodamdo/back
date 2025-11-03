@@ -1,0 +1,56 @@
+{
+	"_version": "1.37.0",
+	"sap.app": {
+		"id": "bix.card.scheduledBiddingProjects",
+		"type": "card",
+		"title": "Main scheduledBiddingProjects",
+		"applicationVersion": {
+			"version": "1.0.0"
+		},
+		"info": "widgetCategory_01",
+		"tags": {
+			"keywords": [
+				"Component",
+				"Card",
+				"Sample"
+			]
+		},
+		"dataSources": {
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"rootView": {
+			"viewName": "bix.card.scheduledBiddingProjects.card",
+			"type": "XML",
+			"async": true,
+			"id": "app"
+		},
+		"dependencies": {
+			"minUI5Version": "1.120",
+			"libs": {
+				"sap.m": {},
+				"sap.ui.core": {},
+				"sap.ui.layout": {},
+				"sap.ui.table": {},
+				"bix.common.library": {}
+			}
+		}
+	},
+	"sap.card": {
+		"type": "Component",
+		"header": {
+		}
+	}
+}

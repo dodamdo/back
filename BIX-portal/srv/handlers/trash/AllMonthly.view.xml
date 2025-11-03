@@ -1,0 +1,156 @@
+<mvc:View xmlns:launchpad="sap.ushell.ui.launchpad" controllerName="bix.ai.list.controller.AllMonthly"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:w="sap.ui.integration.widgets" displayBlock="true" height="100%">
+    <Page class="sapUiContentPadding custom-ai-report-test-container detail" id="workpagesBuilder" showHeader="false" showFooter="true">
+        <content>
+            <VBox alignItems="Center" height="100%" width="100%">
+                <Carousel width="1000px" height="1457px" id="carousel" pageChanged="onPageChanged" busyIndicatorDelay="0">
+                    <VBox id="vbox1" class="ai-report-page">
+                        <HBox class="ai-report-page-header" justifyContent="End">
+                            <Text text="" />
+                        </HBox>
+                        <HBox justifyContent="SpaceBetween" renderType="Bare">
+                            <VBox width="33%" gap="5px">
+                                <w:Card manifest="../bix/card/report/deliveryMonthlyTitle1/manifest.json" height="380px" dataMode="Active" overflow="Default" busyIndicatorDelay="0" />
+                                <w:Card manifest="../bix/card/report/deliveryMonthlyContent1_2/manifest.json" dataMode="Active" overflow="Default" busyIndicatorDelay="0" height="500px" />
+                                <VBox class="custom-ai-report-test-card-container border-gray" height="350px">
+                                    <Title text="전년동기 대비 진척도 Gap" textAlign="Center" class="bottom-spacing" busyIndicatorDelay="0" />
+                                    <w:Card manifest="../bix/card/report/deliveryMonthlyContent1_3/manifest.json" height="330px" dataMode="Active" overflow="Default" busyIndicatorDelay="0" />
+                                </VBox>
+                            </VBox>
+                            <VBox width="66%">
+                                <w:Card manifest="../bix/card/report/deliveryMonthlyTitle2/manifest.json" height="160px" dataMode="Active" overflow="Default" busyIndicatorDelay="0" />
+                                <w:Card manifest="../bix/card/report/deliveryMonthlyContent1_1/manifest.json" height="1080px" dataMode="Active" overflow="Default" busyIndicatorDelay="0" />
+                            </VBox>
+                        </HBox>
+                        <HBox class="ai-report-page-footer" justifyContent="End">
+                            <Text text="1" />
+                            <Image src="./resource/image/sk.svg" />
+                        </HBox>
+                    </VBox>
+                    <VBox alignItems="Center" renderType="Bare" class="ai-report-page">
+                        <HBox class="ai-report-page-header" justifyContent="End">
+                            <Text text="Monthly Report" />
+                        </HBox>
+                        <VBox width="100%" class="custom-ai-report-test-card-container" height="500px">
+                            <Title text="Account별 매출 현황" />
+                            <w:Card manifest="../bix/card/report/allMonthlyContent2_1/manifest.json" height="440px" dataMode="Active" overflow="Default" busyIndicatorDelay="0" />
+                        </VBox>
+                        <VBox width="100%" class="custom-ai-report-test-card-container" height="500px">
+                            <Title text="부문별 매출 현황" />
+                            <w:Card manifest="../bix/card/report/allMonthlyContent2_2/manifest.json" height="440px" dataMode="Active" overflow="Default" busyIndicatorDelay="0" />
+                        </VBox>
+                        <HBox width="100%" class="content-layout-2-1" justifyContent="SpaceBetween">
+                            <VBox class="custom-ai-report-test-card-container" height="390px">
+                                <Title text="부문별 BR 현황" />
+                                <w:Card manifest="../bix/card/report/deliveryMonthlyContent2_2/manifest.json" dataMode="Active" overflow="Default" busyIndicatorDelay="0" />
+                            </VBox>
+                            <VBox class="custom-ai-report-test-card-container" height="390px">
+                                <Title text="부문별 RoHc 현황" />
+                                <w:Card manifest="../bix/card/report/deliveryMonthlyContent2_3/manifest.json" dataMode="Active" overflow="Default" busyIndicatorDelay="0" />
+                            </VBox>
+                        </HBox>
+                        <HBox class="ai-report-page-footer" justifyContent="SpaceBetween">
+                            <Text text="2" />
+                            <Image src="./resource/image/sk.svg" />
+                        </HBox>
+                    </VBox>
+                    <VBox alignItems="Center" renderType="Bare" class="ai-report-page">
+                        <HBox class="ai-report-page-header" justifyContent="End">
+                            <Text text="Monthly Report" />
+                        </HBox>
+                        <HBox width="100%" class="content-layout-1-2" justifyContent="SpaceBetween">
+                            <w:Card manifest="../bix/card/report/deliveryMonthlyContent3_1/manifest.json" height="520px" dataMode="Active" overflow="Default" busyIndicatorDelay="0" />
+                            <w:Card manifest="../bix/card/report/deliveryMonthlyContent3_2/manifest.json" height="520px" dataMode="Active" overflow="Default" busyIndicatorDelay="0" />
+                        </HBox>
+                        <VBox width="100%" class="custom-ai-report-test-card-container" height="460px">
+                            <Title text="당해년도 매출 추정" />
+                            <w:Card manifest="../bix/card/report/deliveryMonthlyContent3_3/manifest.json" dataMode="Active" overflow="Default" height="400px" busyIndicatorDelay="0" />
+                        </VBox>
+                        <HBox width="100%" class="content-layout-1-1" justifyContent="SpaceBetween">
+                            <VBox class="custom-ai-report-test-card-container" height="300px">
+                                <Title text="Deal Stage별 Pipiline 현황" />
+                                <w:Card manifest="../bix/card/report/allMonthlyContent3_4/manifest.json" dataMode="Active" overflow="Default" height="260px" busyIndicatorDelay="0" />
+                            </VBox>
+                            <VBox class="custom-ai-report-test-card-container" height="300px">
+                                <Title text="수주 금액별 Pipeline 현황" />
+                                <w:Card manifest="../bix/card/report/allMonthlyContent3_5/manifest.json" dataMode="Active" overflow="Default" height="260px" busyIndicatorDelay="0" />
+                            </VBox>
+                        </HBox>
+                        <HBox class="ai-report-page-footer" justifyContent="SpaceBetween">
+                            <Text text="3" />
+                            <Image src="./resource/image/sk.svg" />
+                        </HBox>
+                    </VBox>
+                    <VBox alignItems="Center" id="vbox4" class="ai-report-page" renderType="Bare" height="100%">
+                        <HBox class="ai-report-page-header" justifyContent="End">
+                            <Text text="Monthly Report" />
+                        </HBox>
+                        <VBox width="100%" height="360px" class="custom-ai-report-test-card-container" backgroundDesign="Transparent">
+                            <Title text="당월 Pipeline 실적" />
+                            <HBox width="100%" class="inner-spacing">
+                                <VBox width="50%" class="custom-ai-report-test-card-box1">
+                                    <HBox class="custom-ai-report-test-header-box">
+                                        <Text text="우선 협상 단계" />
+                                        <Text text="{='(총 ' + ${negoData>/iAmount} +'억원 / '  + ${negoData>/iCount} + '건)' }" class="custom-ai-report-test-bau-text sapUiTinyMarginBegin" visible="{= %{negoData>/iCount} > 0}" />
+                                    </HBox>
+                                    <w:Card id="negotiationStage" class="custom-ai-report-test-card-content" manifest="../bix/card/report/monthlyNegotiationStage/manifest.json" width="100%" height="255px" dataMode="Active" overflow="Default" busyIndicatorDelay="0" />
+                                </VBox>
+                                <VBox width="50%" class="custom-ai-report-test-card-box2">
+                                    <HBox class="custom-ai-report-test-header-box">
+                                        <Text text="계약 완료" />
+                                        <Text text="{='(총 ' + ${comData>/iAmount} +'억원 / '  + ${comData>/iCount} + '건)' }" class="custom-ai-report-test-bau-text sapUiTinyMarginBegin" visible="{= %{comData>/iCount} > 0}" />
+                                    </HBox>
+                                    <w:Card id="completedContract" class="custom-ai-report-test-card-content" manifest="../bix/card/report/monthlyCompletedContract/manifest.json" width="100%" height="255px" dataMode="Active" overflow="Default" busyIndicatorDelay="0" />
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                        <VBox width="100%" height="360px" backgroundDesign="Transparent" class="custom-ai-report-test-card-container">
+                            <Title text="당월 Pipeline 변동 현황" />
+                            <HBox width="100%">
+                                <VBox width="45%" class="custom-ai-report-test-card-box1">
+                                    <HBox class="custom-ai-report-test-header-box" width="100%">
+                                        <Text text="신규등록" />
+                                        <Text text="{='(총 ' + ${newData>/iAmount} +'억원 / '  + ${newData>/iCount} + '건)' }" visible="{= %{newData>/iCount} > 0}" class="custom-ai-report-test-bau-text sapUiTinyMarginBegin" />
+                                    </HBox>
+                                    <w:Card id="newRegist" class="custom-ai-report-test-card-content" manifest="../bix/card/report/monthlyNewRegist/manifest.json" height="255px" dataMode="Active" overflow="Default" busyIndicatorDelay="0" />
+                                </VBox>
+                                <VBox width="65%" class="custom-ai-report-test-card-box2">
+                                    <HBox class="custom-ai-report-test-header-box" width="100%">
+                                        <Text text="Deal Lost / Deselected" />
+                                        <Text text="{='(총 ' + ${deselData>/iAmount} +'억원 / '  + ${deselData>/iCount} + '건)' }" visible="{= %{deselData>/iCount} > 0}" class="custom-ai-report-test-bau-text sapUiTinyMarginBegin" />
+                                    </HBox>
+                                    <w:Card id="deselected" class="custom-ai-report-test-card-content" manifest="../bix/card/report/monthlyDeselected/manifest.json" height="255px" dataMode="Active" overflow="Default" busyIndicatorDelay="0" />
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                        <VBox width="100%" height="360px" backgroundDesign="Transparent" class="custom-ai-report-test-card-container">
+                            <Title text="익월 입찰 예정 사업" />
+                            <VBox width="100%">
+                                <w:Card id="scheduledBiddingProjects" class="custom-ai-report-test-card-content" manifest="../bix/card/report/monthlyScheduledBiddingProjects/manifest.json" width="100%" height="255px" dataMode="Active" overflow="Default" busyIndicatorDelay="0" />
+                            </VBox>
+                        </VBox>
+                        <HBox class="ai-report-page-footer" justifyContent="SpaceBetween">
+                            <Text text="4" />
+                            <Image src="./resource/image/sk.svg" />
+                        </HBox>
+                    </VBox>
+                    <VBox alignItems="Center" class="ai-report-page" renderType="Bare" height="100%">
+                        <HBox class="ai-report-page-header" justifyContent="End">
+                            <Text text="Monthly Report" />
+                        </HBox>
+                        <VBox width="100%" class="custom-ai-report-test-card-container">
+                            <w:Card manifest="../bix/card/report/aiReportMonthlyAiInsight/manifest.json" width="100%" dataMode="Active" overflow="Default" busyIndicatorDelay="0" />
+                        </VBox>
+                        <HBox class="ai-report-page-footer" justifyContent="SpaceBetween">
+                            <Text text="5" />
+                            <Image src="./resource/image/sk.svg" />
+                        </HBox>
+                    </VBox>
+                </Carousel>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

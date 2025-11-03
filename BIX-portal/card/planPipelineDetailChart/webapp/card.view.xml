@@ -1,0 +1,521 @@
+<mvc:View
+    controllerName="bix.card.planPipelineDetailChart.card"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    width="100%"
+    height="100%"        
+    displayBlock="true"
+    
+> 
+    <Panel height="80%" width="100%" >
+        <headerToolbar>
+            <OverflowToolbar style="Clear" width="100%" height="4rem" class="DetailChart-OverflowToolbar">
+                <ToolbarSpacer />
+                <SegmentedButton
+                    id="detailSelect"
+                    selectionChange=".onUiChange"
+                    selectedKey="{uiModel>/type}"
+                    class="custom-detail-select-btn"
+                    width="160px"
+                    >
+                        <items>
+                            <SegmentedButtonItem key="amt" text="규모"/>
+                            <SegmentedButtonItem key="cnt" text="건수"/>
+                        </items>
+                </SegmentedButton>
+                <SegmentedButton
+                    id="detailSelect2"
+                    selectionChange=".onUiChange"
+                    selectedKey="{uiModel>/dateType}"
+                    class="custom-detail-select-btn sapUiSmallMarginBegin"
+                    width="160px"
+                    >
+                        <items>
+                            <SegmentedButtonItem key="monthly" text="월"/>
+                            <SegmentedButtonItem key="weekly" text="주"/>
+                        </items>
+                </SegmentedButton>                
+            </OverflowToolbar>
+        </headerToolbar>
+        <content>
+            <ScrollContainer
+                width="100%" horizontal="false" vertical="true" height="calc(100% - 1.5rem)" busyIndicatorDelay="0"
+                id="cardContent" class="DetailChart-ScrollContainer"
+            >        
+                <VBox width="100%" alignItems="Center" gap="10px">
+                    <VBox height="40%" width="105%" alignItems="Center">
+                        <HBox width="95%" height="100%" gap="10px" alignItems="Center" justifyContent="SpaceBetween">                    
+                            <VBox justifyContent="SpaceBetween" width="100%" height="80%" class="DetailChart-Header-Box lead" id="buttonBox-Lead">
+                                <VBox>
+                                    <HBox width="100%" justifyContent="SpaceBetween">
+                                        <Text text="신규" class="DetailChart-Header-Box-1stText"/>
+                                        <Button text="상세보기" visible="{=${buttonBox>/option} !== 'buttonBox-Lead'}"/>
+                                        <Button text="선택됨"  visible="{=${buttonBox>/option} === 'buttonBox-Lead'}"/>
+                                    </HBox>
+                                    <Text class="DetailChart-Header-Box-2ndText"/>
+                                </VBox>                    
+                                <VBox width="100%" justifyContent="End">
+                                    <HBox width="100%" justifyContent="End" alignItems="Center">
+                                        <Text class="DetailChart-Header-Box-3rdText-1"/>
+                                        <Text class="DetailChart-Header-Box-3rdText-2"/>
+                                    </HBox>
+                                    <HBox justifyContent="End" alignItems="Center">
+                                        <Text class="DetailChart-Header-Box-4thText-1" />
+
+                                        <HBox class="DetailChart-Header-Box-4thText-2">
+                                        
+                                            <Text class="sapUiTinyMarginBegin "/>
+                                            <Text class="sapUiTinyMarginBegin"/>                                
+                                        </HBox>
+
+                                    </HBox>
+                                </VBox>
+                            </VBox>
+
+                            <VBox justifyContent="SpaceBetween" width="100%" height="80%" class="DetailChart-Header-Box contracted" id="buttonBox-Contracted">
+                                <VBox>
+                                    <HBox width="100%" justifyContent="SpaceBetween">
+                                        <Text text="확보" class="DetailChart-Header-Box-1stText"/>
+                                        <Button text="상세보기"  visible="{=${buttonBox>/option} !== 'buttonBox-Contracted'}"/>
+                                        <Button text="선택됨"  visible="{=${buttonBox>/option} === 'buttonBox-Contracted'}"/>
+                                    </HBox>
+                                    <Text  class="DetailChart-Header-Box-2ndText"/>
+                                </VBox>                    
+                                <VBox width="100%" justifyContent="End">
+                                    <HBox width="100%" justifyContent="End" alignItems="Center">
+                                        <Text class="DetailChart-Header-Box-3rdText-1"/>
+                                        <Text class="DetailChart-Header-Box-3rdText-2"/>
+                                    </HBox>
+                                    <HBox justifyContent="End" alignItems="Center">
+                                        <Text  class="DetailChart-Header-Box-4thText-1" />
+                                        <HBox class="DetailChart-Header-Box-4thText-2">
+                                            <Text class="sapUiTinyMarginBegin "/>
+                                            <Text class="sapUiTinyMarginBegin"/>                                
+                                        </HBox>
+                                    </HBox>
+                                </VBox>
+                            </VBox>
+
+                            <VBox justifyContent="SpaceBetween" width="100%" height="80%" class="DetailChart-Header-Box lost" id="buttonBox-DealLost">
+                                <VBox>
+                                    <HBox width="100%" justifyContent="SpaceBetween">
+                                        <Text text="실주" class="DetailChart-Header-Box-1stText"/>
+                                        <Button text="상세보기"  visible="{=${buttonBox>/option} !== 'buttonBox-DealLost'}"/>
+                                        <Button text="선택됨"  visible="{=${buttonBox>/option} === 'buttonBox-DealLost'}"/>
+                                    </HBox>
+                                    <Text  class="DetailChart-Header-Box-2ndText"/>
+                                </VBox>                    
+                                <VBox width="100%" justifyContent="End">
+                                    <HBox width="100%" justifyContent="End" alignItems="Center">
+                                        <Text class="DetailChart-Header-Box-3rdText-1"/>
+                                        <Text class="DetailChart-Header-Box-3rdText-2"/>
+                                    </HBox>
+                                    <HBox justifyContent="End" alignItems="Center">
+                                        <Text class="DetailChart-Header-Box-4thText-1" />
+
+                                        <HBox class="DetailChart-Header-Box-4thText-2">
+                                            <Text class="sapUiTinyMarginBegin "/>
+                                            <Text class="sapUiTinyMarginBegin"/>                                
+                                        </HBox>
+                                    </HBox>
+                                </VBox>
+                            </VBox>
+
+                            <VBox justifyContent="SpaceBetween" width="100%" height="80%" class="DetailChart-Header-Box deselected" id="buttonBox-Deselected">
+                                <VBox>
+                                    <HBox width="100%" justifyContent="SpaceBetween">
+                                        <Text text="포기" class="DetailChart-Header-Box-1stText"/>
+                                        <Button  text="상세보기"  visible="{=${buttonBox>/option} !== 'buttonBox-Deselected'}"/>
+                                        <Button text="선택됨"  visible="{=${buttonBox>/option} === 'buttonBox-Deselected'}"/>
+                                    </HBox>
+                                    <Text  class="DetailChart-Header-Box-2ndText"/>
+                                </VBox>                    
+                                <VBox width="100%" justifyContent="End">
+                                    <HBox width="100%" justifyContent="End" alignItems="Center">
+                                        <Text class="DetailChart-Header-Box-3rdText-1"/>
+                                        <Text class="DetailChart-Header-Box-3rdText-2"/>
+                                    </HBox>
+                                    <HBox justifyContent="End" alignItems="Center">
+                                        <Text class="DetailChart-Header-Box-4thText-1" />
+                                        <HBox class="DetailChart-Header-Box-4thText-2">
+                                            <Text class="sapUiTinyMarginBegin "/>
+                                            <Text class="sapUiTinyMarginBegin"/>                                
+                                        </HBox>
+                                    </HBox>
+                                </VBox>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    
+                    <VBox width="100%" height="100%" visible="{=${buttonBox>/option} === 'buttonBox'}" class="DetailChart-Detail-Box">                        
+                        <HBox width="100%" alignItems="End" class="DetailChart-titleBox">
+                            <Text text="단계별 현황 비교" class="DetailChart-title main"></Text>
+                        </HBox>
+                        <core:HTML id="html0" />                
+                    </VBox>
+                    <VBox visible="{=${buttonBox>/option} !== 'buttonBox'}" gap="10px">
+                        <HBox width="100%" height="100%" gap="10px" justifyContent="SpaceBetween">
+                            <VBox class="DetailChart-Detail-Box middle" width="100%" justifyContent="SpaceBetween">
+                                <HBox width="100%" alignItems="End" class="DetailChart-titleBox">
+                                    <Text text="{uiModel>/title1}" class="DetailChart-title main sapUiTinyMarginBegin"></Text>
+                                    <Text text="{uiModel>/subtitle1}" class="DetailChart-title sub sapUiTinyMarginBegin"></Text>
+                                </HBox>
+                                <Panel width="100%" id="chartBox">
+                                </Panel>
+                            </VBox>
+                            <VBox class="DetailChart-Detail-Box middle" width="100%">
+                                <HBox width="100%" alignItems="End" class="DetailChart-titleBox">
+                                    <Text text="{uiModel>/title2}" class="DetailChart-title main"></Text>
+                                    <Text text="{uiModel>/subtitle2}" class="DetailChart-title sub sapUiTinyMarginBegin"></Text>
+                                </HBox>
+                                <Panel width="100%" >
+                                    <table:Table id="monthlyTable" rows="{monthDetailModel>/}" selectionMode="None" visibleRowCount="12"
+                                        class="custom-pl-detail-table2 line">
+                                        <table:columns>
+                                            <table:Column hAlign="Center" width="5rem">
+                                                <Label text="월"/>
+                                                <table:template>
+                                                    <HBox justifyContent="Center">
+                                                        <Text text="{
+                                                                parts:[
+                                                                {path:'monthDetailModel>month'},
+                                                                {value:'month'}
+                                                                ],
+                                                                formatter: '.formatter'
+                                                                }"
+                                                            wrapping="false" width="100%" textAlign="Center"                                                                                      
+                                                        />
+                                                        <Text text="(예정)" visible="{=parseInt(${monthDetailModel>month}) > ${uiModel>/thisMonth}}" class="text-color gray"/>
+                                                    </HBox>                                                                                
+                                                </table:template>
+                                            </table:Column>
+
+                                            <table:Column hAlign="Center">
+                                                <Label text="규모(억)"/>
+                                                <table:template>                                        
+                                                    <Text text="{
+                                                            parts:[
+                                                            {path:'monthDetailModel>rodr'},
+                                                            {value:'billion'}
+                                                            ],
+                                                            formatter: '.formatter'
+                                                            }"
+                                                        tooltip="{ parts:[{path:'monthDetailModel>rodr'},{value:'billion_tooltip'}],formatter: '.formatter'}"
+                                                            class="custom-text-bold"
+                                                            wrapping="false" width="100%" textAlign="End" />
+                                                    
+                                                </table:template>
+                                            </table:Column>
+
+                                            <table:Column hAlign="Center" width="5rem">
+                                                <Label text="건수"/>
+                                                <table:template>                                        
+                                                    <Text text="{
+                                                            parts:[
+                                                            {path:'monthDetailModel>count'},
+                                                            {value:'건수_tooltip'}
+                                                            ],
+                                                            formatter: '.formatter'
+                                                            }"
+                                                            tooltip="{
+                                                            parts:[
+                                                            {path:'monthDetailModel>count'},
+                                                            {value:'건수_tooltip'}
+                                                            ],
+                                                            formatter: '.formatter'
+                                                            }"
+                                                            wrapping="false" width="100%" textAlign="End" />
+                                                </table:template>
+                                            </table:Column>
+
+                                            <table:Column hAlign="Center">
+                                                <Label text="누적규모(억)" />
+                                                <table:template>                                        
+                                                    <Text text="{
+                                                            parts:[
+                                                            {path:'monthDetailModel>rodr_sum'},
+                                                            {value:'billion'}
+                                                            ],
+                                                            formatter: '.formatter'
+                                                            }" 
+                                                            tooltip="{
+                                                            parts:[
+                                                            {path:'monthDetailModel>rodr_sum'},
+                                                            {value:'billion_tooltip'}
+                                                            ],
+                                                            formatter: '.formatter'
+                                                            }"
+                                                            class="custom-text-bold" wrapping="false" width="100%" textAlign="End" />
+                                                </table:template>
+                                            </table:Column>
+
+                                            <table:Column hAlign="Center" width="5rem">
+                                                <Label text="누적건수"/>
+                                                <table:template>                                        
+                                                    <Text text="{
+                                                            parts:[
+                                                            {path:'monthDetailModel>cnt_sum'},
+                                                            {value:'건수_tooltip'}
+                                                            ],
+                                                            formatter: '.formatter'
+                                                            }" 
+                                                            tooltip="{
+                                                            parts:[
+                                                            {path:'monthDetailModel>cnt_sum'},
+                                                            {value:'건수_tooltip'}
+                                                            ],
+                                                            formatter: '.formatter'
+                                                            }"
+                                                            wrapping="false" width="100%" textAlign="End"/>
+                                                </table:template>
+                                            </table:Column>
+
+                                            <table:Column hAlign="Center">
+                                                <Label text="전월대비({=${uiModel>/type} === 'cnt' ? '건' : '억'})"/>
+                                                <table:template>
+                                                    <VBox>
+                                                        <HBox justifyContent="End" visible="{=${uiModel>/type} === 'amt'}">                              
+                                                            <Text tooltip="{ parts:[{path:'monthDetailModel>rodr_rate'},{value:'billion_tooltip'}],formatter: '.formatter'}"
+                                                                text="{parts:[{path:'monthDetailModel>rodr_rate'},{value:'billionRate'}], formatter: '.formatter'}"
+                                                                visible="{=${buttonBox>/option} === 'buttonBox-Lead' &amp;&amp; ${monthDetailModel>rodr_rate} >= 0}" class="text-color blue" wrapping="false" width="100%" textAlign="End"/>
+                                                            <Text tooltip="{ parts:[{path:'monthDetailModel>rodr_rate'},{value:'billion_tooltip'}],formatter: '.formatter'}" visible="{= ${monthDetailModel>rodr_rate} &lt; 0}" text="{parts:[{path:'monthDetailModel>rodr_rate'},{value:'billionRate'}], formatter: '.formatter'}"  class="text-color red" wrapping="false" width="100%" textAlign="End"/>                                            
+                                                            <Text tooltip="{ parts:[{path:'monthDetailModel>rodr_rate'},{value:'billion_tooltip'}],formatter: '.formatter'}" text="{parts:[{path:'monthDetailModel>rodr_rate'},{value:'billionRate'}], formatter: '.formatter'}"  visible="{=${buttonBox>/option} === 'buttonBox-Contracted'&amp;&amp; ${monthDetailModel>rodr_rate} >= 0}" class="text-color green" wrapping="false" width="100%" textAlign="End"/>
+                                                            <Text tooltip="{ parts:[{path:'monthDetailModel>rodr_rate'},{value:'billion_tooltip'}],formatter: '.formatter'}" text="{parts:[{path:'monthDetailModel>rodr_rate'},{value:'billionRate'}], formatter: '.formatter'}"  visible="{=${buttonBox>/option} === 'buttonBox-DealLost'&amp;&amp; ${monthDetailModel>rodr_rate} >= 0}" class="text-color red" wrapping="false" width="100%" textAlign="End"/>
+                                                            <Text tooltip="{ parts:[{path:'monthDetailModel>rodr_rate'},{value:'billion_tooltip'}],formatter: '.formatter'}" text="{parts:[{path:'monthDetailModel>rodr_rate'},{value:'billionRate'}], formatter: '.formatter'}"  visible="{=${buttonBox>/option} === 'buttonBox-Deselected'&amp;&amp; ${monthDetailModel>rodr_rate} >= 0}" class="text-color orange" wrapping="false" width="100%" textAlign="End"/>
+                                                        </HBox>
+                                                        <HBox justifyContent="End" visible="{=${uiModel>/type} === 'cnt'}">
+                                                            <Text tooltip="{ parts:[{path:'monthDetailModel>count_rate'},{value:'건수_tooltip'}],formatter: '.formatter'}"
+                                                                text="{parts:[{path:'monthDetailModel>count_rate'},{value:'건수'}], formatter: '.formatter'}"
+                                                                visible="{=${buttonBox>/option} === 'buttonBox-Lead' &amp;&amp; ${monthDetailModel>count_rate} >= 0}" class="text-color blue" wrapping="false" width="100%" textAlign="End"/>
+                                                            <Text tooltip="{ parts:[{path:'monthDetailModel>count_rate'},{value:'건수_tooltip'}],formatter: '.formatter'}" visible="{= ${monthDetailModel>count_rate} &lt; 0}" text="{parts:[{path:'monthDetailModel>count_rate'},{value:'건수'}], formatter: '.formatter'}"  class="text-color red" wrapping="false" width="100%" textAlign="End"/>                                            
+                                                            <Text tooltip="{ parts:[{path:'monthDetailModel>count_rate'},{value:'건수_tooltip'}],formatter: '.formatter'}" text="{parts:[{path:'monthDetailModel>count_rate'},{value:'건수'}], formatter: '.formatter'}"  visible="{=${buttonBox>/option} === 'buttonBox-Contracted'&amp;&amp; ${monthDetailModel>count_rate} >= 0}" class="text-color green" wrapping="false" width="100%" textAlign="End"/>
+                                                            <Text tooltip="{ parts:[{path:'monthDetailModel>count_rate'},{value:'건수_tooltip'}],formatter: '.formatter'}" text="{parts:[{path:'monthDetailModel>count_rate'},{value:'건수'}], formatter: '.formatter'}"  visible="{=${buttonBox>/option} === 'buttonBox-DealLost'&amp;&amp; ${monthDetailModel>count_rate} >= 0}" class="text-color red" wrapping="false" width="100%" textAlign="End"/>
+                                                            <Text tooltip="{ parts:[{path:'monthDetailModel>count_rate'},{value:'건수_tooltip'}],formatter: '.formatter'}" text="{parts:[{path:'monthDetailModel>count_rate'},{value:'건수'}], formatter: '.formatter'}"  visible="{=${buttonBox>/option} === 'buttonBox-Deselected'&amp;&amp; ${monthDetailModel>count_rate} >= 0}" class="text-color orange" wrapping="false" width="100%" textAlign="End"/>
+                                                        </HBox>
+                                                    </VBox>
+                                                </table:template>
+                                            </table:Column>                                
+                                        </table:columns>
+                                    </table:Table>
+                                </Panel>
+                            </VBox>    
+                        </HBox>
+                        <VBox class="DetailChart-Detail-Box">
+                            <HBox width="100%" alignItems="End" class="DetailChart-titleBox">
+                                <Text text="{uiModel>/title3}" class="DetailChart-title main"></Text>
+                                <Text text="{uiModel>/subtitle3}" class="DetailChart-title sub sapUiTinyMarginBegin"></Text>
+                            </HBox>
+                            <table:Table id="projectTable" rows="{projectDetailModel>/}" selectionMode="None" class="custom-pl-detail-table2 noline" visible="false" >
+                                <table:columns>
+                                    <table:Column hAlign="Center" width="30%" >
+                                        <Label text="프로젝트명"/>
+                                        <table:template >                                        
+                                            <Text text="{projectDetailModel>biz_opp_nm}" tooltip="{projectDetailModel>biz_opp_nm}" wrapping="false" textAlign="Begin" width="100%" />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column hAlign="Center">
+                                        <Label text="고객" />
+                                        <table:template>                                        
+                                            <Text text="{projectDetailModel>cstco_nm}" tooltip="{projectDetailModel>cstco_nm}" wrapping="false" textAlign="Begin" width="100%"/>
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column hAlign="Center" width="8rem">
+                                        <Label text="규모"/>
+                                        <table:template>
+                                            <HBox justifyContent="End" width="100%" >      
+                                                <Text tooltip="{parts:[{path:'projectDetailModel>prj_amt'},{value:'billion_tooltip'}],formatter: '.formatter'}" text="{parts:[{path:'projectDetailModel>prj_amt'},{value:'billion2'}],formatter: '.formatter'}" wrapping="false" visible="{=${buttonBox>/option} === 'buttonBox-Lead'}" class="text-color blue semi"/>                                  
+                                                <Text tooltip="{parts:[{path:'projectDetailModel>prj_amt'},{value:'billion_tooltip'}],formatter: '.formatter'}" text="{parts:[{path:'projectDetailModel>prj_amt'},{value:'billion2'}],formatter: '.formatter'}" wrapping="false" visible="{=${buttonBox>/option} === 'buttonBox-DealLost'}" class="text-color red semi"/>                                  
+                                                <Text tooltip="{parts:[{path:'projectDetailModel>prj_amt'},{value:'billion_tooltip'}],formatter: '.formatter'}" text="{parts:[{path:'projectDetailModel>prj_amt'},{value:'billion2'}],formatter: '.formatter'}" wrapping="false" visible="{=${buttonBox>/option} === 'buttonBox-Deselected'}" class="text-color orange semi"/>                                  
+                                            </HBox>
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column hAlign="Center">
+                                        <Label text="수주조직"/>
+                                        <table:template>                                        
+                                            <Text text="{projectDetailModel>rodr_org_name}" tooltip="{projectDetailModel>rodr_org_name}" wrapping="false" textAlign="Begin" width="100%"/>
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column hAlign="Center" width="10rem" visible="{=${buttonBox>/option} !== 'buttonBox-Lead'}">
+                                        <Label text="사유"/>
+                                        <table:template>                                        
+                                            <Text text="{projectDetailModel>cls_rsn_tp_nm}" tooltip="{projectDetailModel>cls_rsn_tp_nm}" wrapping="false" />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column hAlign="Center" width="10rem">
+                                        <HBox>
+                                            <Label text="예상 계약체결일" visible="{=${buttonBox>/option} === 'buttonBox-Lead'}"/>
+                                            <Label text="실주일" visible="{=${buttonBox>/option} === 'buttonBox-DealLost'}" />
+                                            <Label text="포기일" visible="{=${buttonBox>/option} === 'buttonBox-Deselected'}"/>
+                                        </HBox>                        
+                                        <table:template>                                        
+                                            <Text text="{parts:[{path:'projectDetailModel>expected_contract_date'},{value:'date'}],formatter: '.formatter'}" tooltip="{parts:[{path:'projectDetailModel>expected_contract_date'},{value:'date'}],formatter: '.formatter'}" wrapping="false" textAlign="Center" width="100%" />
+                                        </table:template>
+                                    </table:Column>
+                                    
+                                </table:columns>
+                            </table:Table>
+       
+                            <!-- <Table 
+                                id="chartTable"
+                                class="custom-pl-plan-chart-table"
+                                inset="false"
+                                items="{projectDetailModel>/}"                                
+                                visible="{=${buttonBox>/option} === 'buttonBox-Contracted'}"> -->
+                            <Table 
+                            id="chartTable"
+                            class="custom-pl-plan-chart-table"
+                            inset="false"
+                            items="{projectDetailModel>/}"                                
+                            visible="true">
+                                <columns >
+                                    <Column width="35%" hAlign="Begin">
+                                        <HBox justifyContent="Center" width="100%">
+                                            <Button width="100%" text="프로젝트명" press="onTableSort" icon="{=${uiModel>/sortTarget} === 'biz_opp_nm' ? ${uiModel>/sortIcon} : ''}" iconFirst="false"/>
+                                        </HBox>
+                                    </Column>
+                                    <Column width="14%" hAlign="Begin">
+                                        <HBox justifyContent="Center" width="100%">
+                                            <Button width="100%" text="고객"  press="onTableSort" icon="{=${uiModel>/sortTarget} === 'cstco_nm' ? ${uiModel>/sortIcon} : ''}" iconFirst="false" />
+                                            
+                                        </HBox>
+                                    </Column>
+                                    <Column width="10%" hAlign="End">
+                                        <HBox justifyContent="Center" width="100%">
+                                            <Button width="100%" text="규모"  press="onTableSort" icon="{=${uiModel>/sortTarget} === 'prj_amt' ? ${uiModel>/sortIcon} : ''}" iconFirst="false"/>
+                                            
+                                        </HBox>
+                                    </Column>
+                                    <Column width="13%" hAlign="Begin">
+                                        <HBox justifyContent="Center" width="100%">
+                                            <Button width="100%" text="수주조직"  press="onTableSort" icon="{=${uiModel>/sortTarget} === 'rodr_org_name' ? ${uiModel>/sortIcon} : ''}" iconFirst="false"/>
+                                        </HBox>
+                                    </Column>
+                                    <Column width="13%" hAlign="Begin" visible="{=${buttonBox>/option} !== 'buttonBox-Lead'}">
+                                        <HBox justifyContent="Center" width="100%">
+                                            <Button width="100%" press="onTableSort" text="매출조직" visible="{=${buttonBox>/option} === 'buttonBox-Contracted'}"
+                                            icon="{=${uiModel>/sortTarget} === 'sale_org_name' ? ${uiModel>/sortIcon} : ''}" iconFirst="false"
+                                            />
+                                            <Button width="100%" press="onTableSort" text="사유" visible="{=${buttonBox>/option} === 'buttonBox-DealLost' || ${buttonBox>/option} === 'buttonBox-Deselected'}"
+                                            icon="{=${uiModel>/sortTarget} === 'cls_rsn_tp_nm' ? ${uiModel>/sortIcon} : ''}" iconFirst="false"
+                                            />
+                                            
+                                        </HBox>
+                                    </Column>
+                                    <Column width="10%" hAlign="Center">
+                                        <HBox>
+                                            <Button width="100%" press="onTableSort" text="확보일" visible="{=${buttonBox>/option} === 'buttonBox-Contracted'}"
+                                            icon="{=${uiModel>/sortTarget} === 'deal_stage_chg_dt' ? ${uiModel>/sortIcon} : ''}" iconFirst="false"/>
+                                            <Button width="100%" press="onTableSort"  text="예상 계약체결일" visible="{=${buttonBox>/option} === 'buttonBox-Lead'}"
+                                            icon="{=${uiModel>/sortTarget} === 'expected_contract_date' ? ${uiModel>/sortIcon} : ''}" iconFirst="false"/>
+                                            <Button width="100%" press="onTableSort"  text="실주일" visible="{=${buttonBox>/option} === 'buttonBox-DealLost'}"
+                                            icon="{=${uiModel>/sortTarget} === 'deal_stage_chg_dt' ? ${uiModel>/sortIcon} : ''}" iconFirst="false"/>
+                                            <Button width="100%" press="onTableSort"  text="포기일" visible="{=${buttonBox>/option} === 'buttonBox-Deselected'}"
+                                            icon="{=${uiModel>/sortTarget} === 'deal_stage_chg_dt' ? ${uiModel>/sortIcon} : ''}" iconFirst="false"/>
+                                        </HBox>
+                                    </Column>
+                                    <Column width="0.01%" visible="{=${buttonBox>/option} === 'buttonBox-Lead'}"/>
+                                    <Column width="5%" hAlign="End" class="" popinDisplay="WithoutHeader" />
+                                    <Column minScreenWidth="100000px" popinDisplay="WithoutHeader" demandPopin="true" />
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <HBox width="100%" gap="9px" class="prj-box" alignItems="Center">
+                                                <Text text="{projectDetailModel>biz_opp_nm}" class="custom-text-bold" wrapping="false" tooltip="{projectDetailModel>biz_opp_nm}"/>
+                                                <Text text="{= ${projectDetailModel>org}.length + '개 조직'}"
+                                                    visible="{= ${projectDetailModel>org}.length > 1}"
+                                                    class="org-bedge"/>
+                                            </HBox>
+                                            <HBox>
+                                                <Text wrapping="false" tooltip="{projectDetailModel>cstco_nm}" text="{projectDetailModel>cstco_nm}" />
+                                            </HBox>
+                                            <HBox justifyContent="End">
+                                                <Text tooltip="{parts:[{path:'projectDetailModel>prj_amt'},{value:'billion_tooltip'}],formatter: '.formatter'}" text="{parts:[{path:'projectDetailModel>prj_amt'},{value:'billion2'}],formatter: '.formatter'}" wrapping="false" visible="{=${buttonBox>/option} === 'buttonBox-Contracted'}" class="table-amt" />
+                                                <Text tooltip="{parts:[{path:'projectDetailModel>prj_amt'},{value:'billion_tooltip'}],formatter: '.formatter'}" text="{parts:[{path:'projectDetailModel>prj_amt'},{value:'billion2'}],formatter: '.formatter'}" wrapping="false" visible="{=${buttonBox>/option} === 'buttonBox-Lead'}" class="text-color blue semi"/>                                  
+                                                <Text tooltip="{parts:[{path:'projectDetailModel>prj_amt'},{value:'billion_tooltip'}],formatter: '.formatter'}" text="{parts:[{path:'projectDetailModel>prj_amt'},{value:'billion2'}],formatter: '.formatter'}" wrapping="false" visible="{=${buttonBox>/option} === 'buttonBox-DealLost'}" class="text-color red semi"/>                                  
+                                                <Text tooltip="{parts:[{path:'projectDetailModel>prj_amt'},{value:'billion_tooltip'}],formatter: '.formatter'}" text="{parts:[{path:'projectDetailModel>prj_amt'},{value:'billion2'}],formatter: '.formatter'}" wrapping="false" visible="{=${buttonBox>/option} === 'buttonBox-Deselected'}" class="text-color orange semi"/> 
+                                            </HBox>
+                                            <HBox>
+                                                <Text text="{projectDetailModel>rodr_org_name}" tooltip="{projectDetailModel>rodr_org_name}" wrapping="false"/>
+                                            </HBox>
+                                            <HBox justifyContent="Center" visible="{=${buttonBox>/option} !== 'buttonBox-Lead'}">                                                
+                                                <Text text="{projectDetailModel>sale_org_name}" tooltip="{projectDetailModel>sale_org_name}" wrapping="false" visible="{=${buttonBox>/option} === 'buttonBox-Contracted'}"/>
+                                                <Text text="{projectDetailModel>cls_rsn_tp_nm}" tooltip="{projectDetailModel>cls_rsn_tp_nm}" wrapping="false" visible="{=${buttonBox>/option} !== 'buttonBox-Contracted'}"/>
+                                            </HBox>
+                                            <HBox justifyContent="Center">
+                                                <Text wrapping="false" tooltip="{projectDetailModel>expected_contract_date}" text="{parts:[{path:'projectDetailModel>expected_contract_date'},{value:'date'}],formatter: '.formatter'}" visible="{=${buttonBox>/option} === 'buttonBox-Lead'}"/>
+                                                <Text wrapping="false" tooltip="{projectDetailModel>deal_stage_chg_dt}" text="{parts:[{path:'projectDetailModel>deal_stage_chg_dt'},{value:'date'}],formatter: '.formatter'}" visible="{=${buttonBox>/option} !== 'buttonBox-Lead'}"/>
+                                            </HBox>
+
+                                            <HBox justifyContent="Center" visible="{=${buttonBox>/option} === 'buttonBox-Lead'}">
+                                                <Text text=""/>
+                                            </HBox>
+
+                                            <Avatar 
+                                            src="sap-icon://navigation-down-arrow" 
+                                            visible="{= ${projectDetailModel>org}.length > 1}" 
+                                            customDisplaySize="1.25rem"
+                                            displaySize="Custom"
+                                            showBorder="true"
+                                            class="custom-collapse" 
+                                            press="onRowShiftAction"/>
+                                            <Table headerText="매출조직별 상세 구성" 
+                                                items="{path:'projectDetailModel>org',templateShareable:false}" 
+                                                class="detail-table"
+                                                visible="false">
+                                                <columns>
+                                                    <Column width="80%" popinDisplay="WithoutHeader"/>
+                                                    <Column hAlign="End" width="20%" popinDisplay="WithoutHeader" />
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem>
+                                                        <HBox alignItems="Center" class="detail-box" gap="5px">
+                                                            <core:Icon src="sap-icon://accept"/>
+                                                            <Text text="{projectDetailModel>sale_org_name}({projectDetailModel>sales_ratio}%)" tooltip="{projectDetailModel>sale_org_name}({projectDetailModel>sales_ratio}%)" wrapping="false"/>
+                                                        </HBox>
+                                                        <FormattedText 
+                                                            htmlText="{
+                                                                path:'projectDetailModel>prj_amt',
+                                                                formatter:'.onFormatDetailAmt'
+                                                            }"
+                                                            tooltip="{
+                                                                path:'projectDetailModel>prj_amt',
+                                                                formatter:'.onFormatDetailAmtTooltip'
+                                                            }"
+                                                            class="sapUiSmallMarginEnd"
+                                                        />
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                            <HBox width="100%" justifyContent="Center" id="pagingBox" class="sapUiTinyMarginTop">
+                                <Button icon="sap-icon://close-command-field" press="onPagingButtonActive" class="DetailChart-Button"/>
+                                <Button icon="sap-icon://navigation-left-arrow" press="onPagingButtonActive" class="DetailChart-Button"/>
+                                <Button press="onPagingButtonActive" class="DetailChart-Button"/>
+                                <Button press="onPagingButtonActive" class="DetailChart-Button"/>
+                                <Button press="onPagingButtonActive" class="DetailChart-Button"/>
+                                <Button press="onPagingButtonActive" class="DetailChart-Button"/>
+                                <Button press="onPagingButtonActive" class="DetailChart-Button"/>
+                                <Button icon="sap-icon://navigation-right-arrow" press="onPagingButtonActive" class="DetailChart-Button"/>
+                                <Button icon="sap-icon://open-command-field" press="onPagingButtonActive" class="DetailChart-Button"/>
+                            </HBox>
+                            
+                        </VBox>
+                    
+                    </VBox>
+                </VBox>
+            </ScrollContainer>
+        </content>
+    </Panel>
+</mvc:View>

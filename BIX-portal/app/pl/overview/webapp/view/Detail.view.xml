@@ -1,0 +1,70 @@
+<mvc:View 
+    xmlns="sap.m"
+    xmlns:w="sap.ui.integration.widgets"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    controllerName="bix.pl.overview.controller.Detail"
+    width="100%"
+    height="100%">
+    <Page showHeader="false" enableScrolling="true" class="custom-page-backcolor">
+        <content>
+            <FlexBox width="100%" height="100%" direction="Column" fitContainer="true">
+                <Toolbar height="4rem" style="Clear" design="Info" class="custom-background-transparent custom-no-padding" >
+                    <HeaderContainer id="detailContainer" content="{detailModel>/}" showDividers="false" width="100%" class="depth-container">
+                        <ToggleButton text="{detailModel>name}" press=".onPressMenuTitle($event,${detailModel>detail_path})" 
+                            visible="{= ${hashModel>/page} === ${detailModel>page_path}}"
+                            pressed="{= ${hashModel>/detail} === ${detailModel>detail_path}}"
+                            enabled="{= !${detailModel>disabled}}"
+                            class="custom-pl-depth-btn">
+                            <customData>
+                                <core:CustomData key="text" value="{detailModel>name}" writeToDom="true"/> 
+                            </customData>
+                        </ToggleButton>
+                    </HeaderContainer>
+                    <!-- AI 현황 분석 버튼 추가
+                    <Button id="aiAnalysisBtn" 
+                        text="AI 현황 분석" 
+                        icon="sap-icon://insight-from-dataset" 
+                        type="Emphasized" 
+                        press=".onPressAIAnalysis"
+                        tooltip="AI를 활용한 현황 분석 수행"
+                        class="sapUiSmallMarginBegin"/>
+                    -->
+                </Toolbar>
+
+                <Toolbar height="4.5rem" style="Clear" design="Solid" class="custom-border-radius custom-pl-section-padding sapUiSmallMarginBottom">
+                    <SegmentedButton id="segmentedButton" selectedKey="{hashModel>/detailType}" selectionChange="onSelectionChange" class="custom-segment-btn">
+                        <items>
+                            <SegmentedButtonItem key="chart" icon="sap-icon://vertical-waterfall-chart" text="차트"/>
+                            <SegmentedButtonItem key="detail" icon="sap-icon://Chart-Tree-Map" text="디테일" />
+                        </items>
+                        <layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+                    </SegmentedButton>
+                    
+                    <ToolbarSpacer />      
+                    
+                    <!-- <Button text="메모" class="custom-text-semibold" icon="sap-icon://notes" type="Neutral" press="onExpandMemo"
+                    visible="{= ${main_userModel>/auth} === '관리자' || ${main_userModel>/auth} === 'SYS ADMIN'}"/> -->
+                    <!-- <Button text="PDF 다운로드" class="custom-text-semibold" icon="sap-icon://pdf-attachment" type="Neutral" press="onPDFDownload" visible="false"/> -->
+                    <!-- <ToolbarSeparator visible="{= ${envModel>/env} !== 'DEV' ? false : true}"/> -->
+                </Toolbar>
+
+                <!-- <VBox width="100%" height="1px" fitContainer="true" alignItems="Center" renderType="Bare" class="custom-background-white">
+                    <OverflowToolbar width="calc(100% - 1rem)" height="1px" style="Standard" design="Solid" />
+                </VBox> -->
+
+                <FlexBox id="viewPanel" width="100%" height="calc(100% - 10.5rem)" direction="Column" 
+                    backgroundDesign="Solid" fitContainer="true"
+                    class="custom-pl-detail-section-padding custom-border-radius">
+                    <w:Card id="detailCard" width="100%" height="100%" class="custom-no-box-shadow custom-card-size" 
+                        useProgressiveDisclosure="false" busyIndicatorDelay="0">
+                        <w:layoutData>
+                            <FlexItemData growFactor="1" />
+                        </w:layoutData>
+                    </w:Card>
+                </FlexBox>
+            </FlexBox>
+        </content>
+    </Page>
+</mvc:View>

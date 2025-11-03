@@ -1,0 +1,147 @@
+/*
+* SFDC DT 과제 정보
+*/
+PROCEDURE P_IF_COMMON_CUSTOMER_SFDC_RCV
+    (
+        IN VER NVARCHAR(20),
+        IN JSONData  CLOB
+    )
+LANGUAGE SQLSCRIPT SQL SECURITY INVOKER AS
+BEGIN
+
+    DECLARE V_IF_TABLE NVARCHAR(50) := 'COMMON_IF_CUSTOMER';
+    DECLARE V_USER_NAME NVARCHAR(10) = 'IF_SYS';
+	DECLARE V_START_TIME TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
+	DECLARE V_INSERT_CNT INTEGER := 0;
+
+    DELETE FROM COMMON_IF_CUSTOMER WHERE VER = :VER;
+
+	MERGE INTO COMMON_IF_CUSTOMER AS T
+	USING (
+		SELECT
+			-- 인터페이스 정보
+			:VER AS VER,
+			NULL AS FLAG,
+			-- 인터페이스 JSON 데이터 컬럼
+			CASE
+				WHEN JT.CODE LIKE '000000000%' THEN JT.SFDC_ID
+				WHEN JT.CODE = '0' THEN JT.SFDC_ID
+				WHEN JT.CODE IS NULL THEN JT.SFDC_ID
+				WHEN JT.CODE = '' THEN JT.SFDC_ID
+			ELSE JT.CODE
+			END AS CODE,
+			JT.NAME,
+			JT.BIZ_TP_ACCOUNT_CD,
+			CASE UPPER(JT.RELSCO_YN)
+				WHEN 'TRUE' THEN FALSE
+				WHEN 'FALSE' THEN TRUE
+			ELSE FALSE
+			END AS RELSCO_YN,
+			CASE UPPER(JT.TEMP_YN)
+				WHEN 'TRUE' THEN FALSE
+				WHEN 'FALSE' THEN TRUE
+			ELSE FALSE
+			END AS USE_YN
+		FROM
+			-- I/F API의 JSON PROPERTY 의 KEY값과 IF 테이블 컬럼명 매핑
+			JSON_TABLE (:JSONData, '$.records[*]'
+			COLUMNS
+				(
+					CODE 				NVARCHAR(10)		PATH '$.RegistrationNumber__c',				--고객 코드
+					NAME 				NVARCHAR(300)		PATH '$.Name',			--고객사 명
+					BIZ_TP_ACCOUNT_CD	NVARCHAR(10)		PATH '$.Type',
+					RELSCO_YN			NVARCHAR(20)		PATH '$.IsInternal_fm__c',		--관계사 여부
+					TEMP_YN             NVARCHAR(20)		PATH '$.IsTempAccount__c',		--삭제 여부
+					SFDC_ID             NVARCHAR(30) 		PATH '$.Id'
+				)
+			) AS JT
+	) AS S
+	ON (
+		T.VER = :VER
+		AND T.CODE = S.CODE
+	)
+	WHEN MATCHED THEN
+		UPDATE SET
+			T.BIZ_TP_ACCOUNT_CD = S.BIZ_TP_ACCOUNT_CD,
+			T.MODIFIEDAT = :V_START_TIME,
+			T.MODIFIEDBY = :V_USER_NAME
+	WHEN NOT MATCHED THEN 
+		INSERT (
+			CREATEDAT,
+			CREATEDBY,
+			MODIFIEDAT,
+			MODIFIEDBY,
+			VER,
+			CODE,
+			NAME,
+			RELSCO_YN,
+			BIZ_TP_ACCOUNT_CD,
+			USE_YN
+		)
+		VALUES (
+			:V_START_TIME,
+			:V_USER_NAME,
+			:V_START_TIME,
+			:V_USER_NAME,
+			S.VER,
+			S.CODE,
+			S.NAME,
+			S.RELSCO_YN,
+			S.BIZ_TP_ACCOUNT_CD,
+			S.USE_YN
+		);
+
+    -- INSERT INTO COMMON_IF_CUSTOMER (
+	-- 	-- 인터페이스 정보
+	-- 	VER,
+	-- 	FLAG,
+	-- 	-- 인터페이스 테이블 컬럼
+	-- 	CODE, NAME, RELSCO_YN, USE_YN
+	-- )
+	-- WITH JSONData AS (SELECT :JSONData as JSONData FROM DUMMY) 
+	-- SELECT
+	-- 	-- 인터페이스 정보
+	-- 	:VER AS VER,
+	-- 	NULL AS FLAG,
+	-- 	-- 인터페이스 JSON 데이터 컬럼
+	-- 	CASE
+    --         WHEN JT.CODE LIKE '000000000%' THEN JT.SFDC_ID
+    --         WHEN JT.CODE = '0' THEN JT.SFDC_ID
+    --         WHEN JT.CODE IS NULL THEN JT.SFDC_ID
+    --         WHEN JT.CODE = '' THEN JT.SFDC_ID
+    --     ELSE JT.CODE
+    --     END AS CODE,
+    --     JT.NAME,
+	-- 	CASE UPPER(JT.RELSCO_YN)
+	-- 		WHEN 'TRUE' THEN FALSE
+	-- 		WHEN 'FALSE' THEN TRUE
+	-- 	ELSE FALSE
+	-- 	END AS RELSCO_YN,
+	-- 	CASE UPPER(JT.TEMP_YN)
+	-- 		WHEN 'TRUE' THEN FALSE
+	-- 		WHEN 'FALSE' THEN TRUE
+	-- 	ELSE FALSE
+	-- 	END AS USE_YN
+	-- FROM
+	-- 	-- I/F API의 JSON PROPERTY 의 KEY값과 IF 테이블 컬럼명 매핑
+	-- 	JSON_TABLE (JSONData.JSONData, '$.records[*]'
+	-- 	COLUMNS
+	-- 		(
+	-- 			CODE 				NVARCHAR(10)		PATH '$.RegistrationNumber__c',				--고객 코드
+	-- 			NAME 				NVARCHAR(300)		PATH '$.Name',			--고객사 명
+	-- 			TYPE				NVARCHAR(10)		PATH '$.Type',
+	-- 			BIZ_TYPE			NVARCHAR(30)		PATH '$.TypeName',			--업종 구분 RCID
+	-- 			RELSCO_YN			NVARCHAR(20)		PATH '$.IsInternal_fm__c',		--관계사 여부
+	-- 			TEMP_YN             NVARCHAR(20)		PATH '$.IsTempAccount__c',		--삭제 여부
+    --             SFDC_ID             NVARCHAR(30) 		PATH '$.Id'
+	-- 		)
+	-- 	) AS JT;
+
+	V_INSERT_CNT = ::ROWCOUNT;
+
+	INSERT INTO COMMON_INTERFACE_LOG
+	(VER, UUID, CREATEDAT, IF_STEP, SOURCE, TABLE_NAME, PROCEDURE_NAME, EXECUTE_TIME, ROW_COUNT, SUCCESS_YN, ERR_CD, LOG)
+	VALUES
+	(:VER, SYSUUID, CURRENT_TIMESTAMP, 'RCV', 'SFDC', :V_IF_TABLE, ::CURRENT_OBJECT_NAME, ROUND(SECONDS_BETWEEN(CURRENT_TIMESTAMP, :V_START_TIME) * 1000,0), :V_INSERT_CNT, true, null, null);
+
+END;

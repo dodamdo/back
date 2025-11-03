@@ -1,0 +1,78 @@
+<mvc:View controllerName="bix.card.monthlyCompletedContract.card"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form"
+    height="100%"
+    width="100%"
+    displayBlock="true"
+    busyIndicatorDelay="0"
+    busy="{ui>/bBusyFlag}"
+>   
+    <form:SimpleForm id="cardContent" class="custom-back-white">
+        <form:content>
+            <VBox>            
+                <VBox class="custom-card-box-padding" visible="{=!!${Model>/first}}">                    
+                    <HBox >
+                        <VBox class="custom-card-circle-box red" width="15%">
+                            <Text emptyIndicatorMode="On" text="{Model>/first/biz_tp_account_nm}" textAlign="Center" width="100%"/>
+                        </VBox>
+                        <HBox width="85%" class="custom-card-box-one-line sapUiTinyMarginBegin" wrap="Wrap" renderType="Bare" alignContent="Center">
+                            <Text emptyIndicatorMode="On" text="{Model>/first/biz_opp_nm}" />                        
+                            <Text emptyIndicatorMode="On" text="({path: 'Model>/first/rodr_amt', formatter: '._formatTotal'}억)" class="custom-negative-state sapUiTinyMarginBegin"/>
+                        </HBox>
+                    </HBox>                    
+                </VBox>
+
+                <VBox class="custom-card-box-padding" visible="{=!!${Model>/second}}">                    
+                    <HBox >
+                        <VBox class="custom-card-circle-box red" width="15%">
+                            <Text emptyIndicatorMode="On" text="{Model>/second/biz_tp_account_nm}" textAlign="Center" width="100%"/>
+                        </VBox>
+                        <HBox width="85%" class="custom-card-box-one-line sapUiTinyMarginBegin" wrap="Wrap" renderType="Bare" alignContent="Center">
+                            <Text emptyIndicatorMode="On" text="{Model>/second/biz_opp_nm}" />                        
+                            <Text emptyIndicatorMode="On" text="({path: 'Model>/second/rodr_amt', formatter: '._formatTotal'}억)" class="custom-negative-state sapUiTinyMarginBegin"/>
+                        </HBox>
+                    </HBox>                    
+                </VBox>
+
+                <VBox class="custom-card-box-padding" visible="{=!!${Model>/third}}">                    
+                    <HBox >
+                        <VBox class="custom-card-circle-box red" width="15%">
+                            <Text emptyIndicatorMode="On" text="{Model>/third/biz_tp_account_nm}" textAlign="Center" width="100%"/>
+                        </VBox>
+                        <HBox width="85%" class="custom-card-box-one-line sapUiTinyMarginBegin" wrap="Wrap" renderType="Bare" alignContent="Center">
+                            <Text emptyIndicatorMode="On" text="{Model>/third/biz_opp_nm}" />                        
+                            <Text emptyIndicatorMode="On" text="({path: 'Model>/third/rodr_amt', formatter: '._formatTotal'}억)" class="custom-negative-state sapUiTinyMarginBegin"/>
+                        </HBox>
+                    </HBox>                    
+                </VBox>
+
+                <VBox class="custom-card-box-padding" visible="{=!!${Model>/forth}}">                    
+                    <HBox >
+                        <VBox class="custom-card-circle-box red" width="15%">
+                            <Text emptyIndicatorMode="On" text="{Model>/forth/biz_tp_account_nm}" textAlign="Center" width="100%"/>
+                        </VBox>
+                        <HBox width="85%" class="custom-card-box-one-line sapUiTinyMarginBegin" wrap="Wrap" renderType="Bare" alignContent="Center">
+                            <Text emptyIndicatorMode="On" text="{Model>/forth/biz_opp_nm}" />                        
+                            <Text emptyIndicatorMode="On" text="({path: 'Model>/forth/rodr_amt', formatter: '._formatTotal'}억)" class="custom-negative-state sapUiTinyMarginBegin"/>
+                        </HBox>
+                    </HBox>                    
+                </VBox>
+
+                <VBox class="custom-card-box-padding" visible="{=!!${Model>/account1thName}}">                    
+                    <HBox>
+                        <VBox class="custom-card-circle-box gray" width="15%">
+                            <Text emptyIndicatorMode="On" text="{Model>/etcName}" textAlign="Center" width="100%"/>
+                        </VBox>
+                        <HBox width="85%" class="custom-card-box-one-line sapUiTinyMarginBegin" wrap="Wrap" renderType="Bare" alignContent="Center">
+                            <Text emptyIndicatorMode="On" text="{Model>/account1thName} 등 {Model>/etcCount}건" />                        
+                            <Text emptyIndicatorMode="On" text="({path: 'Model>/etcAmount', formatter: '._formatTotal'}억)" class="custom-negative-state sapUiTinyMarginBegin"/>
+                        </HBox>
+                    </HBox>                    
+                </VBox>
+
+                
+            </VBox>
+        </form:content>
+    </form:SimpleForm>         
+</mvc:View>

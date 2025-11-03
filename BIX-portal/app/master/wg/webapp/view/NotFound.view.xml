@@ -1,0 +1,15 @@
+<mvc:View
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:tnt="sap.tnt"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    core:require="{ formatMessage: 'sap/base/strings/formatMessage' }"
+>
+    <Page>
+        <IllustratedMessage illustrationType="sapIllus-PageNotFound"></IllustratedMessage>
+    </Page>
+</mvc:View>

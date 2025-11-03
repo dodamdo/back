@@ -1,0 +1,23 @@
+{
+  "name": "bix.common.ai",
+  "version": "0.0.1",
+  "private": true,
+  "description": "A shared library",
+  "keywords": [
+    "ui5",
+    "openui5",
+    "sapui5"
+  ],
+  "main": "webapp/index.html",
+  "scripts": {
+    "build:cf": "ui5 build preload --clean-dest --config ui5-deploy.yaml",
+    "build_old": "ui5 build -a --clean-dest",
+    "build": "ui5 build -a --clean-dest",
+    "deploy-config": "fiori add deploy-config"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^4.0.30",
+    "@sap/ux-ui5-tooling": "^1.19.0",
+    "ui5-task-zipper": "^3.4.4"
+  }
+}

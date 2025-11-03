@@ -1,0 +1,38 @@
+<mvc:View
+    controllerName="bix.card.deliveryMonthlyContent1_1.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    height="100%"
+    width="100%"
+    displayBlock="true"
+>
+    <VBox id="cardContent" 
+          class="custom-ai-report-test-delivery-content1_1-container"
+          busy="{LLMModel>/isLoading}">
+        <VBox width="100%">
+            <!--VBox width="100%" 
+                visible="{= !${LLMModel>/isLoading}}"
+                class="custom-ai-report-summary-box sapUiTinyMarginBottom">
+                <Title text="Summary" ></Title>
+                <VBox width="100%" class="smry-box">
+                    <Text text="긍정요인: {LLMModel>/positive}" class="review-positive sapUiTinyMarginBegin" />
+                    <Text text="부정요인: {LLMModel>/negative}" class="review-negative sapUiTinyMarginBegin" />
+                </VBox>
+            </VBox-->
+            <Text text="{LLMModel>/title}" 
+                  class="custom-ai-report-review-header sapUiTinyMarginBegin" />
+            <VBox visible="{LLMModel>/isLoading}" 
+                  width="100%" 
+                  alignItems="Center" 
+                  justifyContent="Center" 
+                  class="sapUiMediumMargin">
+                <Text text="AI 보고서 생성중입니다." 
+                      class="custom-ai-report-review-content" 
+                      textAlign="Center" />
+            </VBox>
+            <FormattedText visible="{= !${LLMModel>/isLoading}}"
+               htmlText="{LLMModel>/full}"
+               class="custom-ai-report-review-content sapUiTinyMarginBegin" />
+        </VBox>
+    </VBox>
+</mvc:View>

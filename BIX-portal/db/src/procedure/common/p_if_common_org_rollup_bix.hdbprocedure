@@ -1,0 +1,445 @@
+PROCEDURE P_IF_COMMON_ORG_ROLLUP_BIX (
+	IN VER NVARCHAR(20),
+	OUT O_RESULT TABLE (
+		RESULT_CODE NVARCHAR(30)
+		, VER NVARCHAR(20)
+		, SQL_ERROR_CODE NVARCHAR(30)
+		, SQL_ERROR_MESSAGE NVARCHAR(500)
+	)
+)
+LANGUAGE SQLSCRIPT
+SQL SECURITY INVOKER
+AS
+BEGIN
+USING SQLSCRIPT_PRINT AS LIB;
+
+	DECLARE V_USER_NAME NVARCHAR(10) = 'IF_SYS';
+	DECLARE V_START_TIME TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
+	DECLARE V_IF_TABLE NVARCHAR(50) DEFAULT 'COMMON_IF_ORG';
+	DECLARE V_INSERT_CNT INTEGER = 0;
+	DECLARE V_DUMMY INTEGER;
+
+	/* SQL ERROR 처리 */
+	DECLARE EXIT HANDLER FOR SQLEXCEPTION
+	BEGIN
+		ROLLBACK;
+
+		:O_RESULT.INSERT(('NG', :VER, ::SQL_ERROR_CODE, SUBSTR(::SQL_ERROR_MESSAGE,0,500)));
+
+		INSERT INTO COMMON_INTERFACE_LOG
+		(VER, UUID, CREATEDAT, IF_STEP, SOURCE, TABLE_NAME, PROCEDURE_NAME, EXECUTE_TIME, ROW_COUNT, SUCCESS_YN, ERR_CD, LOG)
+		VALUES
+		(:VER, SYSUUID, CURRENT_TIMESTAMP, 'TRSF', 'COMMON_IF_ORG', :V_IF_TABLE, ::CURRENT_OBJECT_NAME, NULL, NULL, false, ::SQL_ERROR_CODE, SUBSTR(::SQL_ERROR_MESSAGE,0,500));
+
+	END;
+
+	/***********************************************
+	VALIDATION
+	***********************************************/
+
+	:O_RESULT.INSERT(('OK', :VER, NULL, '[OK]-STEP [PROCEDURE START]'));
+
+	-- [STEP-1] I/F 테이블 확인 (해당 버전 데이터가 IF 테이블에 존재하는지 체크)
+	
+	SELECT 1
+	INTO V_DUMMY
+	FROM COMMON_ORG
+	WHERE VER = :VER
+	-- AND FLAG IS NULL	-- FLAG 사용 의미가 없어짐, 우선 생략 추후 제거 or 로직 정리
+	LIMIT 1
+	;
+		
+	-- [STEP-2] IF DATA 등록
+	V_START_TIME = CURRENT_TIMESTAMP;
+	V_IF_TABLE = 'COMMON_ORG_ROLLUP';
+
+	DELETE FROM COMMON_ORG_ROLLUP WHERE VER = :VER;
+
+	ORG_TP_HIERACHY = SELECT
+	__select_2___0.org_lv1_type,
+	__select_2___0.org_lv1_id,
+	__select_2___0.org_lv2_type,
+	__select_2___0.org_lv2_id,
+	__select_2___0.org_lv3_type,
+	__select_2___0.org_lv3_id,
+	__select_2___0.org_lv4_type,
+	__select_2___0.org_lv5_type,
+	__select_2___0.org_lv6_type
+	FROM (SELECT DISTINCT
+		lv1_6.type AS org_lv1_type,
+		lv1_6.id AS org_lv1_id,
+		lv2_5.type AS org_lv2_type,
+		lv2_5.id AS org_lv2_id,
+		lv3_4.type AS org_lv3_type,
+		lv3_4.id AS org_lv3_id,
+		lv4_3.type AS org_lv4_type,
+		lv5_2.type AS org_lv5_type,
+		lv6_1.type AS org_lv6_type
+	FROM (((((common_org AS lv6_1 LEFT JOIN common_org AS lv5_2 ON lv6_1.parent = lv5_2.id AND lv6_1.ver = lv5_2.ver AND lv6_1.ver = (SELECT
+		common_version_7.ver
+		FROM common_version AS common_version_7
+		WHERE common_version_7.tag = 'C')) LEFT JOIN common_org AS lv4_3 ON lv5_2.parent = lv4_3.id AND lv6_1.ver = lv4_3.ver) LEFT JOIN common_org AS lv3_4 ON lv4_3.parent = lv3_4.id AND lv6_1.ver = lv3_4.ver) LEFT JOIN common_org AS lv2_5 ON lv3_4.parent = lv2_5.id AND lv6_1.ver = lv2_5.ver) LEFT JOIN common_org AS lv1_6 ON lv2_5.parent = lv1_6.id AND lv6_1.ver = lv1_6.ver)
+	WHERE lv1_6.type IS NOT NULL) AS __select_2___0;
+
+	ORG_FLATTEN = SELECT
+	__select_2___0.lv1_id,
+	__select_2___0.lv1_name,
+	__select_2___0.lv1_type,
+	__select_2___0.lv1_ccorg_cd,
+	__select_2___0.lv1_sort_order,
+	__select_2___0.lv2_id,
+	__select_2___0.lv2_name,
+	__select_2___0.lv2_type,
+	__select_2___0.lv2_ccorg_cd,
+	__select_2___0.lv2_sort_order,
+	__select_2___0.lv3_id,
+	__select_2___0.lv3_name,
+	__select_2___0.lv3_type,
+	__select_2___0.lv3_ccorg_cd,
+	__select_2___0.lv3_sort_order,
+	__select_2___0.lv4_id,
+	__select_2___0.lv4_name,
+	__select_2___0.lv4_type,
+	__select_2___0.lv4_ccorg_cd,
+	__select_2___0.lv4_sort_order,
+	__select_2___0.lv5_id,
+	__select_2___0.lv5_name,
+	__select_2___0.lv5_type,
+	__select_2___0.lv5_ccorg_cd,
+	__select_2___0.lv5_sort_order,
+	__select_2___0.lv6_id,
+	__select_2___0.lv6_name,
+	__select_2___0.lv6_type,
+	__select_2___0.lv6_ccorg_cd,
+	__select_2___0.lv6_order,
+	__select_2___0.lv6_sort_order,
+	__select_2___0.lv6_parent
+	FROM (SELECT
+		lv1_6.id AS lv1_id,
+		lv1_6.name AS lv1_name,
+		lv1_6.type AS lv1_type,
+		lv1_6.ccorg_cd AS lv1_ccorg_cd,
+		lv1_6.sort_order AS lv1_sort_order,
+		lv2_5.id AS lv2_id,
+		lv2_5.name AS lv2_name,
+		lv2_5.type AS lv2_type,
+		lv2_5.ccorg_cd AS lv2_ccorg_cd,
+		lv2_5.sort_order AS lv2_sort_order,
+		lv3_4.id AS lv3_id,
+		lv3_4.name AS lv3_name,
+		lv3_4.type AS lv3_type,
+		lv3_4.ccorg_cd AS lv3_ccorg_cd,
+		lv3_4.sort_order AS lv3_sort_order,
+		lv4_3.id AS lv4_id,
+		lv4_3.name AS lv4_name,
+		lv4_3.type AS lv4_type,
+		lv4_3.ccorg_cd AS lv4_ccorg_cd,
+		lv4_3.sort_order AS lv4_sort_order,
+		lv5_2.id AS lv5_id,
+		lv5_2.name AS lv5_name,
+		lv5_2.type AS lv5_type,
+		lv5_2.ccorg_cd AS lv5_ccorg_cd,
+		lv5_2.sort_order AS lv5_sort_order,
+		lv6_1.id AS lv6_id,
+		lv6_1.name AS lv6_name,
+		lv6_1.type AS lv6_type,
+		lv6_1.ccorg_cd AS lv6_ccorg_cd,
+		lv6_1.sort_order AS lv6_sort_order,
+		lv6_1."ORDER" AS lv6_order,
+		lv6_1.parent AS lv6_parent
+	FROM (((((common_org AS lv6_1 LEFT JOIN common_org AS lv5_2 ON lv6_1.parent = lv5_2.id AND lv6_1.ver = lv5_2.ver AND lv6_1.ver = :VER
+	) LEFT JOIN common_org AS lv4_3 ON lv5_2.parent = lv4_3.id AND lv6_1.ver = lv4_3.ver) LEFT JOIN common_org AS lv3_4 ON lv4_3.parent = lv3_4.id AND lv6_1.ver = lv3_4.ver) LEFT JOIN common_org AS lv2_5 ON lv3_4.parent = lv2_5.id AND lv6_1.ver = lv2_5.ver) LEFT JOIN common_org AS lv1_6 ON lv2_5.parent = lv1_6.id AND lv6_1.ver = lv1_6.ver)
+	WHERE lv6_1.ver = :VER) AS __select_2___0;
+
+	ORG_UNPIVOT = SELECT
+	__select_2___0.org_id,
+	__select_2___0.org_ccorg_cd,
+	__select_2___0.org_order,
+	__select_2___0.org_sort_order,
+	__select_2___0.org_parent,
+	__select_2___0.org_name,
+	__select_2___0.org_type,
+	__select_2___0.id,
+	__select_2___0.name,
+	__select_2___0.type,
+	__select_2___0.ccorg_cd,
+	__select_2___0.sort_order
+	FROM (SELECT
+		org_flatten_view_1.lv6_id AS org_id,
+		org_flatten_view_1.lv6_ccorg_cd AS org_ccorg_cd,
+		org_flatten_view_1.lv6_order AS org_order,
+		org_flatten_view_1.lv6_sort_order AS org_sort_order,
+		org_flatten_view_1.lv6_parent AS org_parent,
+		org_flatten_view_1.lv6_name AS org_name,
+		org_flatten_view_1.lv6_type AS org_type,
+		org_flatten_view_1.lv1_id AS id,
+		org_flatten_view_1.lv1_name AS name,
+		org_flatten_view_1.lv1_type AS type,
+		org_flatten_view_1.lv1_ccorg_cd AS ccorg_cd,
+		org_flatten_view_1.lv1_sort_order AS sort_order
+	FROM :ORG_FLATTEN AS org_flatten_view_1
+	WHERE org_flatten_view_1.lv1_id IS NOT NULL
+	UNION ALL SELECT
+		org_flatten_view_2.lv6_id AS org_id,
+		org_flatten_view_2.lv6_ccorg_cd AS org_ccorg_cd,
+		org_flatten_view_2.lv6_order AS org_order,
+		org_flatten_view_2.lv6_sort_order AS org_sort_order,
+		org_flatten_view_2.lv6_parent AS org_parent,
+		org_flatten_view_2.lv6_name AS org_name,
+		org_flatten_view_2.lv6_type AS org_type,
+		org_flatten_view_2.lv2_id AS id,
+		org_flatten_view_2.lv2_name AS name,
+		org_flatten_view_2.lv2_type AS type,
+		org_flatten_view_2.lv2_ccorg_cd AS ccorg_cd,
+		org_flatten_view_2.lv2_sort_order AS sort_order
+	FROM :ORG_FLATTEN AS org_flatten_view_2
+	WHERE org_flatten_view_2.lv2_id IS NOT NULL
+	UNION ALL SELECT
+		org_flatten_view_3.lv6_id AS org_id,
+		org_flatten_view_3.lv6_ccorg_cd AS org_ccorg_cd,
+		org_flatten_view_3.lv6_order AS org_order,
+		org_flatten_view_3.lv6_sort_order AS org_sort_order,
+		org_flatten_view_3.lv6_parent AS org_parent,
+		org_flatten_view_3.lv6_name AS org_name,
+		org_flatten_view_3.lv6_type AS org_type,
+		org_flatten_view_3.lv3_id AS id,
+		org_flatten_view_3.lv3_name AS name,
+		org_flatten_view_3.lv3_type AS type,
+		org_flatten_view_3.lv3_ccorg_cd AS ccorg_cd,
+		org_flatten_view_3.lv3_sort_order AS sort_order
+	FROM :ORG_FLATTEN AS org_flatten_view_3
+	WHERE org_flatten_view_3.lv3_id IS NOT NULL
+	UNION ALL SELECT
+		org_flatten_view_4.lv6_id AS org_id,
+		org_flatten_view_4.lv6_ccorg_cd AS org_ccorg_cd,
+		org_flatten_view_4.lv6_order AS org_order,
+		org_flatten_view_4.lv6_sort_order AS org_sort_order,
+		org_flatten_view_4.lv6_parent AS org_parent,
+		org_flatten_view_4.lv6_name AS org_name,
+		org_flatten_view_4.lv6_type AS org_type,
+		org_flatten_view_4.lv4_id AS id,
+		org_flatten_view_4.lv4_name AS name,
+		org_flatten_view_4.lv4_type AS type,
+		org_flatten_view_4.lv4_ccorg_cd AS ccorg_cd,
+		org_flatten_view_4.lv4_sort_order AS sort_order
+	FROM :ORG_FLATTEN AS org_flatten_view_4
+	WHERE org_flatten_view_4.lv4_id IS NOT NULL
+	UNION ALL SELECT
+		org_flatten_view_5.lv6_id AS org_id,
+		org_flatten_view_5.lv6_ccorg_cd AS org_ccorg_cd,
+		org_flatten_view_5.lv6_order AS org_order,
+		org_flatten_view_5.lv6_sort_order AS org_sort_order,
+		org_flatten_view_5.lv6_parent AS org_parent,
+		org_flatten_view_5.lv6_name AS org_name,
+		org_flatten_view_5.lv6_type AS org_type,
+		org_flatten_view_5.lv5_id AS id,
+		org_flatten_view_5.lv5_name AS name,
+		org_flatten_view_5.lv5_type AS type,
+		org_flatten_view_5.lv5_ccorg_cd AS ccorg_cd,
+		org_flatten_view_5.lv5_sort_order AS sort_order
+	FROM :ORG_FLATTEN AS org_flatten_view_5
+	WHERE org_flatten_view_5.lv5_id IS NOT NULL
+	UNION ALL SELECT
+		org_flatten_view_6.lv6_id AS org_id,
+		org_flatten_view_6.lv6_ccorg_cd AS org_ccorg_cd,
+		org_flatten_view_6.lv6_order AS org_order,
+		org_flatten_view_6.lv6_sort_order AS org_sort_order,
+		org_flatten_view_6.lv6_parent AS org_parent,
+		org_flatten_view_6.lv6_name AS org_name,
+		org_flatten_view_6.lv6_type AS org_type,
+		org_flatten_view_6.lv6_id AS id,
+		org_flatten_view_6.lv6_name AS name,
+		org_flatten_view_6.lv6_type AS type,
+		org_flatten_view_6.lv6_ccorg_cd AS ccorg_cd,
+		org_flatten_view_6.lv6_sort_order AS sort_order
+	FROM :ORG_FLATTEN AS org_flatten_view_6) AS __select_2___0;
+
+	INSERT INTO COMMON_ORG_ROLLUP SELECT
+	current_timestamp as CREATEDAT,
+	'BIX' as CREATEDBY,
+	current_timestamp as MODIFIEDAT,
+	'BIX' MODIFIEDBY,
+		:VER as VER,
+	__select_2___0.org_id,
+	__select_2___0.org_ccorg_cd,
+	__select_2___0.org_sort_order,
+	__select_2___0.org_parent,
+	__select_2___0.org_name,
+	__select_2___0.org_level,
+	__select_2___0.org_type,
+	-- __select_2___0.is_delivery,
+	-- __select_2___0.is_total_cc,
+	-- __select_2___0.org_tp,
+	__select_2___0.lv1_id,
+	__select_2___0.lv1_name,
+	__select_2___0.lv1_ccorg_cd,
+	__select_2___0.lv1_sort_order,
+	__select_2___0.lv2_id,
+	__select_2___0.lv2_name,
+	__select_2___0.lv2_ccorg_cd,
+	__select_2___0.lv2_sort_order,
+	__select_2___0.lv3_id,
+	__select_2___0.lv3_name,
+	__select_2___0.lv3_ccorg_cd,
+	__select_2___0.lv3_sort_order,
+	__select_2___0.div_id,
+	__select_2___0.div_name,
+	__select_2___0.div_ccorg_cd,
+	__select_2___0.div_sort_order,
+	__select_2___0.hdqt_id,
+	__select_2___0.hdqt_name,
+	__select_2___0.hdqt_ccorg_cd,
+	__select_2___0.hdqt_sort_order,
+	__select_2___0.team_id,
+	__select_2___0.team_name,
+	__select_2___0.team_ccorg_cd,
+	__select_2___0.team_sort_order
+	FROM (SELECT
+		lv1_1.org_id,
+		CASE WHEN lv1_1.org_ccorg_cd IS NULL THEN org_tp_7.ccorg_cd ELSE lv1_1.org_ccorg_cd END AS org_ccorg_cd,
+		lv1_1.org_order,
+		lv1_1.org_sort_order,
+		CASE WHEN length(lv1_1.org_parent) = 0 THEN NULL ELSE lv1_1.org_parent END AS org_parent,
+		CASE WHEN lv1_1.org_name IS NULL THEN org_tp_7.org_desc ELSE lv1_1.org_name END AS org_name,
+		CASE WHEN lv6_6.org_ccorg_cd IS NOT NULL THEN 'team' WHEN lv5_5.org_ccorg_cd IS NOT NULL THEN 'hdqt' WHEN lv4_4.org_ccorg_cd IS NOT NULL THEN 'div' WHEN lv3_3.org_ccorg_cd IS NOT NULL THEN 'lv3' WHEN lv2_2.org_ccorg_cd IS NOT NULL THEN 'lv2' WHEN lv1_1.org_ccorg_cd IS NOT NULL THEN 'lv1' ELSE NULL END AS org_level,
+		lv1_1.org_type,
+		lv1_1.id AS lv1_id,
+		lv1_1.name AS lv1_name,
+		lv1_1.ccorg_cd AS lv1_ccorg_cd,
+		lv1_1.sort_order AS lv1_sort_order,
+		lv2_2.id AS lv2_id,
+		lv2_2.name AS lv2_name,
+		lv2_2.ccorg_cd AS lv2_ccorg_cd,
+		lv2_2.sort_order AS lv2_sort_order,
+		lv3_3.id AS lv3_id,
+		lv3_3.name AS lv3_name,
+		lv3_3.ccorg_cd AS lv3_ccorg_cd,
+		lv3_3.sort_order AS lv3_sort_order,
+		lv4_4.id AS div_id,
+		lv4_4.name AS div_name,
+		lv4_4.ccorg_cd AS div_ccorg_cd,
+		lv4_4.sort_order AS div_sort_order,
+		lv5_5.id AS hdqt_id,
+		lv5_5.name AS hdqt_name,
+		lv5_5.ccorg_cd AS hdqt_ccorg_cd,
+		lv5_5.sort_order AS hdqt_sort_order,
+		lv6_6.id AS team_id,
+		lv6_6.name AS team_name,
+		lv6_6.ccorg_cd AS team_ccorg_cd,
+		lv6_6.sort_order AS team_sort_order,
+		org_tp_7.createdAt AS createdAt,
+		org_tp_7.createdBy AS createdBy,
+		org_tp_7.modifiedAt AS modifiedAt,
+		org_tp_7.modifiedBy AS modifiedBy,
+		org_tp_7.ccorg_cd AS ccorg_cd,
+		org_tp_7.parent_ccorg_cd AS parent_ccorg_cd,
+		org_tp_7.replace_ccorg_cd AS replace_ccorg_cd,
+		org_tp_7.close_yn AS close_yn,
+		org_tp_7.org_desc AS org_desc,
+		org_tp_7.org_tp AS org_tp,
+		org_tp_7.is_delivery AS is_delivery,
+		org_tp_7.is_total_cc AS is_total_cc,
+		org_tp_7.org_year AS org_year
+	FROM (((((((SELECT
+		org_unpivot_view_8.org_id,
+		org_unpivot_view_8.org_ccorg_cd,
+		org_unpivot_view_8.org_order,
+		org_unpivot_view_8.org_sort_order,
+		org_unpivot_view_8.org_parent,
+		org_unpivot_view_8.org_name,
+		org_unpivot_view_8.org_type,
+		org_unpivot_view_8.id,
+		org_unpivot_view_8.name,
+		org_unpivot_view_8.ccorg_cd,
+		org_unpivot_view_8.sort_order
+		FROM :ORG_UNPIVOT AS org_unpivot_view_8
+		WHERE org_unpivot_view_8.type IN (SELECT DISTINCT
+			org_tp_hierachy_view_9.org_lv1_type
+		FROM :ORG_TP_HIERACHY AS org_tp_hierachy_view_9)) AS lv1_1 FULL JOIN (SELECT
+		org_unpivot_view_10.org_id,
+		org_unpivot_view_10.org_ccorg_cd,
+		org_unpivot_view_10.org_order,
+		org_unpivot_view_10.org_sort_order,
+		org_unpivot_view_10.org_parent,
+		org_unpivot_view_10.org_name,
+		org_unpivot_view_10.org_type,
+		org_unpivot_view_10.id,
+		org_unpivot_view_10.name,
+		org_unpivot_view_10.ccorg_cd,
+		org_unpivot_view_10.sort_order
+		FROM :ORG_UNPIVOT AS org_unpivot_view_10
+		WHERE org_unpivot_view_10.type IN (SELECT DISTINCT
+			org_tp_hierachy_view_11.org_lv2_type
+		FROM :ORG_TP_HIERACHY AS org_tp_hierachy_view_11) AND org_unpivot_view_10.id IN (SELECT DISTINCT
+			org_tp_hierachy_view_12.org_lv2_id
+		FROM :ORG_TP_HIERACHY AS org_tp_hierachy_view_12)) AS lv2_2 ON lv1_1.org_id = lv2_2.org_id) FULL JOIN (SELECT
+		org_unpivot_view_13.org_id,
+		org_unpivot_view_13.org_ccorg_cd,
+		org_unpivot_view_13.org_order,
+		org_unpivot_view_13.org_sort_order,
+		org_unpivot_view_13.org_parent,
+		org_unpivot_view_13.org_name,
+		org_unpivot_view_13.org_type,
+		org_unpivot_view_13.id,
+		org_unpivot_view_13.name,
+		org_unpivot_view_13.ccorg_cd,
+		org_unpivot_view_13.sort_order
+		FROM :ORG_UNPIVOT AS org_unpivot_view_13
+		WHERE org_unpivot_view_13.type IN (SELECT DISTINCT
+			org_tp_hierachy_view_14.org_lv3_type
+		FROM :ORG_TP_HIERACHY AS org_tp_hierachy_view_14) AND org_unpivot_view_13.id IN (SELECT DISTINCT
+			org_tp_hierachy_view_15.org_lv3_id
+		FROM :ORG_TP_HIERACHY AS org_tp_hierachy_view_15)) AS lv3_3 ON lv1_1.org_id = lv3_3.org_id) FULL JOIN (SELECT
+		org_unpivot_view_16.org_id,
+		org_unpivot_view_16.org_ccorg_cd,
+		org_unpivot_view_16.org_order,
+		org_unpivot_view_16.org_sort_order,
+		org_unpivot_view_16.org_parent,
+		org_unpivot_view_16.org_name,
+		org_unpivot_view_16.org_type,
+		org_unpivot_view_16.id,
+		org_unpivot_view_16.name,
+		org_unpivot_view_16.ccorg_cd,
+		org_unpivot_view_16.sort_order
+		FROM :ORG_UNPIVOT AS org_unpivot_view_16
+		WHERE org_unpivot_view_16.type IN (SELECT DISTINCT
+			org_tp_hierachy_view_17.org_lv4_type
+		FROM :ORG_TP_HIERACHY AS org_tp_hierachy_view_17)) AS lv4_4 ON lv1_1.org_id = lv4_4.org_id) FULL JOIN (SELECT
+		org_unpivot_view_18.org_id,
+		org_unpivot_view_18.org_ccorg_cd,
+		org_unpivot_view_18.org_order,
+		org_unpivot_view_18.org_sort_order,
+		org_unpivot_view_18.org_parent,
+		org_unpivot_view_18.org_name,
+		org_unpivot_view_18.org_type,
+		org_unpivot_view_18.id,
+		org_unpivot_view_18.name,
+		org_unpivot_view_18.ccorg_cd,
+		org_unpivot_view_18.sort_order
+		FROM :ORG_UNPIVOT AS org_unpivot_view_18
+		WHERE org_unpivot_view_18.type IN (SELECT DISTINCT
+			org_tp_hierachy_view_19.org_lv5_type
+		FROM :ORG_TP_HIERACHY AS org_tp_hierachy_view_19)) AS lv5_5 ON lv1_1.org_id = lv5_5.org_id) FULL JOIN (SELECT
+		org_unpivot_view_20.org_id,
+		org_unpivot_view_20.org_ccorg_cd,
+		org_unpivot_view_20.org_order,
+		org_unpivot_view_20.org_sort_order,
+		org_unpivot_view_20.org_parent,
+		org_unpivot_view_20.org_name,
+		org_unpivot_view_20.org_type,
+		org_unpivot_view_20.id,
+		org_unpivot_view_20.name,
+		org_unpivot_view_20.ccorg_cd,
+		org_unpivot_view_20.sort_order
+		FROM :ORG_UNPIVOT AS org_unpivot_view_20
+		WHERE org_unpivot_view_20.type IN (SELECT DISTINCT
+			org_tp_hierachy_view_21.org_lv6_type
+		FROM :ORG_TP_HIERACHY AS org_tp_hierachy_view_21)) AS lv6_6 ON lv1_1.org_id = lv6_6.org_id) LEFT JOIN common_org_type AS org_tp_7 ON lv1_1.org_ccorg_cd = org_tp_7.ccorg_cd AND org_tp_7.close_yn = FALSE)) AS __select_2___0;
+
+	V_INSERT_CNT = ::ROWCOUNT;
+	:O_RESULT.INSERT(('OK', :VER, NULL, '[OK] STEP-2 [PASS]-['||:V_IF_TABLE||' INSERT COUNT =>'||:V_INSERT_CNT||']'));
+
+	-- [STEP-3] I/F DATA 등록 처리결과
+	:O_RESULT.INSERT(('OK', :VER, NULL, '[OK]-PROCEDURE SUCCESS... COUNT => ['||:V_INSERT_CNT||']'));
+	
+END;

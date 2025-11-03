@@ -1,0 +1,131 @@
+/* Text2Graph 스타일 */
+.custom-text2graph-page {
+    height: 100%;
+}
+
+.text2graph-panel-container {
+    height: 100%;
+}
+
+/* 헤더 */
+.text2graph-header {
+    padding: 1rem;
+    background: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.text2graph-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.text2graph-subtitle {
+    font-size: 0.875rem;
+    opacity: 0.9;
+    margin-top: 0.25rem;
+}
+
+.text2graph-close-button {
+    color: white;
+}
+
+/* 입력 영역 */
+.text2graph-input-panel {
+    margin: 1rem 0;
+}
+
+.text2graph-textarea {
+    margin-bottom: 1rem;
+}
+
+.text2graph-generate-button {
+    min-width: 200px;
+    height: 3rem;
+    font-size: 1rem;
+}
+
+/* 결과 영역 */
+.text2graph-result-panel {
+    margin: 1rem 0;
+    min-height: 400px;
+}
+
+.text2graph-loading {
+    padding: 3rem;
+}
+
+.text2graph-loading-text {
+    margin-top: 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.text2graph-progress-text {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: #666;
+}
+
+.text2graph-chart-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.text2graph-chart-panel {
+    margin: 1rem 0;
+    padding: 1rem;
+    background: #fafafa;
+}
+
+/* 인사이트 */
+.text2graph-insights-section {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background: #fff9e6;
+    border-left: 4px solid #ff7a01;
+}
+
+.text2graph-section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.text2graph-insight-icon {
+    margin-right: 0.5rem;
+}
+
+.text2graph-insight-text {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* 빈 상태 */
+.text2graph-empty-state {
+    padding: 4rem 2rem;
+}
+
+.text2graph-empty-title {
+    font-size: 1.125rem;
+    font-weight: 500;
+    margin-top: 1rem;
+}
+
+.text2graph-empty-subtitle {
+    font-size: 0.875rem;
+    color: #666;
+    margin-top: 0.5rem;
+}
+
+/* 에러 */
+.text2graph-error-message {
+    margin: 1rem 0;
+}
+
+.text2graph-suggestions {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #f5f5f5;
+    border-radius: 4px;
+}

@@ -1,0 +1,658 @@
+<core:FragmentDefinition 
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table"
+	busyIndicatorDelay="0"
+>
+    <Dialog id="excelUploadDialog" class="sapUiContentPadding" contentWidth="80%" >
+		<customHeader>
+			<OverflowToolbar>
+				<content>
+					<Title text="엑셀 업로드 (기존 : {UiModel>/excelUploadTotalCount}개 / 업로드 : {UiModel>/excelUploadChangeCount}개)" />
+					<ToolbarSpacer/>
+				</content>
+			</OverflowToolbar>
+		</customHeader>
+        
+        <IconTabHeader mode="Inline" selectedKey="{UiModel>/excelUpload}" select="onFilterSelect($event)">
+            <items>
+                <IconTabFilter key="new" text="추가({UiModel>/excelUploadNewCount})"/>
+                <IconTabFilter key="update" text="변경({UiModel>/excelUploadUpdateCount})"/>
+                <IconTabFilter key="delete" text="삭제({UiModel>/excelUploadDeleteCount})"/>
+            </items>
+        </IconTabHeader>
+        <content>
+			<VBox visible="{=${UiModel>/excelUpload}==='new'}">
+                <table:Table
+                    id="Table"
+                    selectionMode="Multi"
+                    class="custom-mg-uiTable custom-noPadding custom-table-container custom-mg-table-header custom-table-rounding-border highlight-custom"
+                    rowSelectionChange="onUploadButtonChange"                    
+                    fieldGroupIds="tabinTable"            
+                    fixedColumnCount="3"                                                                    
+                    rows="{excelUploadModel_new>/}"                            
+                    >
+                    <!-- <table:extension>
+                        <OverflowToolbar style="Standard" height="2rem" >
+                            <ToolbarSpacer />
+                            <core:Icon src="sap-icon://color-fill" color="red"/>
+                            <Text text="삭제"/>
+                            <core:Icon src="sap-icon://color-fill" color="orange"/>
+                            <Text text="변경"/>
+                            <core:Icon src="sap-icon://color-fill" color="greenyellow"/>
+                            <Text text="추가"/>
+                        </OverflowToolbar>
+                    </table:extension> -->
+
+                    <!-- <table:rowSettingsTemplate>
+                        <table:RowSettings highlight="{excelUploadModel_new>state}"></table:RowSettings>
+                    </table:rowSettingsTemplate> -->
+
+                    <table:columns>
+                        <table:Column  width="6rem" resizable="false">
+                            <Label text="회계연도" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>								
+                                <Text text="{excelUploadModel_new>year}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="6rem" resizable="false">
+                            <Label text="마감월" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_new>month}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="프로젝트번호" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_new>prj_no}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="6rem" resizable="false">
+                            <Label text="수주조직코드" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_new>rodr_ccorg_cd}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="6rem" resizable="false">
+                            <Label text="매출조직코드" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_new>sale_ccorg_cd}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="고객사코드" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_new>cstco_cd}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+    
+                        <!-- <table:Column  width="10rem" resizable="false">
+                            <Label text="1월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m1_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m1_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="2월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m2_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m2_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="3월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m3_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m3_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+                        
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="4월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m4_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m4_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="5월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m5_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m5_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="6월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m6_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m6_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="7월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m7_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m7_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="8월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m8_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m8_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="9월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m9_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m9_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="10월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m10_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m10_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="11월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m11_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m11_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="12월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m12_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'excelUploadModel_new>co_m12_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>                         -->
+                    </table:columns>
+                </table:Table>
+            </VBox>
+            <VBox visible="{=${UiModel>/excelUpload}==='update'}">
+                <table:Table
+                    id="Table2"
+                    selectionMode="Multi"
+                    class="custom-mg-uiTable custom-noPadding custom-table-container custom-mg-table-header custom-table-rounding-border highlight-custom"
+                    rowSelectionChange="onUploadButtonChange"
+                    fieldGroupIds="tabinTable"
+                    fixedColumnCount="3"
+                    rows="{excelUploadModel_update>/}"
+                    
+                    >
+                    <!-- <table:extension>
+                        <OverflowToolbar style="Standard" height="2rem" >
+                            <ToolbarSpacer />
+                            <core:Icon src="sap-icon://color-fill" color="red"/>
+                            <Text text="삭제"/>
+                            <core:Icon src="sap-icon://color-fill" color="orange"/>
+                            <Text text="변경"/>
+                            <core:Icon src="sap-icon://color-fill" color="greenyellow"/>
+                            <Text text="추가"/>
+                        </OverflowToolbar>
+                    </table:extension> -->
+
+                    <!-- <table:rowSettingsTemplate>
+                        <table:RowSettings highlight="{excelUploadModel_update>state}"></table:RowSettings>
+                    </table:rowSettingsTemplate> -->
+
+                    <table:columns>
+                        <table:Column  width="6rem" resizable="false">
+                            <Label text="회계연도" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>								
+                                <Text text="{excelUploadModel_update>year}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="6rem" resizable="false">
+                            <Label text="마감월" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_update>month}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="프로젝트번호" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_update>prj_no}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="6rem" resizable="false">
+                            <Label text="수주조직코드" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_update>rodr_ccorg_cd}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="6rem" resizable="false">
+                            <Label text="매출조직코드" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_update>sale_ccorg_cd}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="고객사코드" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_update>cstco_cd}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- <table:Column  width="10rem" resizable="false">
+                            <Label text="1월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_update>co_m1_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="2월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_update>co_m2_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="3월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_update>co_m3_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+                        
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="4월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_update>co_m4_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="5월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_update>co_m5_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="6월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_update>co_m6_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="7월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_update>co_m7_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="8월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_update>co_m8_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="9월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_update>co_m9_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="10월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_update>co_m10_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="11월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_update>co_m11_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="12월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_update>co_m12_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>                         -->
+                    </table:columns>
+                </table:Table>
+            </VBox>
+            <VBox visible="{=${UiModel>/excelUpload}==='delete'}">
+                <table:Table
+                    id="Table3"
+                    selectionMode="None"
+                    class="custom-mg-uiTable custom-noPadding custom-table-container custom-mg-table-header custom-table-rounding-border highlight-custom"
+                    fixedColumnCount="3"
+                    fieldGroupIds="tabinTable"
+                    rows="{excelUploadModel_delete>/}"
+                    
+                    >
+                    <!-- <table:extension>
+                        <OverflowToolbar style="Standard" height="2rem" >
+                            <ToolbarSpacer />
+                            <core:Icon src="sap-icon://color-fill" color="red"/>
+                            <Text text="삭제"/>
+                            <core:Icon src="sap-icon://color-fill" color="orange"/>
+                            <Text text="변경"/>
+                            <core:Icon src="sap-icon://color-fill" color="greenyellow"/>
+                            <Text text="추가"/>
+                        </OverflowToolbar>
+                    </table:extension> -->
+
+                    <!-- <table:rowSettingsTemplate>
+                        <table:RowSettings highlight="{excelUploadModel_delete>state}"></table:RowSettings>
+                    </table:rowSettingsTemplate> -->
+
+                    <table:columns>
+                        <table:Column  width="6rem" resizable="false">
+                            <Label text="회계연도" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>								
+                                <Text text="{excelUploadModel_delete>year}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="6rem" resizable="false">
+                            <Label text="마감월" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_delete>month}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="프로젝트번호" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_delete>prj_no}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="6rem" resizable="false">
+                            <Label text="수주조직코드" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_delete>rodr_ccorg_cd}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="6rem" resizable="false">
+                            <Label text="매출조직코드" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_delete>sale_ccorg_cd}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="고객사코드" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_delete>cstco_cd}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- <table:Column  width="10rem" resizable="false">
+                            <Label text="1월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_delete>co_m1_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="2월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_delete>co_m2_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="3월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_delete>co_m3_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+                        
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="4월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_delete>co_m4_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="5월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_delete>co_m5_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="6월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_delete>co_m6_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="7월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_delete>co_m7_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="8월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_delete>co_m8_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="9월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_delete>co_m9_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="10월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_delete>co_m10_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="11월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_delete>co_m11_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="12월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{excelUploadModel_delete>co_m12_amt}" wrapping="false" width="100%" textAlign="End"/>
+                            </table:template>
+                        </table:Column>                         -->
+                    </table:columns>
+                </table:Table>
+            </VBox>
+        </content>
+
+		<footer>
+            <OverflowToolbar>
+                <ToolbarSpacer/>
+                <Button type="Emphasized" text="삭제" enabled="{= !${UiModel>/deleteAble}}" press=".onExcelUploadDialogButton($event,'Delete')"/>
+                <Button type="Emphasized" text="등록" press=".onExcelUploadDialogButton($event,'Save')"/>
+                <Button type="Ghost" text="취소" press=".onExcelUploadDialogButton($event,'Close')"/>
+            </OverflowToolbar>
+        </footer>
+    </Dialog>
+</core:FragmentDefinition>

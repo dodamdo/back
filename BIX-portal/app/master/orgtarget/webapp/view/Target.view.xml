@@ -1,0 +1,112 @@
+ <mvc:View controllerName="bix.master.orgtarget.controller.Target"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    busyIndicatorDelay="0"
+    displayBlock="true"
+    width="100%"
+    height="100%" >   
+    <Page class="sapUiContentPadding" showFooter="true" showHeader="false">
+        <content>
+            <form:SimpleForm editable="true" class="custom-search-container">            
+                <form:content>
+                    <HBox width="100%" height="100%" gap="50px" fitContainer="true">
+                        <!-- <Select items='{yearModel>/}' selectedKey="{uiModel>/year}" forceSelection="true" change="onYearChange">
+                            <items>
+                                <core:Item key='{yearModel>key}' text='{yearModel>text}'></core:Item>
+                            </items>
+                        </Select> -->
+                        <Title text="연간 목표 관리" class="custom-mg-title"/>
+                        <HeaderContainer id="toggleContainer" showDividers="false" width="100%" class="depth-container">
+                            <ToggleButton press="onTogglePress" class="custom-depth-btn custom-mg" text="조직별" pressed="true"/>
+                            <!-- <ToggleButton press="onTogglePress" class="custom-depth-btn custom-mg" text="DT과제별" />
+                            <ToggleButton press="onTogglePress" class="custom-depth-btn custom-mg" text="Account별" /> -->
+                            <ToggleButton press="onTogglePress" class="custom-depth-btn custom-mg" text="Account(매출/마진)" />
+                            <ToggleButton press="onTogglePress" class="custom-depth-btn custom-mg" text="Account(DT매출)" />
+                            <ToggleButton press="onTogglePress" class="custom-depth-btn custom-mg" text="Account(BAU)" />
+                            <ToggleButton press="onTogglePress" class="custom-depth-btn custom-mg" text="과제(DT매출)" />
+                            <ToggleButton press="onTogglePress" class="custom-depth-btn custom-mg" text="자회사" />
+                        </HeaderContainer>
+                    </HBox>
+                
+                </form:content>
+            </form:SimpleForm>
+
+            <Panel id="selectPanel" busyIndicatorDelay="0" width="100%" height="calc(100% - 7rem)" class="sapUiSmallMarginTop" >
+                <mvc:XMLView viewName="bix.master.orgtarget.view.OrgTarget" async="true" width="100%" height="100%" visible="{= ${uiModel>/table} === '조직별'}"/>
+                <!-- <mvc:XMLView viewName="bix.master.orgtarget.view.DtTaskTarget" async="true" width="100%" height="100%" visible="{= ${uiModel>/table} === 'DT과제별'}"/>
+                <mvc:XMLView viewName="bix.master.orgtarget.view.AccountTarget" async="true" width="100%" height="100%" visible="{= ${uiModel>/table} === 'Account별'}"/> -->
+                <mvc:XMLView viewName="bix.master.orgtarget.view.AccountSaleTarget" async="true" width="100%" height="100%" visible="{= ${uiModel>/table} === 'Account(매출/마진)'}"/>
+                <mvc:XMLView viewName="bix.master.orgtarget.view.AccountDtTarget" async="true" width="100%" height="100%" visible="{= ${uiModel>/table} === 'Account(DT매출)'}"/>
+                <mvc:XMLView viewName="bix.master.orgtarget.view.AccountBauTarget" async="true" width="100%" height="100%" visible="{= ${uiModel>/table} === 'Account(BAU)'}"/>
+                <mvc:XMLView viewName="bix.master.orgtarget.view.DtTaskSaleTarget" async="true" width="100%" height="100%" visible="{= ${uiModel>/table} === '과제(DT매출)'}"/>
+                <mvc:XMLView viewName="bix.master.orgtarget.view.SubCompany" async="true" width="100%" height="100%" visible="{= ${uiModel>/table} === '자회사'}"/>
+            </Panel>
+        </content>
+        <footer>
+            <OverflowToolbar
+                style="Clear"
+                class="custom-mg-footer sapUiTinyMargin"
+            >
+                <ToolbarSpacer />
+                <Button
+                    type="Accept"
+                    class="custom-mg-btn"
+                    icon="sap-icon://edit"
+                    text="수정"
+                    tooltip="수정"
+                    press=".onToolbarButtonPress($event,'Edit')"
+                    visible="{= !${uiModel>/edit}}"
+                >
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+                <Button
+                    type="Accept"
+                    class="custom-mg-btn"
+                    icon="sap-icon://refresh"
+                    text="초기화"
+                    tooltip="초기화"                    
+                    press=".onToolbarButtonPress($event,'Refresh')"
+                    enabled="{uiModel>/refresh}"
+                    visible="{uiModel>/edit}"
+                >
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+                <Button
+                    type="Accept"
+                    class="custom-mg-btn"
+                    icon="sap-icon://save"
+                    text="저장"
+                    tooltip="저장"                    
+                    press=".onToolbarButtonPress($event,'Save')"
+                    enabled="{uiModel>/refresh}"
+                    visible="{uiModel>/edit}"
+                >
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+                <Button
+                    class="custom-mg-btn"
+                    icon="sap-icon://cancel"
+                    text="취소"
+                    tooltip="취소"
+                    press=".onToolbarButtonPress($event,'Cancel')"
+                    visible="{uiModel>/edit}"
+                >
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

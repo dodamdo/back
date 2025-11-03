@@ -1,0 +1,667 @@
+<mvc:View
+    controllerName="bix.master.billingos.controller.BillingOs"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    xmlns:unified="sap.ui.unified"
+    xmlns:core="sap.ui.core"
+    busyIndicatorDelay="0"
+    width="100%"
+    height="100%"
+    displayBlock="true"
+>
+    <Page
+        class="sapUiContentPadding custom-noPadding"
+        showFooter="true"
+        showHeader="false"
+    >
+        <content>
+            <form:SimpleForm
+                editable="true"
+                class="custom-search-container">
+                <Title text="Billing OS 관리" class="custom-mg-title">
+                    <layoutData>
+                        <layout:GridData span="XL12 L12 M12 S12" />
+                    </layoutData>
+                </Title>
+                <HBox
+                    class="custom-search-field-box"
+                    alignItems="Center">
+                    <Label
+                        text="마감년월"
+                        tooltip="마감년월"
+                        wrapping="false"
+                    >
+                        <layoutData>
+                            <layout:GridData span="XL2 L2 M2 S12" />
+                        </layoutData>
+                    </Label>
+                    <DatePicker
+                        id="searchMonthYear"
+                        class="sapUiSmallarginEnd"                        
+                        value="{
+                        path: 'searchModel>/yearMonth',
+                        type: 'sap.ui.model.type.Date',
+                        formatOptions: {
+                            format: 'yyyyMM',
+                            pattern: 'yyyy-MM'
+                        }
+                    }"
+                        fieldGroupIds="Search,Required"
+                        change="onChangeMonth"
+                    />
+                    <layoutData>
+                        <layout:GridData span="XL3 L3 M3 S12" />
+                    </layoutData>
+                </HBox>
+
+                <HBox
+                    width="100%"
+                    justifyContent="End"
+                    class="custom-search-btn-container">                   
+                    <Button
+                        id="searchButton"
+                        text="검색"
+                        type="Accept"
+                        icon="sap-icon://search"
+                        press=".onSearch"
+                        class="custom-mg-small-btn"
+                    />
+                    <layoutData>
+                        <layout:GridData indent="XL6 L6 M6 S0" span="XL3 L3 M3 S12" />
+                    </layoutData>
+                </HBox>
+
+                
+            </form:SimpleForm>
+
+            <Panel width="100%" height="calc(100% - 14rem)" class="sapUiSmallMarginTop" >
+                <table:Table 
+                    id="addTargetTable"
+                    class="custom-mg-uiTable custom-noPadding custom-table-container custom-mg-table-header custom-table-rounding-border highlight-custom"
+                    rows="{expenseCoModel>/}" selectionMode="None" 
+                    fixedColumnCount="4"
+                    busyIndicatorDelay="0"
+                    rowSelectionChange=".onRowSelect2">
+                    
+                    <table:rowMode>
+                        <rowmodes:Auto  />
+                    </table:rowMode>
+
+                    <table:rowSettingsTemplate >
+                        <table:RowSettings highlight="{expenseCoModel>state}"></table:RowSettings>
+                    </table:rowSettingsTemplate>
+
+                    <table:extension>
+                        <OverflowToolbar height="4rem">
+                            <Title
+                                id="projectTitle"
+                                text="{= ${searchModel>/count} ? '총 ' + ${searchModel>/count} + ' 개' : '총 0개'}"
+                                class="custom-text-medium"
+                            />
+                            
+                            <ToolbarSpacer />
+                            <Button visible="{= !${UiModel>/edit}}" icon="sap-icon://download" text="엑셀 Export" press="onOpenExcelExport" class="custom-mg-small-btn" />
+                             <unified:FileUploader
+                                id="fileUploader" class="custom-hide"
+                                sameFilenameAllowed="true" fileType="XLSX,xlsx" buttonOnly="true" 
+                                icon="sap-icon://upload" iconFirst="true" change=".onExcelImport" 
+                               />
+                            <Button visible="{= !${UiModel>/edit}}" icon="sap-icon://upload" id="menuButton" text="엑셀 Import" press="onPress" ariaHasPopup="Menu" class="custom-mg-small-btn"/>
+                            <Button visible="{UiModel>/edit}" class="custom-mg-small-btn" icon="sap-icon://add" press="onAdd($event)" text="행추가"/>
+                            <Button enabled="{UiModel>/deleteRowAble}" visible="{UiModel>/edit}" class="custom-mg-small-btn" icon="sap-icon://less" press="onDelete($event)" text="행삭제"/>
+
+                           
+                        </OverflowToolbar>
+                    </table:extension>
+                    
+                    <table:columns>
+                        <table:Column  width="3rem" resizable="false" visible="{= ${UiModel>/edit}}">
+                            <table:template>								
+                                <VBox width="100%" height="100%">
+                                    <Button icon="sap-icon://reset" tooltip="초기화" press="onResetData($event)" visible="{=${expenseCoModel>state}==='Error'|| ${expenseCoModel>state}==='Warning'}"/>
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+                        <table:Column  width="8rem" resizable="false">
+                            <Label text="신규" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{
+                                        parts: [
+                                            {path:'expenseCoModel>new_yn'}
+                                        ],
+                                        formatter:'.formatNewYn'
+                                    }" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="8rem" resizable="false">
+                            <Label text="회계연도" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{expenseCoModel>year}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="8rem" resizable="false">
+                            <Label text="마감월" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{expenseCoModel>month}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label required="{UiModel>/edit}" text="프로젝트번호" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <VBox width="100%" height="100%">
+                                    <Text text="{expenseCoModel>prj_no}" wrapping="false" width="100%" textAlign="Center" visible="{=${expenseCoModel>state}==='None'|| ${expenseCoModel>state}==='Warning' || ${expenseCoModel>state}==='Error'}"/>
+                                    <Input id="prjNo" 
+                                    liveChange=".onChange($event,'prj_no')"
+                                    change=".onChange($event)" 
+                                    value="{expenseCoModel>prj_no}" 
+                                    visible="{=${expenseCoModel>state}==='Information'}" 
+                                    valueState="{
+                                        parts: [
+                                            {path:'expenseCoModel>year'},
+                                            {path:'expenseCoModel>month'},
+                                            {path:'expenseCoModel>prj_no'}
+                                        ],
+                                        formatter:'.checkProNoValueState'
+                                    }"
+                                    valueStateText="{
+                                        parts: [
+                                            {path:'expenseCoModel>year'},
+                                            {path:'expenseCoModel>month'},
+                                            {path:'expenseCoModel>prj_no'}
+                                        ],
+                                        formatter:'.checkProNoValueStateText'
+                                    }"
+                                    width="100%"
+                                    showSuggestion="true"
+                                    startSuggestion="8"
+                                    suggest=".onSuggestionCstco"
+                                    suggestionItemSelected="onSuggestionItemSelected"
+                                    suggestionRows="{
+                                        path: 'suggestCstModel>/',
+                                        length: 2000,
+                                        templateShareable: true
+                                    }"  >                                        
+                                        <suggestionColumns>
+                                            <Column hAlign="Center" width="3rem">
+                                                <Label text="프로젝트명" />
+                                            </Column>
+                                        </suggestionColumns>
+
+                                        <suggestionRows>
+                                            <ColumnListItem >                                              
+                                                <Text 
+                                                    width="100%" 
+                                                    text="{suggestCstModel>prj_no}" 
+                                                    tooltip="{suggestCstModel>prj_no}"
+                                                    wrapping="false"/>
+                                            </ColumnListItem>
+                                        </suggestionRows>
+                                    </Input>  
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="8rem" resizable="false">
+                            <Label text="수주조직코드" wrapping="true" width="100%" textAlign="Center" required="{= ${UiModel>/edit}}" />
+                            <table:template>
+                                <VBox width="100%" height="100%">
+                                    <Text text="{expenseCoModel>rodr_ccorg_cd}" wrapping="false" width="100%" textAlign="Center" visible="{= !${UiModel>/edit}}"/>
+                                    <Input 
+                                        id="rodrCode" 
+                                        change=".onChange($event,'rodr_ccorg_cd')"
+                                        liveChange=".onChange($event,'rodr_ccorg_cd')" 
+                                        value="{expenseCoModel>rodr_ccorg_cd}" 
+                                        visible="{= ${UiModel>/edit}}"
+                                        valueState="{
+                                            parts: [{path:'expenseCoModel>rodr_ccorg_cd'}],
+                                            formatter:'.checkOrgIdValueState'
+                                        }"
+                                        valueStateText="유효하지 않은 조직명입니다."
+                                        width="100%" 
+                                        showSuggestion="true"
+                                        startSuggestion="1"
+                                        suggestionItemSelected=""
+                                        suggestionRows="{
+                                            path: 'orgModel>/',
+                                            length: 2000,
+                                            templateShareable: true
+                                        }"   >
+                                        
+                                        <suggestionColumns>
+                                            <Column hAlign="Center" width="3rem">
+                                                <Label text="코드" />
+                                            </Column>
+                                            <Column hAlign="Center" width="4rem">
+                                                <Label text="조직명" />
+                                            </Column>
+                                        </suggestionColumns>
+
+                                        <suggestionRows>
+                                            <ColumnListItem >                                              
+                                                <Text 
+                                                    width="100%" 
+                                                    text="{orgModel>ccorg_cd}" 
+                                                    tooltip="{orgModel>ccorg_cd}"
+                                                    wrapping="false"/>
+                                                <Text 
+                                                    width="100%" 
+                                                    text="{orgModel>name}" 
+                                                    tooltip="{orgModel>name}"
+                                                    wrapping="false"/>  
+                                            </ColumnListItem>
+                                        </suggestionRows> 
+                                    </Input>   
+
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="8rem" resizable="false">
+                            <Label text="매출조직코드" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <VBox width="100%" height="100%">
+                                    <Text text="{expenseCoModel>sale_ccorg_cd}" wrapping="false" width="100%" textAlign="Center" visible="{= !${UiModel>/edit}}"/>
+                                    <Input 
+                                        id="saleCode" 
+                                        change=".onChange($event,'sale_ccorg_cd')"
+                                        liveChange=".onChange($event,'sale_ccorg_cd')" 
+                                        value="{expenseCoModel>sale_ccorg_cd}" 
+                                        visible="{= ${UiModel>/edit}}"
+                                        editable="{parts:[
+                                            {path:'expenseCoModel>prj_no'},                                            
+                                            {path:'expenseCoModel>new_yn'}
+                                            ], formatter:'.checkEditable'}"
+                                        width="100%"
+                                        showSuggestion="true"
+                                        startSuggestion="1"
+                                        suggestionItemSelected=""
+                                        suggestionRows="{
+                                            path: 'orgModel>/',
+                                            length: 2000,
+                                            templateShareable: true
+                                        }"   >                                        
+                                        <suggestionColumns>
+                                            <Column hAlign="Center" width="3rem">
+                                                <Label text="코드" />
+                                            </Column>
+                                            <Column hAlign="Center" width="4rem">
+                                                <Label text="조직명" />
+                                            </Column>
+                                        </suggestionColumns>
+
+                                        <suggestionRows>
+                                            <ColumnListItem >                                              
+                                                <Text 
+                                                    width="100%" 
+                                                    text="{orgModel>ccorg_cd}" 
+                                                    tooltip="{orgModel>ccorg_cd}"
+                                                    wrapping="false"/>
+                                                <Text 
+                                                    width="100%" 
+                                                    text="{orgModel>name}" 
+                                                    tooltip="{orgModel>name}"
+                                                    wrapping="false"/>  
+                                            </ColumnListItem>
+                                        </suggestionRows> 
+                                    </Input>               
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="12rem" resizable="false">
+                            <Label text="고객사코드" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <VBox width="100%" height="100%">
+                                    <Text text="{expenseCoModel>cstco_cd}" wrapping="false" width="100%" textAlign="Center" visible="{= !${UiModel>/edit}}"/>
+                                    <Input 
+                                        id="cstco_cd" 
+                                        change=".onChange($event,'cstco_cd')"
+                                        value="{expenseCoModel>cstco_cd}" 
+                                        visible="{= ${UiModel>/edit}}"
+                                        valueState="{
+                                            parts: [
+                                                {path:'expenseCoModel>cstco_cd'},
+                                                {value:'val'}
+                                            ],
+                                            formatter: '.onFormatCustCd'
+                                        }"
+                                        valueStateText="{
+                                            parts: [
+                                                {path:'expenseCoModel>cstco_cd'},
+                                                {value:'text'}
+                                            ],
+                                            formatter: '.onFormatCustCd'
+                                        }"
+                                        editable="{parts:[
+                                            {path:'expenseCoModel>prj_no'},                                            
+                                            {path:'expenseCoModel>new_yn'}
+                                            ], formatter:'.checkEditable'}"
+                                        width="100%"
+                                        showValueHelp= "true"
+                                        valueHelpRequest=".resgisterCust"
+                                         >
+                                    </Input>               
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- <table:Column  width="10rem" resizable="false">
+                            <Label text="1월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <VBox width="100%" height="100%">
+                                    <Text
+                                        text="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m1_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m1_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        wrapping="false" width="100%" textAlign="End" visible="{= !${UiModel>/edit}}"/>
+                                    <Input type="Number" liveChange=".onChange($event)" value="{expenseCoModel>co_m1_amt}" visible="{= ${UiModel>/edit}}" width="100%"/>
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="2월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <VBox width="100%" height="100%">
+                                    <Text
+                                        text="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m2_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m2_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"                                    
+                                     wrapping="false" width="100%" textAlign="End" visible="{= !${UiModel>/edit}}"/>
+                                    <Input  type="Number" liveChange=".onChange($event)" value="{expenseCoModel>co_m2_amt}" visible="{= ${UiModel>/edit}}" width="100%"/>
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="3월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <VBox width="100%" height="100%">
+                                    <Text 
+                                        text="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m3_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m3_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                     wrapping="false" width="100%" textAlign="End" visible="{= !${UiModel>/edit}}"/>
+                                    <Input  type="Number" liveChange=".onChange($event)" value="{expenseCoModel>co_m3_amt}" visible="{= ${UiModel>/edit}}" width="100%"/>
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+                        
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="4월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <VBox width="100%" height="100%">
+                                    <Text
+                                    text="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m4_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m4_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                     wrapping="false" width="100%" textAlign="End" visible="{= !${UiModel>/edit}}"/>
+                                    <Input  type="Number" liveChange=".onChange($event)" value="{expenseCoModel>co_m4_amt}" visible="{= ${UiModel>/edit}}" width="100%"/>
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="5월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <VBox width="100%" height="100%">
+                                    <Text 
+                                    text="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m5_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m5_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                     wrapping="false" width="100%" textAlign="End" visible="{= !${UiModel>/edit}}"/>
+                                    <Input  type="Number" liveChange=".onChange($event)" value="{expenseCoModel>co_m5_amt}" visible="{= ${UiModel>/edit}}" width="100%"/>
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="6월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <VBox width="100%" height="100%">
+                                    <Text
+                                    text="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m6_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m6_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                     wrapping="false" width="100%" textAlign="End" visible="{= !${UiModel>/edit}}"/>
+                                    <Input  type="Number" liveChange=".onChange($event)" value="{expenseCoModel>co_m6_amt}" visible="{= ${UiModel>/edit}}" width="100%"/>
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="7월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <VBox width="100%" height="100%">
+                                    <Text 
+                                    text="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m7_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m7_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                     wrapping="false" width="100%" textAlign="End" visible="{= !${UiModel>/edit}}"/>
+                                    <Input  type="Number" liveChange=".onChange($event)" value="{expenseCoModel>co_m7_amt}" visible="{= ${UiModel>/edit}}" width="100%"/>
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="8월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <VBox width="100%" height="100%">
+                                    <Text text="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m8_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m8_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }" wrapping="false" width="100%" textAlign="End" visible="{= !${UiModel>/edit}}"/>
+                                    <Input  type="Number" liveChange=".onChange($event)" value="{expenseCoModel>co_m8_amt}" visible="{= ${UiModel>/edit}}" width="100%"/>
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="9월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <VBox width="100%" height="100%">
+                                    <Text text="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m9_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m9_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }" wrapping="false" width="100%" textAlign="End" visible="{= !${UiModel>/edit}}"/>
+                                    <Input  type="Number" liveChange=".onChange($event)" value="{expenseCoModel>co_m9_amt}" visible="{= ${UiModel>/edit}}" width="100%"/>
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="10월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <VBox width="100%" height="100%">
+                                    <Text text="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m10_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m10_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }" wrapping="false" width="100%" textAlign="End" visible="{= !${UiModel>/edit}}"/>
+                                    <Input  type="Number" liveChange=".onChange($event)" value="{expenseCoModel>co_m10_amt}" visible="{= ${UiModel>/edit}}" width="100%"/>
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="11월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <VBox width="100%" height="100%">
+                                    <Text text="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m11_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m11_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }" wrapping="false" width="100%" textAlign="End" visible="{= !${UiModel>/edit}}"/>
+                                    <Input  type="Number" liveChange=".onChange($event)" value="{expenseCoModel>co_m11_amt}" visible="{= ${UiModel>/edit}}" width="100%"/>
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="12월 위임 비용" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <VBox width="100%" height="100%">
+                                    <Text text="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m12_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }"
+                                        tooltip="{
+                                            parts:[
+                                                {path:'expenseCoModel>co_m12_amt'},
+                                                {value:'delExpense'}
+                                            ],                                    
+                                            formatter: '.onFormatPerformance'
+                                        }" wrapping="false" width="100%" textAlign="End" visible="{= !${UiModel>/edit}}"/>
+                                    <Input  type="Number" liveChange=".onChange($event)" value="{expenseCoModel>co_m12_amt}" visible="{= ${UiModel>/edit}}" width="100%"/>
+                                </VBox>
+                            </table:template>
+                        </table:Column> -->
+                        
+                    </table:columns>
+                </table:Table>                
+            </Panel>
+
+            <OverflowToolbar  height="4rem" class="align-items-start">
+                <ToolbarSpacer />
+                <Button type="Accept" class="custom-mg-btn" icon="sap-icon://edit" text="수정" tooltip="수정" press=".onFooterButton($event,'edit')"
+                    enabled="{UiModel>/able}" 
+                    visible="{= !${UiModel>/edit}}">
+                </Button>
+
+                <Button type="Accept" class="custom-mg-btn" icon="sap-icon://save" text="저장" tooltip="저장" press=".onFooterButton($event,'save')" 
+                    enabled="{UiModel>/saveAble}"
+                    visible="{UiModel>/edit}">
+                </Button>
+
+                <Button class="custom-mg-btn" icon="sap-icon://cancel" text="취소" tooltip="취소" press=".onFooterButton($event,'cancel')" 
+                    visible="{UiModel>/edit}">
+                </Button>
+            </OverflowToolbar>
+        </content>
+    </Page>
+</mvc:View>

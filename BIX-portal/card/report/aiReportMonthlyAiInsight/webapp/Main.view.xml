@@ -1,0 +1,41 @@
+<mvc:View
+    controllerName="bix.card.report.aiReportMonthlyAiInsight.Main"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    width="100%"
+    height="100%"
+    displayBlock="true">
+    <VBox id="cardContent" width="100%">
+        <!-- AI Insight 영역 -->
+        <VBox width="100%" 
+              class="title-wrapper inner-spacing back-gray border-rounding sapUiMediumMarginBottom">
+            <HBox>
+                <Image src="./resource/icon/ai_icon05.png" />
+                <Title text="AI Insight"/>
+            </HBox>
+            
+            <FormattedText htmlText="{LLMModel>/insight}"
+                          class="title-wrapper-text sapUiTinyMarginBegin" />
+        </VBox>
+        
+        <!-- AI Summary 영역 -->
+        <VBox width="100%" 
+              class="title-wrapper inner-spacing back-gray border-rounding">
+            <Title text="AI Summary" />
+            
+            <List items="{LLMModel>/summary}" showSeparators="None" backgroundDesign="Transparent">
+                <CustomListItem>
+                    <HBox width="100%">
+                        <core:Icon src="sap-icon://circle-task-2" 
+                                  class="custom-ai-report-test-aiIcon sapUiTinyMarginEnd" 
+                                  size="7px" />
+                        <Text text="{LLMModel>}" 
+                              wrapping="true" 
+                              class="custom-ai-report-test-card-content" />
+                    </HBox>
+                </CustomListItem>
+            </List>
+        </VBox>
+    </VBox>
+</mvc:View>

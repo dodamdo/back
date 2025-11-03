@@ -1,0 +1,47 @@
+<mvc:View controllerName="bix.card.planDTSalesTable.controller.member_year"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    width="100%"
+    height="100%"
+    displayBlock="true"
+    busyIndicatorDelay="0"
+>
+        <table:Table
+            id="table"
+            class="custom-table-container custom-table-header custom-table-body custom-pl-detail-table custom-uiTable-selection custom-inherit-height"
+            selectionMode="None"
+            rows="{path:'/'}"
+            rowsUpdated=".onRowsUpdated"
+            rowSelectionChange=".onRowSelectionChange"
+            fixedColumnCount="1"
+            busyIndicatorDelay="0"
+            visibleRowCountMode="Auto"
+            alternateRowColors="true"
+            noData=" "
+        >
+            <table:layoutData>
+                <FlexItemData growFactor="1" />
+            </table:layoutData>
+
+            <table:columns>
+                <table:Column
+                    hAlign="Center"
+                    width="7rem"
+                    resizable="true"
+                >
+                    <Label
+                        text="합계"
+                        textAlign="Center"
+                        width="100%"
+                    />
+                    <table:template>
+                        <Text
+                            emptyIndicatorMode="On"
+                            text=""
+                        />
+                    </table:template>
+                </table:Column>
+            </table:columns>
+        </table:Table>
+</mvc:View>

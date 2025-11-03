@@ -1,0 +1,378 @@
+<mvc:View
+    controllerName="bix.master.orgaccessible.controller.orgaccessible"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:unified="sap.ui.unified"
+    width="100%"
+    height="100%"
+    displayBlock="true"
+    busyIndicatorDelay="0"
+    
+>
+    <Page
+        class="sapUiContentPadding"
+        showHeader="false"
+        showFooter="true"
+        >
+        <content>
+            <form:SimpleForm editable="true" class="custom-search-container">
+                <Title text="권한 관리" class="custom-mg-title">
+                    <layoutData>
+                        <layout:GridData span="XL12 L12 M12 S12" />
+                    </layoutData>
+                </Title>
+                <HBox class="custom-search-field-box" alignItems="Center">
+                    <Label text="사번" wrapping="false" labelFor="emp_no"/>
+                    <Input
+                        id="emp_no"
+                        value="{searchModel>/emp_no}"
+                        liveChange=".onNumberLimit"
+                        fieldGroupIds="Search"
+                        placeholder="사번을 입력해 주세요"/>
+                    <layoutData>
+                        <layout:GridData span="XL3 L3 M3 S12" />
+                    </layoutData>
+                </HBox>
+
+                <!-- 조직명 -->
+                <HBox class="custom-search-field-box" alignItems="Center">
+                    <Label  text="조직명"/>
+                    <Input
+                        id="org_select"                     
+                        width="100%" showValueHelp="true" valueHelpRequest=".onOrgSingleSelectDialogOpen($event,'Department')" 
+                        showSuggestion="true" valueStateText="입력한 조직이 존재하지 않습니다."
+                        suggestionItems="{ path: 'orgModel>/', templateShareable:false }"
+                        value="{searchModel>/org_name}" name="{searchModel>/org_id}"                    
+                        fieldGroupIds="Search" showValueStateMessage="true"
+                        change="_checkValue($event, 'update')"
+                        >
+                        <suggestionItems>
+                            <core:Item key="{orgModel>org_id}" text="{orgModel>org_name}" />
+                        </suggestionItems>
+                    </Input>
+                    <layoutData>
+                        <layout:GridData span="XL3 L3 M3 S12" />
+                    </layoutData>
+                </HBox>
+
+                <HBox class="custom-search-field-box" alignItems="Center">
+                    <Label text="BIX 직접 등록" wrapping="false" labelFor="BIXregist"/>
+                        <Select width="100%"
+                            selectedKey="{searchModel>/BIXregist}"
+                            forceSelection="true"
+                            items="{
+                                path: 'registModel>/',
+                                templateShareable: false
+                            }" class="custom-mg-select">
+                            <core:Item key="{registModel>value}" text="{registModel>name}" />
+                        </Select>
+                    <layoutData>
+                        <layout:GridData span="XL3 L3 M3 S12" />
+                    </layoutData>
+                </HBox>
+
+                <HBox class="custom-search-field-box" alignItems="Center">
+                    <Label text="권한 유효 여부" wrapping="false" labelFor="active_yn"/>
+                        <Select width="100%"
+                            selectedKey="{searchModel>/active_yn}"
+                            forceSelection="true"
+                            items="{
+                                path: 'activeModel>/',
+                                templateShareable: false
+                            }" class="custom-mg-select">
+                            <core:Item key="{activeModel>value}" text="{activeModel>name}" />
+                        </Select>
+                    <layoutData>
+                        <layout:GridData span="XL3 L3 M3 S12" />
+                    </layoutData>
+                </HBox>
+
+                <HBox
+                    width="100%"
+                    justifyContent="End"
+                    class="custom-search-btn-container sapUiTinyMarginTop"
+                >                   
+                    <Button icon="sap-icon://refresh" text="초기화" press=".onReset" class="custom-mg-small-btn" />
+                    <Button id="searchButton" text="검색" type="Accept" icon="sap-icon://search" press=".onSearch" class="custom-mg-small-btn" />
+                    <layoutData>
+                        <layout:GridData span="XL12 L12 M12 S12" />
+                    </layoutData>
+                </HBox>
+            </form:SimpleForm>
+
+            <Panel width="100%" height="calc(100% - 13rem)" class="custom-noPadding sapUiTinyMarginTop">
+                <table:Table 
+                    id="orgAcessibleTable"
+                    class="custom-noPadding custom-no-data custom-table-container custom-mg-table-header custom-table-rounding-border custom-mg-uiTable highlight-custom"
+                    rows="{orgAcessibleModel>/}" selectionMode="{=${uiModel>/edit} === false ? 'None' : 'Multi'}" 
+                    rowsUpdated="_checkValue($event, 'update')"
+                    fixedColumnCount="5"
+                    busyIndicatorDelay="0"  
+                    
+                    >
+                    
+                    <table:rowMode>
+                        <rowmodes:Auto  />
+                    </table:rowMode>
+
+                    <table:rowSettingsTemplate >
+                        <table:RowSettings highlight="{orgAcessibleModel>state}"></table:RowSettings>
+                    </table:rowSettingsTemplate>
+
+                    <table:Column  width="3rem" resizable="false" visible="{= ${uiModel>/edit}}">
+                        <table:template>								
+                            <VBox width="100%" height="100%">
+                                <Button icon="sap-icon://reset" tooltip="초기화" press="onResetData($event)" visible="{=${orgAcessibleModel>state} !== ${orgAcessibleModel>last_state}}"/>
+                            </VBox>
+                        </table:template>
+                    </table:Column>
+
+                    <table:extension>
+                        <OverflowToolbar height="4rem">
+                            <Title
+                                id="orgAcessibleTitle"
+                                text="{= ${uiModel>/count} ? '총 ' + ${uiModel>/count} + ' 개' : '총 0개'}"
+                                class="custom-text-medium"
+                            />
+                            <ToolbarSpacer />
+                            <Button visible="{uiModel>/edit}" class="custom-mg-small-btn" icon="sap-icon://add" press="onOverToolbarPress($event, 'add')" text="행 추가"/>                            
+                            <Button visible="{uiModel>/edit}" class="custom-mg-small-btn" icon="sap-icon://less" press="onOverToolbarPress($event, 'delete')" text="행 삭제"/>                            
+                        </OverflowToolbar>
+                    </table:extension>
+                    
+                    <table:columns>
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="사번" wrapping="true" width="100%" textAlign="Center" required="{= ${uiModel>/edit}}"/>
+                            <table:template>
+                                <VBox width="100%">
+                                    <Text text="{orgAcessibleModel>emp_no}" wrapping="false" width="100%" textAlign="Center" visible="{= !${uiModel>/edit}}"/>
+                                    <Input value="{orgAcessibleModel>emp_no}" width="100%" liveChange=".onNumberLimit" visible="{= ${uiModel>/edit}}" editable="{=${orgAcessibleModel>state}==='Information'}" fieldGroupIds="required" placeholder="사번을 입력해 주세요"
+                                    change="_checkValue($event, 'update')"/>
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="15rem" resizable="false">
+                            <Label text="조직" wrapping="true" width="100%" textAlign="Center" required="{= ${uiModel>/edit}}"/>
+                            <table:template>
+                                <VBox>
+                                    <Text text="{orgAcessibleModel>org_name}" wrapping="false" width="100%" textAlign="Center" visible="{= !${uiModel>/edit}}"/>
+                                    <Input                     
+                                        width="100%" showValueHelp="true" valueHelpRequest=".onOrgSingleSelectDialogOpen($event,'Department')" 
+                                        showSuggestion="true" valueStateText="입력한 조직이 존재하지 않습니다."
+                                        suggestionItems="{ path: 'orgModel>/', templateShareable:false }"
+                                        value="{orgAcessibleModel>org_name}" name="{orgAcessibleModel>org_id}"
+                                        visible="{= ${uiModel>/edit}}"
+                                        fieldGroupIds="required"
+                                        editable="{=${orgAcessibleModel>state}==='Information'}"
+                                        
+                                        >
+                                        <suggestionItems>
+                                            <core:Item key="{orgModel>org_id}" text="{orgModel>org_name}" />
+                                        </suggestionItems>
+                                    </Input>
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="15rem" resizable="false" visible="{=!${uiModel>/edit}}">
+                            <Label text="근무형태" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                            <VBox justifyContent="Center" width="100%">
+                                <Text text="{orgAcessibleModel>order_type}" wrapping="false" width="100%" textAlign="Center" visible="{= !${uiModel>/edit}}">
+                                    <customData>
+                                        <core:CustomData key="value" value="{= ${orgAcessibleModel>bix_auth} === true ? 'hide':'show'}" writeToDom="true"/>
+                                    </customData>
+                                </Text>
+                                <!-- <Select width="100%"
+                                    selectedKey="{orgAcessibleModel>order_type}"
+                                    forceSelection="false"
+                                    visible="{=${uiModel>/edit}}"
+                                    items="{
+                                        path: 'codeModel>/',
+                                        templateShareable: true
+                                    }" class="custom-mg-select">
+                                   <core:Item key="{codeModel>value}" text="{codeModel>name}" />
+                                </Select> -->
+                            </VBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="15rem" resizable="false" visible="{=!${uiModel>/edit}}">
+                            <Label text="원소속조직 여부" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <HBox justifyContent="Center">
+                                    <CheckBox class="custom-checkBox" selected="{= ${orgAcessibleModel>primary_status} === 'Y' ? true : false}" wrapping="false" width="100%" textAlign="Center" editable="false">
+                                        <customData>
+                                            <core:CustomData key="value" value="{= ${orgAcessibleModel>bix_auth} === true ? 'hide':'show'}" writeToDom="true"/>
+                                        </customData>
+                                    </CheckBox>
+                                </HBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="생성시간" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                            <DatePicker
+                                    id="strpicker"
+                                    class="custom-datapicker"
+                                    value="{orgAcessibleModel>str_date}"
+                                    width="100%"
+                                    valueFormat="yyyyMMdd"
+                                    displayFormat="yyyy-MM-dd"
+                                    editable="false"
+                                    textAlign="Center"
+                                />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="권한 유효 기한" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <DatePicker
+                                    id="endpicker"
+                                    class="custom-datapicker"
+                                    value="{orgAcessibleModel>end_date}"
+                                    width="100%"
+                                    valueFormat="yyyyMMdd"
+                                    displayFormat="yyyy-MM-dd"
+                                    editable="{uiModel>/edit}"
+                                    textAlign="Center"
+                                    change="onChangeState"
+                                    afterValueHelpOpen="onDatePicker($event, 'open')"
+                                    afterValueHelpClose="onDatePicker($event, 'close')"
+
+                                />
+                            </table:template>
+                        </table:Column>
+
+                        
+                        <table:Column  width="10rem" resizable="false" visible="{=!${uiModel>/edit}}">
+                            <Label text="BIX 직접 등록" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <HBox justifyContent="Center">
+                                    <CheckBox class="custom-checkBox" selected="{orgAcessibleModel>bix_auth}" wrapping="false" width="100%" textAlign="Center" editable="false" />
+                                </HBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false" visible="{=!${uiModel>/edit}}">
+                            <Label text="권한 유효 여부" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <HBox justifyContent="Center">
+                                    <CheckBox class="custom-checkBox" selected="{orgAcessibleModel>delete_yn}" wrapping="false" width="100%" textAlign="Center" editable="{=${uiModel>/edit} &amp;&amp; ${orgAcessibleModel>last_state}!=='Success'}">
+                                        <customData>
+                                            <core:CustomData key="value" value="{= ${orgAcessibleModel>bix_auth} === false ? 'hide':'show'}" writeToDom="true"/>
+                                        </customData>
+                                    </CheckBox>
+                                </HBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="수정일" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{orgAcessibleModel>modifiedAt}" wrapping="false" width="100%" textAlign="Center" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="15rem" resizable="false" >
+                            <Label text="수정자" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{orgAcessibleModel>modifiedBy}" wrapping="false" width="100%" textAlign="Center" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false" visible="{uiModel>/edit}">
+                            <Label text="복구" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <HBox justifyContent="Center" width="100%">
+                                    <Button width="100%" icon="sap-icon://reset" press="onRecover" visible="{=${orgAcessibleModel>delete_yn} === true}"/>
+                                </HBox>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- <table:Column  width="10rem" resizable="false">
+                            <Label text="수정일" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                            <DatePicker
+                                    id="editpicker"
+                                    class="custom-datapicker"
+                                    value="{orgAcessibleModel>change_time}"
+                                    width="100%"
+                                    valueFormat="yyyyMMdd"
+                                    displayFormat="yyyy-MM-dd"
+                                    editable="false"
+                                    textAlign="Center"
+                                />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10rem" resizable="false">
+                            <Label text="변경자" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <VBox width="100%">
+                                    <Text text="{orgAcessibleModel>change_user_id}" wrapping="false" width="100%" textAlign="Center" />
+                                </VBox>
+                            </table:template>
+                        </table:Column> -->
+
+                    </table:columns>
+                </table:Table>
+            </Panel>
+        </content>
+        <footer>
+            <OverflowToolbar
+                style="Clear"
+                class="custom-mg-footer sapUiTinyMargin"
+            >
+                <ToolbarSpacer />
+                <Button
+                    type="Accept"
+                    class="custom-mg-btn"
+                    icon="sap-icon://edit"
+                    text="수정"
+                    tooltip="수정"
+                    press=".onFooterButton($event,'edit')"
+                    visible="{=!${uiModel>/edit}}"
+                >
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+                <Button
+                    type="Accept"
+                    class="custom-mg-btn"
+                    icon="sap-icon://save"
+                    text="저장"
+                    tooltip="저장"                    
+                    press=".onFooterButton($event,'save')"
+                    enabled="{=${uiModel>/saveable}}"
+                    visible="{uiModel>/edit}"
+                >
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+                <Button
+                    class="custom-mg-btn"
+                    icon="sap-icon://cancel"
+                    text="취소"
+                    tooltip="취소"
+                    press=".onFooterButton($event,'cancel')"
+                    visible="{uiModel>/edit}"
+                >
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

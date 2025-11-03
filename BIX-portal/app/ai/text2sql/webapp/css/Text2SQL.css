@@ -1,0 +1,248 @@
+/* 간소한 Text2SQL 스타일 */
+.custom-text2sql-page {
+    background-color: #f8f9fa;
+}
+
+.text2sql-panel-container {
+    height: 100%;
+    background: white;
+}
+
+/* 간소한 헤더 */
+.text2sql-header-simple {
+    padding: 1rem;
+    background: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.text2sql-simple-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.text2sql-simple-close-button {
+    background: transparent;
+    border: 1px solid #ddd;
+    color: #666;
+}
+
+/* 입력 영역 */
+.text2sql-input-panel {
+    margin: 1rem;
+}
+
+.text2sql-input-container {
+    padding: 1rem;
+    gap: 1rem;
+}
+
+.text2sql-textarea {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.text2sql-button-container {
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.text2sql-simple-button {
+    min-width: 100px;
+    height: 2.5rem;
+}
+
+/* 결과 영역 */
+.text2sql-results-container {
+    gap: 1rem;
+    margin: 1rem;
+    height: calc(100vh - 300px);
+}
+
+.text2sql-result-panel {
+    height: 100%;
+}
+
+.text2sql-simple-panel .sapMPanelHdr {
+    background: #f5f5f5;
+    color: #333;
+    font-weight: 500;
+}
+
+.text2sql-result-content {
+    padding: 1rem;
+    height: calc(100% - 3rem);
+    overflow-y: auto;
+    gap: 1rem;
+}
+
+/* 처리 시간 */
+.text2sql-processing-time {
+    font-size: 0.875rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+/* 섹션 타이틀 */
+.text2sql-section-title {
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+/* 코드 패널 */
+.text2sql-simple-code-panel {
+    background: #f8f8f8;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.text2sql-code {
+    margin: 0;
+    padding: 1rem;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    background: #2d3748;
+    color: #e2e8f0;
+    border-radius: 6px;
+    overflow-x: auto;
+    white-space: pre;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+/* 스크롤바 스타일링 */
+.text2sql-code::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.text2sql-code::-webkit-scrollbar-track {
+    background: #4a5568;
+    border-radius: 4px;
+}
+
+.text2sql-code::-webkit-scrollbar-thumb {
+    background: #718096;
+    border-radius: 4px;
+}
+
+.text2sql-code::-webkit-scrollbar-thumb:hover {
+    background: #a0aec0;
+}
+
+/* SQL 문법 하이라이팅 */
+.sql-keyword {
+    color: #63b3ed;
+    font-weight: 600;
+}
+
+.sql-function {
+    color: #f6ad55;
+    font-weight: 500;
+}
+
+.sql-operator {
+    color: #fc8181;
+    font-weight: 500;
+}
+
+.sql-string {
+    color: #68d391;
+}
+
+.sql-number {
+    color: #fbb6ce;
+}
+
+
+/* 로딩 */
+.text2sql-loading {
+    padding: 2rem;
+    gap: 1rem;
+}
+
+.text2sql-loading-text {
+    font-size: 0.875rem;
+    color: #666;
+}
+
+/* 빈 상태 */
+.text2sql-empty-state {
+    padding: 2rem;
+    gap: 0.75rem;
+}
+
+.text2sql-empty-text {
+    color: #999;
+    font-size: 0.875rem;
+}
+
+/* 비교 결과 */
+.text2sql-simple-comparison-panel {
+    margin: 1rem;
+    border: 1px solid #ddd;
+}
+
+.text2sql-simple-comparison-panel .sapMPanelHdr {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.text2sql-comparison-content {
+    padding: 1rem;
+}
+
+.text2sql-simple-comparison-text {
+    font-size: 0.875rem;
+    color: #333;
+}
+
+/* 툴바 */
+.text2sql-simple-toolbar {
+    background: #f8f9fa;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+    .text2sql-results-container {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .text2sql-result-panel {
+        width: 100% !important;
+        margin-bottom: 1rem;
+    }
+    
+    .text2sql-button-container {
+        flex-direction: column;
+    }
+}
+
+/* Summary 섹션 */
+.text2sql-summary-section {
+    margin-top: 1rem;
+}
+
+.text2sql-simple-summary-panel {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+}
+
+.text2sql-summary {
+    margin: 0;
+    padding: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #333;
+}
+
+.summary-content strong {
+    color: #0066cc;
+}

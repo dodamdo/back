@@ -1,0 +1,146 @@
+<mvc:View controllerName="bix.master.nonmm.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:commons="sap.suite.ui.commons"
+    xmlns:core="sap.ui.core"
+    busyIndicatorDelay="0" 
+    width="100%" 
+    height="100%"
+    displayBlock="true"> 
+    
+    <Page class="sapUiContentPadding" showHeader="false">
+        <content>
+            <FlexBox width="100%" height="100%" fitContainer="true" direction="Column" >
+                <FlexBox width="100%" height="auto" class="sapUiSmallMarginBottom" fitContainer="true" direction="Column">
+                    <Panel width="100%" height="100%">
+                        <Title text="Non-MM 조건 관리" class="custom-mg-title"/>
+                        <commons:CalculationBuilder
+                            id="builder"
+                            allowStringLiterals="true"
+                            showToolbar="false"
+                            validateFunction=".validateFunction"
+                            afterValidation=".afterValidation"
+                            expression="{settingModel>/expression}"
+                            variables="{settingModel>/variables}"
+                            change=".onCalCuChange"
+                            readOnly="true"
+                            >
+                            <commons:variables>
+                                <commons:CalculationBuilderVariable
+                                        key="{settingModel>key}"
+                                        label="{settingModel>label}">
+                                    <commons:items>
+                                        <commons:CalculationBuilderItem key="{settingModel>key}"/>
+                                    </commons:items>
+                                </commons:CalculationBuilderVariable>
+                            </commons:variables>
+                            <commons:operators>
+                                <core:Item key="in" text="In" tooltip='field in("A","B","C"), not (field in("A","B","C"))'/>
+                            </commons:operators>
+                        </commons:CalculationBuilder>
+                        <TextArea id="calCulationTextArea" growing="true" rows="1" width="100%" visible="false" liveChange=".onCalculatorTextAreaLiveChange"/>
+                    </Panel>
+                </FlexBox>
+                
+                <FlexBox width="100%" height="100%" >
+                    <Panel width="100%" height="100%">
+                        <table:TreeTable id="nonMMTable"
+                            class="custom-table-selector-single custom-mg-uiTable custom-table-rounding-border" 
+                            selectionMode="Single"
+                            selectionBehavior="Row"
+                            busyIndicatorDelay="0" 
+                            rowSelectionChange=".onNonMMTableSelect"
+                            fixedColumnCount="2"
+                            rowActionCount="1"
+                            rows="{
+                                path:'nonMMTableModel>/',
+                                parameters : {
+                                    numberOfExpandedLevels: 3
+                                },
+                                sorter: {path: 'sort_order'}
+                            }"
+                            noData="조건이 없습니다.">
+                            <table:rowMode>
+                                <rowmodes:Auto />
+                            </table:rowMode>
+
+                            <table:extension>
+                                <OverflowToolbar width="100%" height="3rem" style="Clear" >
+                                    <ToolbarSpacer />
+                                    <Button icon="sap-icon://add" text="조건 추가" press=".onNonMMTableButton($event,'add')" 
+                                        class="custom-mg-small-btn" />
+                                    <Button icon="sap-icon://less" text="조건 삭제" press=".onNonMMTableButton($event,'delete')" 
+                                        enabled="{uiModel>/scheduleDeleteButton}" class="custom-mg-small-btn"/>
+                                </OverflowToolbar>
+                            </table:extension>
+
+                            <table:columns>
+                                <table:Column width="30rem" hAlign="Center" autoResizable="true">
+                                    <Label text="분류" wrapping="true" />
+                                    <table:template>
+                                        <HBox renderType="Bare" width="100%">
+                                            <Text text="{nonMMTableModel>part}" wrapping="false" visible="{= ${nonMMTableModel>editMode} === 0}" tooltip="{nonMMTableModel>part}"/>
+                                            <Input 
+                                                value="{nonMMTableModel>part}" 
+                                                valueState="{= ${nonMMTableModel>part} === '' ? 'Error' : 'None'}"
+                                                visible="{= ${nonMMTableModel>editMode} === 12 || ${nonMMTableModel>editMode} === 3}" 
+                                                width="100%"
+                                                maxLength="100"/>
+                                        </HBox>
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="4rem" hAlign="Center" autoResizable="true">
+                                    <Label text="순서" wrapping="true" />
+                                    <table:template>
+                                        <HBox renderType="Bare" width="100%" justifyContent="Center">
+                                            <Text text="{nonMMTableModel>sort_order}" wrapping="false" visible="{= ${nonMMTableModel>editMode} === 0 &#38;&#38; ${nonMMTableModel>level} === 3}"/>
+                                            <Input 
+                                                value="{nonMMTableModel>sort_order}" 
+                                                valueState="{= (${nonMMTableModel>sort_order} === '' || ${nonMMTableModel>bSort} === false) ? 'Error' : 'None'}"
+                                                visible="{= (${nonMMTableModel>editMode} === 12 || ${nonMMTableModel>editMode} === 3) &#38;&#38; ${nonMMTableModel>level} === 3}" 
+                                                change=".onTableInputChange($event,'sort_order')"
+                                                width="100%"/>
+                                        </HBox>
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="auto" hAlign="Center" autoResizable="true">
+                                    <Label text="조건" wrapping="true" />
+                                    <table:template>
+                                        <HBox renderType="Bare" width="100%">
+                                            <Text text="{nonMMTableModel>item}" wrapping="false" visible="{= ${nonMMTableModel>editMode} === 0}" tooltip="{nonMMTableModel>item}"/>
+                                            <Input value="{nonMMTableModel>item}" visible="{= ${nonMMTableModel>editMode} === 3}" editable="false" width="100%"/>
+                                        </HBox>
+                                    </table:template>
+                                </table:Column>
+                            </table:columns>
+
+                            <table:rowActionTemplate>
+                                <table:RowAction>
+                                    <table:RowActionItem type="Custom" icon="sap-icon://edit" text="수정" press=".onRowActionPress($event,'edit')" visible="{= ${nonMMTableModel>editMode} === 0}"/>
+                                    <table:RowActionItem type="Custom" icon="sap-icon://save" text="조건 저장" press=".onRowActionPress($event,'save')" visible="{= ${nonMMTableModel>editMode} === 12 || ${nonMMTableModel>editMode} === 3}"/>
+                                    <table:RowActionItem type="Custom" icon="sap-icon://cancel" text="취소" press=".onRowActionPress($event,'cancel')" visible="{= ${nonMMTableModel>editMode} === 12 || ${nonMMTableModel>editMode} === 3}"/>
+                                </table:RowAction>
+                            </table:rowActionTemplate>
+                        </table:TreeTable>
+                    </Panel>
+                </FlexBox>
+            </FlexBox>            
+        </content>
+        <footer>
+            <OverflowToolbar class="custom-mg-footer" style="Clear">
+                <ToolbarSpacer />
+                <Button
+                    text="Non-MM 반영"
+                    icon="sap-icon://media-play"
+                    type="Accept"
+                    class="custom-mg-btn"
+                    press=".onExecute"
+                />
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

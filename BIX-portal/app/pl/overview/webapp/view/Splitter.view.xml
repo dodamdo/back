@@ -1,0 +1,82 @@
+<mvc:View controllerName="bix.pl.overview.controller.Splitter"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout"
+    xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	displayBlock="true"
+	width="100%"
+	height="100%"
+	async="false">
+	<Page showHeader="false" enableScrolling="false" class="custom-pl-container">
+		<content>
+			<layout:ResponsiveSplitter id="splitter" defaultPane="splitPane1" height="100%" visible="false">
+				<layout:PaneContainer>
+					<layout:SplitPane id="splitPane1">
+						<layout:layoutData>
+							<layout:SplitterLayoutData 
+								size="{parts : [
+									{path: 'uiModel>/pl'},
+									{value: 'pl'},
+									{value: 'true'}
+								],
+								formatter: '.onSplitterSizing'}"
+								resizable="false"/>
+						</layout:layoutData>
+						
+						<mvc:XMLView viewName="bix.pl.overview.view.PL"/>
+					</layout:SplitPane>
+
+					<layout:SplitPane id="splitPane3" >
+						<layout:layoutData>
+							<layout:SplitterLayoutData 
+								size="{parts : [
+									{path: 'uiModel>/pl'},
+									{value: 'pl'},
+									{value: 'false'}
+								],
+								formatter: '.onSplitterSizing'}" resizable="false" />
+						</layout:layoutData>
+						<core:ComponentContainer 
+							name="bix.ai.component"
+							manifest="false"
+							async="true"/>
+					</layout:SplitPane>
+
+					<layout:SplitPane id="splitPane2">
+						<layout:layoutData>
+							<layout:SplitterLayoutData 
+								size="{parts : [
+									{path: 'uiModel>/detail'},
+									{value: 'detail'},
+									{value: 'true'}
+								],
+								formatter: '.onSplitterSizing'}" resizable="false"/>
+						</layout:layoutData>
+						<mvc:XMLView viewName="bix.pl.overview.view.Detail" width="100%"/>
+					</layout:SplitPane>
+					
+					<layout:SplitPane id="splitPane4">
+						<layout:layoutData>
+							<layout:SplitterLayoutData 
+								size="{parts : [
+										{path: 'uiModel>/detail'},
+										{value: 'detail'},
+										{value: 'false'}
+									],
+									formatter: '.onSplitterSizing'}" resizable="false"/>
+						</layout:layoutData>
+						<core:ComponentContainer 
+							name="bix.common.memo"
+							manifest="false"
+							async="true"/>
+					</layout:SplitPane>
+				</layout:PaneContainer>
+				
+				<layout:layoutData>
+					<FlexItemData growFactor="1"></FlexItemData>
+				</layout:layoutData>
+			</layout:ResponsiveSplitter>
+		</content>
+	</Page>
+	<!-- </FlexBox> -->
+</mvc:View>

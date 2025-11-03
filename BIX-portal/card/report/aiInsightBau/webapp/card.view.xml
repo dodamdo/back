@@ -1,0 +1,30 @@
+<mvc:View controllerName="bix.card.report.aiInsightBau.card"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form" 
+    height="100%" 
+    width="100%" 
+    displayBlock="true">
+    <form:SimpleForm id="cardContent" class="custom-back-white">
+        <form:content>
+            <VBox class="ai-report-box2">
+                <HBox width="100%" class="custom-aiinsight-title">
+                    <Text text="AI Insight" class="custom-aiinsight-title" />
+                </HBox>
+                <VBox width="100%" class="custom-card-box-padding">
+                    <HBox width="100%" class="custom-card-box-padding">
+                        <core:Icon src="sap-icon://circle-task-2" class="custom-ai-report-test-aiIcon2 sapUiTinyMarginEnd" size="7px" />
+                        <Text text="DT Pipeline :" wrapping="false" class="custom-ai-report-test-card-content" />
+                        <Text text="{LLMModel>/aiDTInsight}" wrapping="true" class="custom-ai-report-test-card-content" />
+                    </HBox>
+                    <HBox width="100%">
+                        <core:Icon src="sap-icon://circle-task-2" class="custom-ai-report-test-aiIcon2 sapUiTinyMarginEnd" size="7px" />
+                        <Text text="BAU Pipeline :" wrapping="false" class="custom-ai-report-test-card-content" />
+                        <Text text="{LLMModel>/aiBauInsight}" wrapping="true" class="custom-ai-report-test-card-content" />
+                    </HBox>
+                </VBox>
+            </VBox>
+        </form:content>
+    </form:SimpleForm>
+</mvc:View>

@@ -1,0 +1,9 @@
+<core:FragmentDefinition 
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"    
+>
+    <Menu id="menu" itemSelected="onMenuAction">
+        <MenuItem text="현재 월 수정" id="currentMonth"/>
+        <MenuItem text="다음 월 신규" id="nextMonth"/>
+    </Menu>
+</core:FragmentDefinition>

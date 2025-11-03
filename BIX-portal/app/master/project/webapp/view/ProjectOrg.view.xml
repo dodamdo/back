@@ -1,0 +1,176 @@
+<mvc:View controllerName="bix.master.project.controller.ProjectOrg"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:mdc="sap.ui.mdc" busyIndicatorDelay="0" displayBlock="true" width="100%" height="100%" > 
+    <Page showHeader="false" enableScrolling="false" class="custom-project-page">
+        <content>
+            <table:Table id="OrgTable" selectionMode="None"
+                rowSelectionChange ="selctionAccountChange"
+                class="custom-table-container custom-mg-table-header custom-table-rounding-border" 
+                selectionBehavior="Row" 
+                busyIndicatorDelay="0">
+                <table:rowMode>
+                    <rowmodes:Auto />
+                </table:rowMode>
+                <table:extension>
+                    <OverflowToolbar width="100%" height="4rem" style="Clear">
+                         <Title id="orgTitle" text="{= ${pl>$count} ? '총 ' + ${pl>$count} + ' 개' : '총 0개'}" class="custom-text-medium"/>
+                    </OverflowToolbar>
+                </table:extension>
+                <table:columns>
+                    <table:Column hAlign="Center" width="15rem" autoResizable="true">
+                        <Label text="프로젝트번호" wrapping="true" />
+                        <table:template>
+                            <Text text="{pl>prj_no}" wrapping="false" width="100%" textAlign="Center" class="custom-text-medium"/>
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="Center" width="25rem" autoResizable="true">
+                        <Label text="프로젝트명" wrapping="true" />
+                        <table:template>
+                            <Text text="{pl>prj_nm}" wrapping="false" width="100%" textAlign="Begin" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="Center" width="8rem" autoResizable="true">
+                        <Label text="연도" wrapping="true" />
+                        <table:template>
+                            <Text text="{pl>year}" wrapping="false" width="100%" textAlign="Center" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="Center" width="8rem" autoResizable="true">
+                        <Label text="seq" wrapping="true" />
+                        <table:template>
+                            <Text text="{pl>seq}" wrapping="false" width="100%" textAlign="Center" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="Center" width="15rem" autoResizable="true">
+                        <Label text="인터페이스 출처" wrapping="true" />
+                        <table:template>
+                            <Text text="{pl>if_source}" wrapping="false" width="100%" textAlign="Center" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="Center" width="15rem" autoResizable="true">
+                        <Label text="매출조직명" wrapping="true" />
+                        <table:template>
+                            <mdc:Field width="100%" editMode="{= ${uiModel>/edit} ? 'Editable' : 'Display'}">
+                                <mdc:contentEdit>
+                                    <Input width="100%" value="{pl>org_name}" valueLiveUpdate="true" maxLength="20" 
+                                        showValueHelp="true"
+                                        valueHelpRequest=".onOrgSingleSelectDialogOpen($event, 'org_id')" 
+                                        showSuggestion="true"
+                                        startSuggestion="1"
+                                        liveChange="onCheckValid"
+                                        suggestionItemSelected="onCheckValid"
+                                        suggestionRows="{
+                                            path: 'orgModel>/',
+                                            length: 2000,
+                                            templateShareable: true
+                                        }"                                        
+                                        >
+                                        <suggestionColumns>
+                                            <Column hAlign="Center" width="4rem">
+                                                <Label text="조직명" />
+                                            </Column>
+                                            <Column hAlign="Center" width="3rem">
+                                                <Label text="코드" />
+                                            </Column>
+                                        </suggestionColumns>
+
+                                        <suggestionRows>
+                                            <ColumnListItem > 
+                                                <Text 
+                                                    width="100%" 
+                                                    text="{orgModel>org_name}" 
+                                                    tooltip="{orgModel>org_name}"
+                                                    wrapping="false"/>                                               
+                                                <Text 
+                                                    width="100%" 
+                                                    text="{orgModel>org_id}" 
+                                                    tooltip="{orgModel>org_id}"
+                                                    wrapping="false"/>
+                                            </ColumnListItem>
+                                        </suggestionRows> 
+                                    </Input>
+                                </mdc:contentEdit>
+                                <mdc:contentDisplay>
+                                    <Text width="100%" text="{pl>org_name}" tooltip="{pl>org_name}" wrapping="false" textAlign="Center" />
+                                </mdc:contentDisplay>
+                            </mdc:Field>
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="Center" width="15rem" autoResizable="true">
+                        <Label text="수주조직명" wrapping="true" />
+                        <table:template>
+                            <mdc:Field width="100%" editMode="{= ${uiModel>/edit} ? 'Editable' : 'Display'}">
+                                <mdc:contentEdit>
+                                    <Input width="100%" value="{pl>rodr_org_name}" valueLiveUpdate="true" maxLength="20"
+                                        showValueHelp="true"
+                                        valueHelpRequest="onOrgSingleSelectDialogOpen($event, 'rodr_org_id')" 
+                                        showSuggestion="true"
+                                        startSuggestion="1"
+                                        liveChange="onCheckValid"
+                                        suggestionItemSelected="onCheckValid"
+                                        suggestionRows="{
+                                            path: 'orgModel>/',
+                                            length: 2000,
+                                            templateShareable: true
+                                        }"
+                                      
+                                        >
+                                        <suggestionColumns>
+                                            <Column hAlign="Center" width="4rem">
+                                                <Label text="조직명" />
+                                            </Column>
+                                            <Column hAlign="Center" width="3rem">
+                                                <Label text="코드" />
+                                            </Column>
+                                        </suggestionColumns>
+
+                                        <suggestionRows>
+                                            <ColumnListItem > 
+                                                <Text 
+                                                    width="100%" 
+                                                    text="{orgModel>org_name}" 
+                                                    tooltip="{orgModel>org_name}"
+                                                    wrapping="false"/>                                               
+                                                <Text 
+                                                    width="100%" 
+                                                    text="{orgModel>org_id}" 
+                                                    tooltip="{orgModel>org_id}"
+                                                    wrapping="false"/>
+                                            </ColumnListItem>
+                                        </suggestionRows> 
+                                    </Input>
+                                </mdc:contentEdit>
+                                <mdc:contentDisplay>
+                                    <Text width="100%" text="{pl>rodr_org_name}" tooltip="{pl>rodr_org_name}" wrapping="false" textAlign="Center" />
+                                </mdc:contentDisplay>
+                            </mdc:Field>
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:Table>
+        </content>
+        <footer>
+            <OverflowToolbar style="Clear" class="custom-mg-footer">
+                <ToolbarSpacer />
+                <Button type="Accept" class="custom-mg-btn" icon="sap-icon://edit" text="수정" tooltip="수정" press=".onFooterButton($event, 'edit')" visible="{= !${uiModel>/edit}}">
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+                <Button type="Accept" class="custom-mg-btn" icon="sap-icon://save" text="저장" tooltip="저장" press=".onFooterButton($event, 'save')" visible="{uiModel>/edit}">
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+                <Button class="custom-mg-btn" icon="sap-icon://cancel" text="취소" tooltip="취소" press=".onFooterButton($event, 'cancel')" visible="{uiModel>/edit}">
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

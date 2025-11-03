@@ -1,0 +1,147 @@
+<mvc:View controllerName="bix.master.project.controller.ProjectDomain"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:core="sap.ui.core"
+    xmlns:mdc="sap.ui.mdc" busyIndicatorDelay="0" displayBlock="true" width="100%" height="100%">
+    <Page showHeader="false" enableScrolling="false" class="custom-project-page">
+        <content>
+            <table:Table id="projectTable" 
+                selectionMode="None" 
+                class="custom-table-container custom-mg-table-header custom-table-rounding-border" 
+                selectionBehavior="Row" busyIndicatorDelay="0">
+                <table:rowMode>
+                    <rowmodes:Auto />
+                </table:rowMode>
+                <table:extension>
+                    <OverflowToolbar width="100%" height="4rem" style="Clear">
+                        <Title id="projectTitle" text="{= ${$count} ? '총 ' + ${$count} + ' 개' : '총 0개'}" class="custom-text-medium"/>
+                    </OverflowToolbar>
+                </table:extension>
+
+                <table:columns>
+                    <table:Column headerSpan="1" width="10rem">
+                        <table:multiLabels>
+                            <Text text="" />
+                            <Text text="프로젝트번호" width="100%" textAlign="Center" />
+                        </table:multiLabels>
+                        <table:template>
+                            <Text width="100%" text="{cm>prj_no}" tooltip="{cm>prj_no}" wrapping="false" textAlign="Center"  />
+                        </table:template>
+                    </table:Column>
+                    <table:Column headerSpan="6" width="10rem">
+                        <table:multiLabels>
+                            <Text text="비즈니스 도메인 정보" width="100%" textAlign="Center" />
+                            <Text text="Domain 1" width="100%" textAlign="Center" />
+                        </table:multiLabels>
+                        <table:template>
+                            <Text width="100%" text="{cm>bd_n1_cd}" tooltip="{cm>bd_n1_cd}" wrapping="false" textAlign="Center" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column width="10rem">
+                        <table:multiLabels>
+                            <Text text="비즈니스 도메인 정보" />
+                            <Text text="Domain 2" width="100%" textAlign="Center" />
+                        </table:multiLabels>
+                        <table:template>
+                            <mdc:Field width="100%" editMode="{= ${uiModel>/edit} ? 'Editable' : 'Display'}">
+                                <mdc:contentEdit>
+                                    <Input width="100%" value="{bd_n2_cd}" valueLiveUpdate="true" change=".onLiveChange" maxLength="20" />
+                                </mdc:contentEdit>
+                                <mdc:contentDisplay>
+                                    <Text width="100%" text="{cm>bd_n2_cd}" tooltip="{cm>bd_n2_cd}" wrapping="false" textAlign="Center" />
+                                </mdc:contentDisplay>
+                            </mdc:Field>
+                        </table:template>
+                    </table:Column>
+                    <table:Column width="10rem">
+                        <table:multiLabels>
+                            <Text text="비즈니스 도메인 정보" />
+                            <Text text="Domain 3" width="100%" textAlign="Center" />
+                        </table:multiLabels>
+                        <table:template>
+                            <mdc:Field width="100%" editMode="{= ${uiModel>/edit} ? 'Editable' : 'Display'}">
+                                <mdc:contentEdit>
+                                    <Input width="100%" value="{cm>bd_n3_cd}" valueLiveUpdate="true" change=".onLiveChange" maxLength="20" />
+                                </mdc:contentEdit>
+                                <mdc:contentDisplay>
+                                    <Text width="100%" text="{cm>bd_n3_cd}" tooltip="{cm>bd_n3_cd}" wrapping="false" textAlign="Center" />
+                                </mdc:contentDisplay>
+                            </mdc:Field>
+                        </table:template>
+                    </table:Column>
+                    <table:Column width="10rem">
+                        <table:multiLabels>
+                            <Text text="비즈니스 도메인 정보" />
+                            <Text text="Domain 4" width="100%" textAlign="Center" />
+                        </table:multiLabels>
+                        <table:template>
+                            <mdc:Field width="100%" editMode="{= ${uiModel>/edit} ? 'Editable' : 'Display'}">
+                                <mdc:contentEdit>
+                                    <Input width="100%" value="{cm>bd_n4_cd}" valueLiveUpdate="true" change=".onLiveChange" maxLength="20" />
+                                </mdc:contentEdit>
+                                <mdc:contentDisplay>
+                                    <Text width="100%" text="{cm>bd_n4_cd}" tooltip="{cm>bd_n4_cd}" wrapping="false" textAlign="Center" />
+                                </mdc:contentDisplay>
+                            </mdc:Field>
+                        </table:template>
+                    </table:Column>
+                    <table:Column width="10rem">
+                        <table:multiLabels>
+                            <Text text="비즈니스 도메인 정보" />
+                            <Text text="Domain 5" width="100%" textAlign="Center" />
+                        </table:multiLabels>
+                        <table:template>
+                            <mdc:Field width="100%" editMode="{= ${uiModel>/edit} ? 'Editable' : 'Display'}">
+                                <mdc:contentEdit>
+                                    <Input width="100%" value="{cm>bd_n5_cd}" valueLiveUpdate="true" change=".onLiveChange" maxLength="20" />
+                                </mdc:contentEdit>
+                                <mdc:contentDisplay>
+                                    <Text width="100%" text="{cm>bd_n5_cd}" tooltip="{cm>bd_n5_cd}" wrapping="false" textAlign="Center" />
+                                </mdc:contentDisplay>
+                            </mdc:Field>
+                        </table:template>
+                    </table:Column>
+                    <table:Column width="10rem">
+                        <table:multiLabels>
+                            <Text text="비즈니스 도메인 정보" />
+                            <Text text="Domain 6" width="100%" textAlign="Center" />
+                        </table:multiLabels>
+                        <table:template>
+                            <mdc:Field width="100%" editMode="{= ${uiModel>/edit} ? 'Editable' : 'Display'}" dataType="sap.ui.model.type.String">
+                                <mdc:contentEdit>
+                                    <Input width="100%" value="{cm>bd_n6_cd}" valueLiveUpdate="true" change=".onLiveChange" maxLength="20" />
+                                </mdc:contentEdit>
+                                <mdc:contentDisplay>
+                                    <Text width="100%" text="{cm>bd_n6_cd}" tooltip="{cm>bd_n6_cd}" wrapping="false" textAlign="Center" />
+                                </mdc:contentDisplay>
+                            </mdc:Field>
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:Table>
+        </content>
+        <footer>
+            <OverflowToolbar style="Clear" class="custom-mg-footer">
+                <ToolbarSpacer />
+                <Button type="Accept" class="custom-mg-btn" icon="sap-icon://edit" text="수정" tooltip="수정" press=".onFooterButton($event, 'edit')" visible="{= !${uiModel>/edit}}">
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+                <Button type="Accept" class="custom-mg-btn" icon="sap-icon://save" text="저장" tooltip="저장" press=".onFooterButton($event, 'save')" enabled="{= ${uiModel>/hasPendingChanges}}" visible="{uiModel>/edit}">
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+                <Button class="custom-mg-btn" icon="sap-icon://cancel" text="취소" tooltip="취소" press=".onFooterButton($event, 'cancel')" visible="{uiModel>/edit}">
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+            </OverflowToolbar>
+            
+        </footer>
+    </Page>
+</mvc:View>

@@ -1,0 +1,19 @@
+{
+  "name": "bix-portal",
+  "version": "1.0.0",
+  "description": "BIX Portal Root Project",
+  "repository": "<Add your repository here>",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {},
+  "devDependencies": {
+    "@sap/cds": "^9.3.1",
+    "@sap/cds-dk": "^9.3.2",
+    "@cap-js/hana": "^2.2.0",
+    "@cap-js/cds-types": "^0.14.0"
+  },
+  "workspaces": [
+    "BIX-portal"
+  ],
+  "scripts": {}
+}

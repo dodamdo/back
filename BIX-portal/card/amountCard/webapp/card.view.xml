@@ -1,0 +1,558 @@
+<mvc:View
+    controllerName="bix.card.amountCard.card"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form"
+    height="100%"
+    width="100%"
+    displayBlock="true"
+>
+    <form:SimpleForm id="cardContent" class="custom-back-white">
+        <form:content>
+                <HBox width="100%" height="100%" justifyContent="SpaceBetween">
+                    <VBox width="22%" height="100%" justifyContent="Center">                    
+                        <HBox justifyContent="SpaceBetween">
+                            <VBox>
+                                <HBox alignItems="Center">
+                                    <Title
+                                        text="매출"
+                                        class="custom-card-sub-title"
+                                    />
+                                    <!-- <Text text="(누계)"></Text> -->
+                                </HBox>
+                            </VBox>
+                            <VBox>
+                                <HBox width="100%" justifyContent="End">
+                                    <Title
+                                        class="custom-blue-state bold size"
+                                        text="{
+                                                        parts:[
+                                                            {path:'SaleModel>/value', targetType: 'any'},
+                                                            {value:'billion'}
+                                                        ],
+                                                        formatter: '.onFormatPerformance'
+                                                    }"
+                                        tooltip="{
+                                                        parts:[
+                                                            {path:'SaleModel>/value', targetType: 'any'},
+                                                            {value:'tooltip'}
+                                                        ],
+                                                        formatter: '.onFormatPerformance'                                
+                                                    }"
+                                    />
+                                </HBox>
+
+                                <HBox width="100%" justifyContent="End" class="sapUiTinyMarginTop custom-dashboard-card-text">
+                                    <!-- <Text
+                                        emptyIndicatorMode="On"
+                                        text="{
+                                                    parts:[
+                                                        {path:'SaleModel>/value', targetType: 'any'},
+                                                        {value:'billion'}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'
+                                                }"
+                                        tooltip="{
+                                                    parts:[
+                                                        {path:'SaleModel>/value', targetType: 'any'},
+                                                        {value:'tooltip'}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'                                
+                                                }"
+                                    /> -->
+
+                                    <Text text="목표" class="sapUiTinyMarginBeginEnd"/>
+
+                                    <Text
+                                        emptyIndicatorMode="On"
+                                        text="{
+                                                    parts:[
+                                                        {path:'SaleModel>/purpose', targetType: 'any'},
+                                                        {value:''}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'
+                                                }"
+                                        tooltip="{
+                                                    parts:[
+                                                        {path:'SaleModel>/purpose', targetType: 'any'},
+                                                        {value:'tooltip'}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'                                
+                                                }"
+                                    />
+                                </HBox>
+
+                                <!-- <HBox id="icon_box1">         
+                                    <Text text="전년대비" class="sapUiTinyMarginEnd"/>                           
+                                    <Text                                        
+                                        emptyIndicatorMode="On"
+                                        id="Icon_text1"
+                                        class="custom-text-bold"
+                                        width="100%"
+                                        textAlign="End"                                        
+                                        text="{
+                                                parts:[
+                                                    {path:'SaleModel>/contrast', targetType: 'any'},
+                                                    {value:'contrast_percent'}
+                                                ],
+                                                formatter: '.onFormatPerformance'
+                                            }"
+                                        tooltip="{
+                                                parts:[
+                                                    {path:'SaleModel>/contrast', targetType: 'any'},
+                                                    {value:'tooltip_percent'}
+                                                ],
+                                                formatter: '.onFormatPerformance'                                
+                                            }"
+                                    />
+                                    
+                                </HBox> -->
+                            </VBox>
+                        
+                        </HBox>
+
+                        <HBox width="100%">
+                            <ProgressIndicator
+                                id="pi-without-animation"
+                                percentValue='{SaleModel>/percent}'
+                                class="custom-progress-indicator blue"
+                                showValue="true"
+                                state="None"
+                            >
+                                <layoutData>
+                                    <FlexItemData growFactor="1"/>
+                                </layoutData>
+                            </ProgressIndicator>
+
+                            <Text
+                                emptyIndicatorMode="On"
+                                width="100%"
+                                class="sapUiSmallMarginTop custom-text-bold  custom-tiny-top-margin"
+                                text="{
+                                                    parts:[
+                                                        {path:'SaleModel>/percent', targetType: 'any'},
+                                                        {value:'percent2'}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'
+                                                }"
+                                tooltip="{
+                                                    parts:[
+                                                        {path:'SaleModel>/percent', targetType: 'any'},
+                                                        {value:'tooltip_percent'}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'                                
+                                                }"
+                            />                        
+                        </HBox>                    
+                    </VBox>
+                    
+                    <VBox width="22%" height="100%" justifyContent="Center">                    
+                        <HBox justifyContent="SpaceBetween">
+                            <VBox>
+                                <HBox alignItems="Center">
+                                    <Title
+                                        text="마진"
+                                        class="custom-card-sub-title"
+                                    />
+                                    
+                                </HBox>
+                            </VBox>
+                            <VBox>
+                                <HBox width="100%" justifyContent="End">
+                                    <Title
+                                        class="custom-negative-state3 bold size"
+                                        text="{
+                                                        parts:[
+                                                            {path:'MarginModel>/value', targetType: 'any'},
+                                                            {value:'billion'}
+                                                        ],
+                                                        formatter: '.onFormatPerformance'
+                                                    }"
+                                        tooltip="{
+                                                        parts:[
+                                                            {path:'MarginModel>/value', targetType: 'any'},
+                                                            {value:'tooltip_percent'}
+                                                        ],
+                                                        formatter: '.onFormatPerformance'                                
+                                                    }"
+                                    />
+                                </HBox>
+
+                                <HBox width="100%" justifyContent="End" class="sapUiTinyMarginTop custom-dashboard-card-text">
+                                    <!-- <Text
+                                        emptyIndicatorMode="On"
+                                        text="{
+                                                    parts:[
+                                                        {path:'MarginModel>/value', targetType: 'any'},
+                                                        {value:'percent'}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'
+                                                }"
+                                        tooltip="{
+                                                    parts:[
+                                                        {path:'MarginModel>/value', targetType: 'any'},
+                                                        {value:'tooltip_percent'}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'                                
+                                                }"
+                                    /> -->
+
+                                    <Text text="목표" class="sapUiTinyMarginBeginEnd"/>
+
+                                    <Text
+                                        emptyIndicatorMode="On"
+                                        text="{
+                                                    parts:[
+                                                        {path:'MarginModel>/purpose', targetType: 'any'},
+                                                        {value:''}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'
+                                                }"
+                                        tooltip="{
+                                                    parts:[
+                                                        {path:'MarginModel>/purpose', targetType: 'any'},
+                                                        {value:'tooltip_percent'}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'                                
+                                                }"
+                                    />
+                                </HBox>
+
+                                <!-- <HBox id="icon_box3">   
+                                    <Text text="전년대비" class="sapUiTinyMarginEnd"/>                                                            
+                                    <Text                                        
+                                        emptyIndicatorMode="On"
+                                        id="Icon_text3"
+                                        width="100%"
+                                        class="custom-text-bold"
+                                        textAlign="End"
+                                        text="{
+                                                parts:[
+                                                    {path:'MarginModel>/contrast', targetType: 'any'},
+                                                    {value:'contrast_percent'}
+                                                ],
+                                                formatter: '.onFormatPerformance'
+                                            }"
+                                        tooltip="{
+                                                parts:[
+                                                    {path:'MarginModel>/contrast', targetType: 'any'},
+                                                    {value:'tooltip_percent'}
+                                                ],
+                                                formatter: '.onFormatPerformance'                                
+                                            }"
+                                    />
+                                    
+                                </HBox> -->
+                            </VBox>
+                        
+                        </HBox>
+
+                        <HBox width="100%">
+                            <ProgressIndicator
+                                id="pi-without-animation3"
+                                percentValue='{MarginModel>/percent}'
+                                class="custom-progress-indicator red"
+                                showValue="true"
+                                state="None"
+                            >
+                                <layoutData>
+                                    <FlexItemData growFactor="1"/>
+                                </layoutData>
+                            </ProgressIndicator>
+
+                            <Text
+                                emptyIndicatorMode="On"
+                                width="100%"
+                                class="sapUiSmallMarginTop custom-text-bold custom-tiny-top-margin"
+                                text="{
+                                                    parts:[
+                                                        {path:'MarginModel>/percent', targetType: 'any'},
+                                                        {value:'percent2'}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'
+                                                }"
+                                tooltip="{
+                                                    parts:[
+                                                        {path:'MarginModel>/percent', targetType: 'any'},
+                                                        {value:'tooltip_percent'}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'                                
+                                                }"
+                            />                        
+                        </HBox>                    
+                    </VBox>
+                    <VBox width="22%" height="100%" justifyContent="Center">                    
+                        <HBox justifyContent="SpaceBetween">
+                            <VBox>
+                                <HBox alignItems="Center">
+                                    <Title
+                                        text="SG&amp;A"
+                                        class="custom-card-sub-title"
+                                    />
+                                </HBox>
+                            </VBox>
+                            <VBox>
+                                <HBox width="100%" justifyContent="End">
+                                    <Title
+                                        class="custom-yellow-state bold size"
+                                        text="{
+                                                        parts:[
+                                                            {path:'SGAModel>/value', targetType: 'any'},
+                                                            {value:'billion'}
+                                                        ],
+                                                        formatter: '.onFormatPerformance'
+                                                    }"
+                                        tooltip="{
+                                                        parts:[
+                                                            {path:'SGAModel>/value', targetType: 'any'},
+                                                            {value:'tooltip'}
+                                                        ],
+                                                        formatter: '.onFormatPerformance'                                
+                                                    }"
+                                    />
+                                </HBox>
+
+                                <HBox width="100%" justifyContent="End" class="sapUiTinyMarginTop custom-dashboard-card-text">
+                                    <!-- <Text
+                                        emptyIndicatorMode="On"
+                                        text="{
+                                                    parts:[
+                                                        {path:'SGAModel>/value', targetType: 'any'},
+                                                        {value:'billion'}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'
+                                                }"
+                                        tooltip="{
+                                                    parts:[
+                                                        {path:'SGAModel>/value', targetType: 'any'},
+                                                        {value:'tooltip'}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'                                
+                                                }"
+                                    />-->
+
+                                    <Text text="목표" class="sapUiTinyMarginBeginEnd"/> 
+
+                                    <Text
+                                        emptyIndicatorMode="On"
+                                        text="{
+                                                    parts:[
+                                                        {path:'SGAModel>/purpose', targetType: 'any'},
+                                                        {value:''}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'
+                                                }"
+                                        tooltip="{
+                                                    parts:[
+                                                        {path:'SGAModel>/purpose', targetType: 'any'},
+                                                        {value:'tooltip'}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'                                
+                                                }"
+                                    />
+                                </HBox>
+
+                                <!-- <HBox id="icon_box4"> 
+                                    <Text text="전년대비" class="sapUiTinyMarginEnd"/>       
+                                    <Text                                        
+                                        emptyIndicatorMode="On"
+                                        id="Icon_text4"
+                                        class="custom-text-bold"
+                                        width="100%"
+                                        textAlign="End"
+                                        text="{
+                                                parts:[
+                                                    {path:'SGAModel>/contrast', targetType: 'any'},
+                                                    {value:'contrast_percent'}
+                                                ],
+                                                formatter: '.onFormatPerformance'
+                                            }"
+                                        tooltip="{
+                                                parts:[
+                                                    {path:'SGAModel>/contrast', targetType: 'any'},
+                                                    {value:'tooltip_percent'}
+                                                ],
+                                                formatter: '.onFormatPerformance'                                
+                                            }"
+                                    />
+                                    
+                                </HBox> -->
+                            </VBox>
+                        
+                        </HBox>
+
+                        <HBox width="100%">
+                            <ProgressIndicator
+                                id="pi-without-animation4"
+                                percentValue='{SGAModel>/percent}'
+                                class="custom-progress-indicator yellow"
+                                showValue="true"
+                                state="None"
+                            >
+                                <layoutData>
+                                    <FlexItemData growFactor="1"/>
+                                </layoutData>
+                            </ProgressIndicator>
+
+                            <Text
+                                emptyIndicatorMode="On"
+                                width="100%"
+                                class="sapUiSmallMarginTop custom-text-bold  custom-tiny-top-margin"
+                                text="{
+                                                    parts:[
+                                                        {path:'SGAModel>/percent', targetType: 'any'},
+                                                        {value:'percent2'}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'
+                                                }"
+                                tooltip="{
+                                                    parts:[
+                                                        {path:'SGAModel>/percent', targetType: 'any'},
+                                                        {value:'tooltip_percent'}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'                                
+                                                }"
+                            />                        
+                        </HBox>                    
+                    </VBox>
+
+                    <VBox width="22%" height="100%" justifyContent="Center">                    
+                        <HBox justifyContent="SpaceBetween">
+                            <VBox>
+                                <HBox alignItems="Center">
+                                    <Title
+                                        text="영업이익"
+                                        class="custom-card-sub-title"
+                                    />
+                                    <!-- <Text text="(누계)"></Text> -->
+                                </HBox>
+                            </VBox>
+                            <VBox>
+                                <HBox width="100%" justifyContent="End">
+                                    <Title
+                                        class="custom-positive-state bold size"
+                                        text="{
+                                                        parts:[
+                                                            {path:'ProfitModel>/value', targetType: 'any'},
+                                                            {value:'billion'}
+                                                        ],
+                                                        formatter: '.onFormatPerformance'
+                                                    }"
+                                        tooltip="{
+                                                        parts:[
+                                                            {path:'ProfitModel>/value', targetType: 'any'},
+                                                            {value:'tooltip'}
+                                                        ],
+                                                        formatter: '.onFormatPerformance'                                
+                                                    }"
+                                    />
+                                </HBox>
+
+                                <HBox width="100%" justifyContent="End" class="sapUiTinyMarginTop custom-dashboard-card-text">
+                                    <!-- <Text
+                                        emptyIndicatorMode="On"
+                                        text="{
+                                                    parts:[
+                                                        {path:'ProfitModel>/value', targetType: 'any'},
+                                                        {value:'billion'}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'
+                                                }"
+                                        tooltip="{
+                                                    parts:[
+                                                        {path:'ProfitModel>/value', targetType: 'any'},
+                                                        {value:'tooltip_percent'}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'                                
+                                                }"
+                                    /> -->
+
+                                    <Text text="목표" class="sapUiTinyMarginBeginEnd"/>
+
+                                    <Text
+                                        emptyIndicatorMode="On"
+                                        text="{
+                                                    parts:[
+                                                        {path:'ProfitModel>/purpose', targetType: 'any'},
+                                                        {value:''}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'
+                                                }"
+                                        tooltip="{
+                                                    parts:[
+                                                        {path:'ProfitModel>/purpose', targetType: 'any'},
+                                                        {value:'tooltip'}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'                                
+                                                }"
+                                    />
+                                </HBox>
+
+                                <!-- <HBox id="icon_box2">          
+                                    <Text text="전년대비" class="sapUiTinyMarginEnd"/>                                                     
+                                    <Text                                        
+                                        emptyIndicatorMode="On"
+                                        id="Icon_text2"
+                                        class="custom-text-bold"
+                                        width="100%"
+                                        textAlign="End"
+                                        text="{
+                                                parts:[
+                                                    {path:'ProfitModel>/contrast', targetType: 'any'},
+                                                    {value:'contrast_percent'}
+                                                ],
+                                                formatter: '.onFormatPerformance'
+                                            }"
+                                        tooltip="{
+                                                parts:[
+                                                    {path:'ProfitModel>/contrast', targetType: 'any'},
+                                                    {value:'tooltip_percent'}
+                                                ],
+                                                formatter: '.onFormatPerformance'                                
+                                            }"
+                                    />
+                                    
+                                </HBox> -->
+                            </VBox>
+                        
+                        </HBox>
+
+                        <HBox width="100%">
+                            <ProgressIndicator
+                                id="pi-without-animation2"
+                                percentValue='{ProfitModel>/percent}'
+                                class="custom-progress-indicator green"
+                                showValue="true"
+                                state="None"
+                            >
+                                <layoutData>
+                                    <FlexItemData growFactor="1"/>
+                                </layoutData>
+                            </ProgressIndicator>
+
+                            <Text
+                                emptyIndicatorMode="On"
+                                width="100%"
+                                class="sapUiSmallMarginTop custom-text-bold  custom-tiny-top-margin"
+                                text="{
+                                                    parts:[
+                                                        {path:'ProfitModel>/percent', targetType: 'any'},
+                                                        {value:'percent2'}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'
+                                                }"
+                                tooltip="{
+                                                    parts:[
+                                                        {path:'ProfitModel>/percent', targetType: 'any'},
+                                                        {value:'tooltip_percent'}
+                                                    ],
+                                                    formatter: '.onFormatPerformance'                                
+                                                }"
+                            />                        
+                        </HBox>                    
+                    </VBox>
+                
+                </HBox>
+        </form:content>
+    </form:SimpleForm>
+</mvc:View>

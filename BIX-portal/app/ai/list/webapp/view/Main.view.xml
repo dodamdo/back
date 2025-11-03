@@ -1,0 +1,105 @@
+<mvc:View
+    controllerName="bix.ai.list.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:core="sap.ui.core"
+    height="100%"
+    width="100%">
+    <f:DynamicPage class="sapUiContentPadding" fitContent="true">
+        <f:content>
+            <Panel width="100%" height="100%">
+                <table:Table
+                    class="custom-mg-uiTable custom-table-rounding-border custom-mg-uiTable-noline"
+                    width="auto"
+                    selectionMode="Single"
+                    id="aiTable"
+                    rows="{path:'aiModel>/values'}"
+                    enableSelectAll="false"
+                    rowSelectionChange=".onOpenTab"
+                    selectionBehavior="RowOnly" 
+                    rowActionCount="1">
+                    <table:extension>
+                        <OverflowToolbar height="5rem" style="Clear">
+                            <Title id="tableTitle" text="AI Report 목록" class="custom-mg-title" />
+                        </OverflowToolbar>
+                    </table:extension>
+                    
+                    <table:rowMode>
+                        <rowmodes:Auto />
+                    </table:rowMode>
+                    
+                    <table:columns>
+                        <table:Column label="제목" width="30%" hAlign="Center">
+                            <table:template>
+                                <HBox alignItems="Center">
+                                    <core:Icon 
+                                        src="{= ${aiModel>type} === 'W' ? 'sap-icon://document' : 'sap-icon://document'}" 
+                                        color="{= ${aiModel>type} === 'W' ? 'Positive' : 'Critical'}"
+                                        class="sapUiTinyMarginEnd" />
+                                    <Text
+                                        text="{aiModel>title}"
+                                        tooltip="{aiModel>title}"
+                                        wrapping="false"
+                                        class="custom-text-medium" />
+                                </HBox>
+                            </table:template>
+                        </table:Column>
+                        
+                        <table:Column label="설명" width="35%" hAlign="Center">
+                            <table:template>
+                                <HBox justifyContent="Start" width="100%">
+                                    <Text
+                                        text="{aiModel>description}"
+                                        tooltip="{aiModel>description}"
+                                        wrapping="true"
+                                        maxLines="2"
+                                        class="sapUiTinyMargin" />
+                                </HBox>
+                            </table:template>
+                        </table:Column>
+                        
+                        <table:Column label="타입" width="8%" hAlign="Center">
+                            <table:template>
+                                <HBox justifyContent="Center">
+                                    <Text text="{= ${aiModel>type} === 'W' ? '주간' : '월간'}" wrapping="false" />
+                                </HBox>
+                            </table:template>
+                        </table:Column>
+                        
+                        <table:Column label="작성자" width="12%" hAlign="Center">
+                            <table:template>
+                                <HBox justifyContent="Center">
+                                    <Text
+                                        text="{aiModel>createdby}"
+                                        tooltip="{aiModel>createdby}"
+                                        wrapping="false" />
+                                </HBox>
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+                </table:Table>
+                
+                <HBox justifyContent="End" alignItems="Center" class="sapUiMediumMarginTop sapUiMediumMarginBottom">
+                    <Button
+                        id="createSnapshotButton"
+                        text="스냅샷 생성"
+                        type="Accept"
+                        icon="sap-icon://create-form"
+                        press=".onCreateSnapshot"
+                        class="custom-mg-small-btn sapUiTinyMarginEnd" />
+                    <Button
+                        id="sendMailButton"
+                        text="메일 발송"
+                        type="Accept"
+                        icon="sap-icon://email"
+                        press=".onOpenMailDialog"
+                        class="custom-mg-small-btn" />
+                </HBox>
+            </Panel>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

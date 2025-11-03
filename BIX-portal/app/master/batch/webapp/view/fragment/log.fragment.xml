@@ -1,0 +1,103 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    height="100%"
+    busyIndicatorDelay="0">
+    <Popover id="logPopover" class="custom-side-popover" showHeader="false" resizable="true"
+        contentWidth="700px" contentHeight="auto"
+        placement="Left" showArrow="true">
+        <FlexBox width="100%" height="100%" direction="Column" fitContainer="true">
+            <OverflowToolbar width="100%" height="3rem" style="Standard"
+                class="custom-dialog-toolbar">
+                <Title text="로그 상세" class="custom-header-subtitle" />
+                <ToolbarSpacer />
+                <Button press="onPopoverClose($event,'Log')" icon="sap-icon://decline"
+                    class="custom-button-color" />
+            </OverflowToolbar>
+            <form:SimpleForm layout="ResponsiveGridLayout" editable="true">
+                <form:content>
+                    <Text text="인터페이스 단계" class="custom-mg-tx">
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M3 S12" />
+                        </layoutData>
+                    </Text>
+                    <Text
+                        text="{logModel>/if_step}" emptyIndicatorMode="On"
+                    >
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M9 S12" />
+                        </layoutData>
+                    </Text>
+                    <Text text="데이터 출처" class="custom-mg-tx">
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M3 S12" />
+                        </layoutData>
+                    </Text>
+                    <Text
+                        text="{logModel>/source}" emptyIndicatorMode="On"
+                    >
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M9 S12" />
+                        </layoutData>
+                    </Text>
+                    <Text text="테이블명" class="custom-mg-tx">
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M3 S12" />
+                        </layoutData>
+                    </Text>
+                    <Text
+                        text="{logModel>/table_name}" emptyIndicatorMode="On"
+                    >
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M9 S12" />
+                        </layoutData>
+                    </Text>
+                    <Text text="프로시저명" class="custom-mg-tx">
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M3 S12" />
+                        </layoutData>
+                    </Text>
+                    <Text
+                        text="{logModel>/procedure_name}" emptyIndicatorMode="On"
+                    >
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M9 S12" />
+                        </layoutData>
+                    </Text>
+                    <Text text="에러코드" class="custom-mg-tx">
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M3 S12" />
+                        </layoutData>
+                    </Text>
+                    <Text
+                        text="{logModel>/err_cd}" emptyIndicatorMode="On"
+                    >
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M9 S12" />
+                        </layoutData>
+                    </Text>
+                    <Text text="로그" class="custom-mg-tx">
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M3 S12" />
+                        </layoutData>
+                    </Text>
+                    <TextArea class="custom-aireport-popover-content" rows="6" editable="false"
+                        visible="{= !!${logModel>/log}}"
+                        value="{logModel>/log}"
+                    >
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M9 S12" />
+                        </layoutData>
+                    </TextArea>
+                    <Text text="{logModel>/log}" emptyIndicatorMode="On"
+                        visible="{= !!!${logModel>/log}}">
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M9 S12" />
+                        </layoutData>
+                    </Text>
+                </form:content>
+            </form:SimpleForm>
+        </FlexBox>
+    </Popover>
+</core:FragmentDefinition>

@@ -1,0 +1,73 @@
+<mvc:View controllerName="bix.master.subsidiary.controller.Actual"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:unified="sap.ui.unified"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout" displayBlock="true"
+    xmlns:f="sap.f" busyIndicatorDelay="0" width="100%" height="100%">
+    <Page class="custom-page-backcolor" showFooter="true" showHeader="false" enableScrolling="false">
+        <content>
+            <form:SimpleForm editable="true" class="custom-search-container">
+                <form:content>
+                    <HBox class="custom-search-field-box sapUiSmallMarginTop" alignItems="Center">
+                        <Label text="기준년월" />
+                        <DatePicker id="searchMonthYear" displayFormat="yyyy.MM" fieldGroupIds="Search,Required" change="onDateChange" value="{
+                            path: 'searchModel>/yearMonth',
+                            type: 'sap.ui.model.type.Date',
+                            formatOptions: {
+                                format: 'yyyyMM',
+                                pattern: 'yyyy-MM'
+                            }
+                        }"/>
+                        <layoutData>
+                            <layout:GridData span="XL4 L4 M4 S12" />
+                        </layoutData>
+                    </HBox>
+                    <HBox width="100%" justifyContent="End" class="custom-search-btn-container">
+                        <Button text="초기화" class="custom-mg-small-btn" icon="sap-icon://reset" press=".onSearch($event, 'refresh')"/>
+                        <Button id="SearchButton" text="검색" type="Accept" press=".onSearch($event, 'search')" class="custom-mg-small-btn" icon="sap-icon://search"/>
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M12 S12" />
+                        </layoutData>
+                    </HBox>
+                </form:content>
+            </form:SimpleForm>
+            <Panel width="100%" height="calc(100% - 12rem)" class="custom-noPadding" id="actualPanel">
+                <table:Table rows="{actualModel>/}" id="actualTable" class="custom-table-container custom-mg-table-header custom-table-rounding-border" selectionMode="None" fixedColumnCount="8" busyIndicatorDelay="0">
+                    <table:rowMode>
+                        <rowmodes:Auto/>
+                    </table:rowMode>
+                    <table:rowSettingsTemplate >
+                        <table:RowSettings highlight="{actualModel>state}"></table:RowSettings>
+                    </table:rowSettingsTemplate>
+                    <table:extension>
+                        <OverflowToolbar height="5rem">
+                            <Title id="projectTitle" text="{= ${searchModel>/count} ? '총 ' + ${searchModel>/count} + ' 개' : '총 0개'}" class="custom-text-medium" />
+                            <ToolbarSpacer />
+                            <Button text="실적 반영" class="custom-mg-small-btn" enabled="false"/>
+                            <Button icon="sap-icon://download" text="양식 다운로드" press=".onExcelDownloadDialogButton($event,'sheetExport')" class="custom-mg-small-btn"/>
+                            <Button enabled="{= !${UiModel>/edit}}" icon="sap-icon://download" text="엑셀 Export" press="onOpenExcelExport" class="custom-mg-small-btn" />
+                            <unified:FileUploader id="fileUploader" class="custom-hide" sameFilenameAllowed="true" fileType="XLSX,xlsx" buttonOnly="true" icon="sap-icon://upload" iconFirst="true" change=".onExcelImport" />
+                            <Button enabled="{= !${UiModel>/edit}}" icon="sap-icon://upload" id="importButton" text="엑셀 Import" press="onPress" ariaHasPopup="Menu" class="custom-mg-small-btn"/>
+                            <Button visible="{UiModel>/edit}" class="custom-mg-small-btn" icon="sap-icon://less" press="onDelete($event)" text="행삭제"/>
+                            <Button visible="{UiModel>/edit}" class="custom-mg-small-btn" icon="sap-icon://add" press="onAdd($event)" text="행추가"/>
+                        </OverflowToolbar>
+                    </table:extension>
+                </table:Table>
+            </Panel>
+        </content>
+        <footer>
+            <OverflowToolbar height="4rem" style="Clear">
+                <ToolbarSpacer />
+                <Button type="Accept" class="custom-mg-btn" icon="sap-icon://edit" text="수정" tooltip="수정" press=".onFooterButton($event,'edit')" enabled="{UiModel>/able}" visible="{= !${UiModel>/edit}}">
+                </Button>
+                <Button type="Accept" class="custom-mg-btn" icon="sap-icon://save" text="저장" tooltip="저장" press=".onFooterButton($event,'save')" visible="{UiModel>/edit}">
+                </Button>
+                <Button class="custom-mg-btn" icon="sap-icon://cancel" text="취소" tooltip="취소" press=".onFooterButton($event,'cancel')" visible="{UiModel>/edit}">
+                </Button>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

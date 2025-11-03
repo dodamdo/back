@@ -1,0 +1,328 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table"
+    xmlns:unified="sap.ui.unified"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    busyIndicatorDelay="0"
+>
+    <Dialog
+        id="TcProjectDialog"
+        class="sapUiContentPadding fragmentSearchBoxPadding"
+        contentWidth="90%"
+    >
+        <customHeader>
+            <OverflowToolbar>
+                <content>
+                    <Title text="TC 프로젝트 조회/변경" />
+                    <ToolbarSpacer />
+                </content>
+            </OverflowToolbar>
+        </customHeader>
+
+        <content>
+            <form:SimpleForm
+                editable="true"
+                class="fragmentSearchBoxPadding"
+            >
+                <HBox
+                    class="custom-search-field-box"
+                    alignItems="Center">
+                    <Label
+                        text="마감년월"
+                        tooltip="마감년월"
+                        wrapping="false"
+                    >
+                        <layoutData>
+                            <layout:GridData span="XL2 L2 M2 S12" />
+                        </layoutData>
+                    </Label>
+                    <DatePicker
+                        id="searchMonthYear"
+                        class="sapUiSmallarginEnd"                        
+                        value="{
+                        path: 'searchModel>/yearMonthFragment',
+                        type: 'sap.ui.model.type.Date',
+                        formatOptions: {
+                            format: 'yyyyMM',
+                            pattern: 'yyyy-MM'
+                        }
+                    }"
+                        change="onChangeMonth($event, 'TC')"
+                    />
+                    <layoutData>
+                        <layout:GridData span="XL3 L3 M3 S12" />
+                    </layoutData>
+                </HBox>
+
+                <HBox
+                    class="custom-search-field-box"
+                    alignItems="Center"
+                    width="100%"
+                >
+                    <Label
+                        text="프로젝트번호"
+                       
+                    />
+                    <Input
+                        id="proNo"
+                        width="100%"
+                        showSuggestion="true"
+                        value="{searchModel>/proNo}"                        
+                        change="onTcSearch($event)"
+                    />
+                    <layoutData>
+                        <layout:GridData span="XL3 L3 M3 S12" />
+                    </layoutData>
+                </HBox>
+
+                <HBox
+                    class="custom-search-field-box"
+                    alignItems="Center"
+                    width="100%"
+                >
+                    <Label
+                        text="수주조직코드"
+                       
+                    />
+                    <Input
+                        id="rodr"
+                        width="100%"
+                        showSuggestion="true"
+                        value="{searchModel>/rodr_ccorg_cd}"
+                        showTableSuggestionValueHelp="false"
+                        change="onTcSearch($event)"
+                    />
+                    <layoutData>
+                        <layout:GridData span="XL3 L3 M3 S12" />
+                    </layoutData>
+                </HBox>
+
+                <HBox
+                    class="custom-search-field-box"
+                    alignItems="Center"
+                    width="100%"
+                >
+                    <Label
+                        text="매출조직코드"
+                       
+                    />
+                    <Input
+                        id="sale"
+                        width="100%"
+                        showSuggestion="true"
+                        value="{searchModel>/sale_ccorg_cd}"
+                        showTableSuggestionValueHelp="false"
+                        change="onTcSearch($event)"
+                    />
+                    <layoutData>
+                        <layout:GridData span="XL3 L3 M3 S12" />
+                    </layoutData>
+                </HBox>
+
+                <HBox
+                    width="100%"
+                    justifyContent="End"
+                    class="custom-search-btn-container sapUiTinyMarginTop"
+                >
+                    <Button id="searchButton" text="검색" type="Accept" icon="sap-icon://search" press="onTcSearch($event) " class="custom-mg-small-btn"/>
+                    <layoutData>
+                        <layout:GridData span="XL12 L12 M12 S12" />
+                    </layoutData>
+                </HBox>
+                               
+            </form:SimpleForm>
+            <VBox>
+                <table:Table
+                    id="tcPrjocetTable"
+                    selectionMode="None"
+                    class="custom-mg-uiTable custom-noPadding custom-table-container custom-mg-table-header custom-table-rounding-border highlight-custom"
+                    fieldGroupIds="tabinTable"
+                    fixedColumnCount="6"
+                    rows="{tcProjectModel>/}"
+                >
+                    <table:extension>
+                        <OverflowToolbar height="2rem">
+                            <Title
+                                id="wgTitle"
+                                text="{= ${uiModel>/tcProjectCount} ? '총 ' + ${uiModel>/tcProjectCount} + ' 개' : '총 0개'}"
+                            />
+                            <ToolbarSpacer />
+                            
+                            
+                        </OverflowToolbar>
+                    </table:extension>
+
+                    <table:columns>
+                        <table:Column
+                            width="6rem"
+                            resizable="false"
+                        >
+                            <Label
+                                text="회계연도"
+                                wrapping="true"
+                                width="100%"
+                                textAlign="Center"
+                            />
+                            <table:template>
+                                <Text
+                                    text="{tcProjectModel>year}"
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign="Center"
+                                />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column
+                            width="6rem"
+                            resizable="false"
+                        >
+                            <Label
+                                text="마감월"
+                                wrapping="true"
+                                width="100%"
+                                textAlign="Center"
+                            />
+                            <table:template>
+                                <Text
+                                    text="{tcProjectModel>month}"
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign="Center"
+                                />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column
+                            width="10rem"
+                            resizable="false"
+                        >
+                            <Label
+                                text="프로젝트번호"
+                                wrapping="true"
+                                width="100%"
+                                textAlign="Center"
+                            />
+                            <table:template>
+                                <Text
+                                    text="{tcProjectModel>prj_no}"
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign="Center"
+                                />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column
+                            width="10rem"
+                            resizable="false"
+                        >
+                            <Label
+                                text="프로젝트명"
+                                wrapping="true"
+                                width="100%"
+                                textAlign="Center"
+                            />
+                            <table:template>
+                                <Text
+                                    text="{tcProjectModel>prj_nm}"
+                                    tooltip="{tcProjectModel>prj_nm}"
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign="Center"
+                                />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column
+                            width="10rem"
+                            resizable="false"
+                        >
+                            <Label
+                                text="수주조직코드"
+                                wrapping="true"
+                                width="100%"
+                                textAlign="Center"
+                            />
+                            <table:template>
+                                <HBox width="100%" justifyContent="Center">
+                                    <Text
+                                        text="{tcProjectModel>rodr_ccorg_cd}"
+                                        visible="{=${uiModel>/tcProjectEdit}===true}"
+                                        wrapping="false"
+                                        width="100%"
+                                        textAlign="Center"
+                                    />
+                                    <Input
+                                        value="{tcProjectModel>rodr_ccorg_cd}"
+                                        visible="{=${uiModel>/tcProjectEdit}===false}"
+                                        width="100%"
+                                        textAlign="Center"
+                                        liveChange=".onFragmentChange($event)"
+                                        valueState="{=!!${tcProjectModel>rodr_ccorg_cd}? 'None' : 'Error'}"
+                                        valueStateText="빈값은 저장 불가합니다."
+                                    />
+                                </HBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column
+                            width="10rem"
+                            resizable="false"
+                        >
+                            <Label
+                                text="매출조직코드"
+                                wrapping="true"
+                                width="100%"
+                                textAlign="Center"
+                            />
+                            <table:template>
+                                <Text
+                                    text="{tcProjectModel>sale_ccorg_cd}"
+                                    wrapping="false"
+                                    width="100%"
+                                    textAlign="Center"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+                </table:Table>
+            </VBox>
+        
+
+            <FlexBox width="100%" justifyContent="End" direction="Row" fitContainer="true" class="sapUiTinyMarginTop">
+                <Button
+                    type="Emphasized"
+                    text="수정"
+                    visible="{=${uiModel>/tcProjectEdit}===true}"
+                    press=".onTcProjectButton($event,'Edit')"
+                    class="custom-button-color custom-button-size sapUiTinyMarginBegin"
+                />
+                <Button
+                    type="Emphasized"
+                    text="저장"
+                    visible="{=${uiModel>/tcProjectEdit}===false}"
+                    enabled="{=${uiModel>/tcProjectSaveAble}===true}"
+                    press=".onTcProjectButton($event,'Save')"
+                    class="custom-button-color custom-button-size sapUiTinyMarginBegin"
+                />
+                <Button
+                    type="Ghost"
+                    text="취소"
+                    visible="{=${uiModel>/tcProjectEdit}===false}"
+                    press=".onTcProjectButton($event,'Cancel')"
+                    class="custom-button-color custom-button-size sapUiTinyMarginBegin"
+                />
+                <Button
+                    type="Ghost"
+                    text="닫기"
+                    press=".onTcProjectButton($event,'Close')"
+                    class="custom-button-color custom-button-size sapUiTinyMarginBegin"
+                />
+            </FlexBox>
+        </content>
+            
+    </Dialog>
+</core:FragmentDefinition>

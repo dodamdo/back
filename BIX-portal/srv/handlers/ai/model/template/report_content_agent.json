@@ -1,0 +1,50 @@
+{
+  "agent_id": "report_content_agent",
+  "processing_flow": {
+    "flow_type": "langchain_sequential",
+    "execution_mode": "sequential",
+    "steps": [
+      {
+        "step_id": "get_multi_data",
+        "step_sequence": 1,
+        "component": {
+          "id": "tool_01",
+          "type": "tool",
+          "description": "다중 데이터 조회",
+          "tool_file": "data_multi_fetch_tool",
+          "input_variables": {
+            "functions": "$input:functions",
+            "global_params": "$input:global_params"
+          },          
+          "output_variable": "collected_data"
+        }
+      },
+      {
+        "step_id": "create_comprehensive_report",
+        "step_sequence": 2,
+        "component": {
+          "id": "prompt_01",
+          "type": "prompt",
+          "description": "보고서 컨텐츠 생성",
+          "template": {
+            "type": "dynamic",
+            "path": "reportContentAgent"
+          },
+          "model_config": {
+            "model_id": "model_01",
+            "model_name": "gpt-4.1",
+            "model_params": {
+              "temperature": 0.3,
+              "max_tokens": 30000
+            },
+            "model_version": "2025-04-14"
+          },
+          "input_variables": {
+            "collected_data": "$var:collected_data"
+          },
+          "output_variable": "final"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+<mvc:View controllerName="bix.card.report.aiReportBau.card"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form" 
+    height="100%" 
+    width="100%" 
+    displayBlock="true">
+    <form:SimpleForm id="cardContent" class="custom-back-white">
+        <form:content>
+            <VBox class="ai-report-box">
+                <!-- BAU Pipeline 헤더 정보 -->
+                <HBox width="100%" justifyContent="Start" alignItems="Center" class="custom-ai-report-subtitle-box" id="cardTitle">
+                    <Text text="BAU Pipeline : " class="custom-negative-state2 sapUiTinyMarginEnd"/>
+                    <Text text="{LLMModel>/pipeline_summary/total_rodr}" class="custom-total-title sapUiTinyMarginEnd"/>
+                    <Text text="{LLMModel>/pipeline_summary/total_gap}" class="custom-negative-state2 sapUiTinyMarginEnd"/>
+                </HBox>
+
+                <!-- AI 분석 내용 -->
+                <VBox width="100%">
+                    <!-- 제목 -->
+                    <VBox>
+                        <HBox>
+                            <Text text="{LLMModel>/ai_content/title}" class="custom-ai-report-subtitle-box sapUiTinyMarginBegin" />
+                        </HBox>
+                    </VBox>
+
+                    <!-- 요약 내용 -->
+                    <VBox class="custom-card-box-padding">
+                        <List items="{LLMModel>/ai_content/summary}" showSeparators="None" backgroundDesign="Transparent">
+                            <CustomListItem>
+                                <HBox width="100%">
+                                    <core:Icon src="sap-icon://circle-task-2" class="custom-ai-report-test-aiIcon sapUiTinyMarginEnd" size="7px"/>
+                                    <Text text="{LLMModel>}" wrapping="true" class="custom-ai-report-test-card-content"/>
+                                </HBox>
+                            </CustomListItem>
+                        </List>
+                    </VBox>
+                </VBox>
+            </VBox>
+        </form:content>
+    </form:SimpleForm>
+</mvc:View>

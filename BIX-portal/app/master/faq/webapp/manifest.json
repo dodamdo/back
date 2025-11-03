@@ -1,0 +1,129 @@
+{
+    "_version": "1.65.0",
+    "sap.app": {
+        "id": "bix.master.faq",
+        "type": "application",
+        "i18n": {
+            "bundleUrl": "../../bix/portal/i18n/i18n.properties",
+            "supportedLocales": [
+                "ko",
+                "en"
+            ],
+            "fallbackLocale": "ko"
+        },
+        "applicationVersion": {
+            "version": "0.0.1"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "resources": "resources.json",
+        "sourceTemplate": {
+            "id": "@sap/generator-fiori:basic",
+            "version": "1.16.5",
+            "toolsId": "3df907c1-95f6-455b-beaf-196522c4bd9f"
+        },
+        "dataSources": {}
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "flexEnabled": false,
+        "dependencies": {
+            "minUI5Version": "1.135",
+            "libs": {
+                "sap.m": {},
+                "sap.ui.core": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {},
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                }
+            ]
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "controlAggregation": "pages",
+                "controlId": "app",
+                "transition": "slide",
+                "type": "View",
+                "viewType": "XML",
+                "path": "bix.master.faq.view"
+            },
+            "routes": [
+                {
+                    "name": "Main",
+                    "pattern": ":page:",
+                    "target": [
+                        "Main"
+                    ]
+                },
+                {
+                    "name": "Create",
+                    "pattern": ":page:/Create",
+                    "target": [
+                        "Create"
+                    ]
+                },
+                {
+                    "name": "Detail",
+                    "pattern": "Detail/{id}",
+                    "target": [
+                        "Detail"
+                    ]
+                },
+                {
+                    "name": "InquiryDetail",
+                    "pattern": "InquiryDetail/{id}",
+                    "target": [
+                        "InquiryDetail"
+                    ]
+                }
+            ],
+            "targets": {
+                "Main": {
+                    "id": "Main",
+                    "name": "Main"
+                },
+                "Create": {
+                    "id": "Create",
+                    "name": "Create"
+                },
+                "Detail": {
+                    "id": "Detail",
+                    "name": "Detail"
+                },
+                "InquiryDetail": {
+                    "id": "InquiryDetail",
+                    "name": "InquiryDetail"
+                }
+            }
+        },
+        "rootView": {
+            "viewName": "bix.master.faq.view.App",
+            "type": "XML",
+            "id": "App"
+        }
+    }
+}

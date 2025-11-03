@@ -1,0 +1,106 @@
+<mvc:View xmlns:f="sap.f" controllerName="bix.test.tabletest.controller.Table"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+    <Panel height="100%">
+        <headerToolbar>
+            <Toolbar>
+                <Title text="확보 프로젝트 상세"/>
+                <Text text="확보 완료된 모든 프로젝트 현황" />
+            </Toolbar>
+        </headerToolbar>
+        <!-- <OverflowToolbar>
+            <Text text="프로젝트명" width="35%"/>
+            <Text text="고객" width="15%"/>
+            <Text text="규모" width="15%"/>
+            <Text text="수주조직" width="10%"/>
+            <Text text="수주조직" width="10%"/>
+            <Text text="확보일" width="10%"/>
+            <Text text="" width="5%"/>
+        </OverflowToolbar>
+        <List>
+
+        </List> -->
+        <Table 
+            id="chartTable"
+            class="custom-pl-plan-chart-table"
+            inset="false"
+            items="{mTableModel>/}">
+            <columns>
+                <Column width="35%">
+                    <Text text="프로젝트명" textAlign="Center"/>
+                </Column>
+                <Column width="15%">
+                    <Text text="고객" textAlign="Center"/>
+                </Column>
+                <Column width="10%">
+                    <Text text="규모" textAlign="Center"/>
+                </Column>
+                <Column width="10%">
+                    <Text text="수주조직" textAlign="Center"/>
+                </Column>
+                <Column width="15%">
+                    <Text text="수주조직" textAlign="Center"/>
+                </Column>
+                <Column width="10%">
+                    <Text text="확보일" textAlign="Center"/>
+                </Column>
+                <Column width="5%" hAlign="End" popinDisplay="WithoutHeader" />
+                <Column minScreenWidth="100000px" popinDisplay="WithoutHeader" demandPopin="true"/>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <HBox width="100%" gap="9px" class="prj-box" alignItems="Center">
+                            <Text text="{mTableModel>biz_opp_nm}" class="custom-text-bold" wrapping="false" tooltip="{mTableModel>biz_opp_nm}"/>
+                            <Text text="{= ${mTableModel>org}.length + '개 조직'}"
+                                visible="{= ${mTableModel>org}.length > 1}"
+                                class="org-bedge"/>
+                        </HBox>
+                        <Text text="{mTableModel>cstco_nm}" wrapping="false" tooltip="{mTableModel>cstco_nm}"/>
+                        <Text text="{mTableModel>prj_amt}억원" class="table-amt" wrapping="false" tooltip="{mTableModel>prj_amt}억원"/>
+                        <Text text="{mTableModel>rodr_org_name}" wrapping="false" tooltip="{mTableModel>rodr_org_name}"/>
+                        <Text text="{mTableModel>sale_org_name}" wrapping="false" tooltip="{mTableModel>sale_org_name}"/>
+                        <Text text="{mTableModel>expected_contract_date}" wrapping="false" tooltip="{mTableModel>expected_contract_date}"/>
+                        <Avatar 
+                            src="sap-icon://navigation-down-arrow" 
+                            visible="{= ${mTableModel>org}.length > 1}" 
+                            customDisplaySize="1.25rem"
+                            displaySize="Custom"
+                            showBorder="true"
+                            class="custom-collapse" 
+                            press="onRowShiftAction"/>
+                        <Table headerText="매출조직별 상세 구성" 
+                            items="{path:'mTableModel>org',templateShareable:false}" 
+                            class="detail-table"
+                            visible="false">
+                            <columns>
+                                <Column width="80%" popinDisplay="WithoutHeader"/>
+                                <Column hAlign="End" width="20%" popinDisplay="WithoutHeader"/>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <HBox alignItems="Center" class="detail-box" gap="5px">
+                                        <core:Icon src="sap-icon://accept"/>
+                                        <Text text="{mTableModel>sale_org_name}({mTableModel>sales_ratio}%)" wrapping="false" tooltip="{mTableModel>sale_org_name}({mTableModel>sales_ratio}%)"/>
+                                    </HBox>
+                                    <FormattedText 
+                                        htmlText="{
+                                            path:'mTableModel>prj_amt',
+                                            formatter:'.onFormatDetailAmt'
+                                        }"
+                                        tooltip="{
+                                            path:'mTableModel>prj_amt',
+                                            formatter:'.onFormatDetailAmtTooltip'
+                                        }"
+                                    />
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </Panel>
+</mvc:View>

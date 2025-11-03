@@ -1,0 +1,209 @@
+<mvc:View
+    controllerName="bix.card.planSMTypeChartContainer.controller.account"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:microchart="sap.suite.ui.microchart"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:viz.data="sap.viz.ui5.data"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    width="100%"
+    height="100%"
+    displayBlock="true"
+>
+ 
+        <HBox id="loadingBox1" class="custom-loading-box" justifyContent="Center" width="100%" >
+
+            <VBox
+                id="vBox2"
+                items="{model2>/}"
+                width="100%"
+                gap="5px"            
+            >
+           
+            <items>
+            <Panel
+                class="custom-panel-repeat"
+                width="100%"
+            >
+                <VBox
+                    justifyContent="Center"
+                    alignContent="Center"
+                    alignItems="Center"                    
+                >
+                    <HBox
+                        width="100%"
+                        alignContent="Center"
+                        alignItems="Center"
+                    >
+                        <VBox
+                            width="24%" justifyContent="End"
+                        >
+                            <Title text="{model2>org_name}" wrapping="true" class="custom-text-semibold word-break-all" />
+                        </VBox>
+                        <VBox width="45%">
+                            <VBox
+                                width="100%"
+                                height="80%"
+                                class="dotted-box"
+                            >
+                                <VBox
+                                    class="dotted-cross1"
+                                />
+                                
+                                <VBox class="cross" />
+                                
+                                <HBox width="95%">
+                                    <HBox
+                                        width="24%" justifyContent="End"
+                                        alignItems="Stretch"
+                                    >
+                                        <Text
+                                            text="매출"
+                                            width="100%"
+                                            class="sapUiTinyMarginEnd"                                                
+                                        />
+                                    </HBox>
+
+                                    <VBox
+                                        width="100%"
+                                        class="custom-base-box"
+                                        visible="{=${model2>sale_type}===true}"
+                                    >
+                                        <HBox
+                                            width="100%"
+                                            height="100%"
+                                            alignItems="Center"
+                                        >
+                                            <HBox
+                                                width="{model2>sale_size}"
+                                                height="100%"
+                                                class="custom-sale-box sky"
+                                            />
+                                        </HBox>
+
+                                        <HBox
+                                            class="custom-box-text sky"
+                                            width="100%"
+                                        >
+                                            <Text
+                                                text="추정 : {model2>curr_sale}"
+                                                emptyIndicatorMode="On"
+                                            />
+                                        </HBox>
+                                    </VBox>
+
+                                    <VBox
+                                        width="100%"
+                                        class="custom-base-box"
+                                        visible="{=${model2>sale_type}===false}"
+                                    >
+                                        <HBox
+                                            width="100%"
+                                            height="100%"
+                                            alignItems="Center"
+                                        >
+                                            <HBox
+                                                width="{model2>sale_size}"
+                                                height="100%"
+                                                class="custom-sale-box coral"
+                                            />
+                                            <HBox
+                                                width="{model2>sale_size2}"
+                                                height="100%"
+                                                class="custom-sale-box coral2"
+                                            />
+                                        </HBox>
+
+                                        <HBox
+                                            class="custom-box-text coral"
+                                            width="100%"
+                                        >
+                                            <Text
+                                                text="추정 : {model2>curr_sale}"
+                                                emptyIndicatorMode="On"
+                                            />
+                                        </HBox>
+                                    </VBox>
+                                </HBox>
+
+                                
+
+                                
+                            </VBox>
+                        </VBox>
+
+                        <VBox width="24%" justifyContent="End" class="sapUiSmallMarginBegin">
+                            <VBox
+                                width="80%"
+                                height="80%"
+                            >
+                                <HBox class="custom-sale-margin-text-box" justifyContent="Center" visible="{=${model2>sale_difference} !== '0.0억'}">
+                                    <Text text="목표 : {model2>sale_target} / 잔여 : {model2>sale_difference}" width="100%" textAlign="Center"/>
+                                </HBox>                                
+                                <HBox class="custom-sale-margin-text-box success" justifyContent="Center" visible="{=${model2>sale_difference} === '0.0억'}">
+                                    <Text text="목표 : {model2>sale_target} / 달성" width="100%" textAlign="Center" />
+                                </HBox>                                
+                                
+                            </VBox>
+                        </VBox>
+
+                        <VBox width="15%" class="sapUiSmallMarginBegin">
+                            <VBox
+                                width="80%"
+                                height="80%"
+                            >
+                                <HBox width="100%" class="custom-sale-margin-text-box2 blue" visible="{=${model2>yoy_sale_type}===true}" justifyContent="Center">
+                                    <Text text="전년대비" textAlign="Center"/>
+                                    <Text class="custom-text-bold sapUiTinyMarginBegin" text="+ {model2>yoy_sale_contrast}" textAlign="Center"/>
+                                </HBox>
+
+                                <HBox class="custom-sale-margin-text-box2 red" visible="{=${model2>yoy_sale_type}===false}" justifyContent="Center">
+                                    <Text text="전년대비" textAlign="Center"/>
+                                    <core:Icon src="sap-icon://up" class="sapUiTinyMarginBegin"/>
+                                    <Text class="custom-text-bold " text="{model2>yoy_sale_contrast}" textAlign="Center"/>
+                                </HBox>                               
+
+                            </VBox>
+                        </VBox>
+
+
+                        <HBox width="30%" class="sapUiSmallMarginBegin" alignItems="Center">
+                            <HBox
+                                width="100%"
+                                height="80%"
+                                class="sapUiTinyMarginBegin"
+                            >
+                                <HBox width="100%" class="custom-sale-margin-text-box3 blue left" visible="{=${model2>planRatio_type}===true}" justifyContent="Start" >
+                                    <Text text="계획비" textAlign="Begin"/>
+                                    <Text class="sapUiTinyMarginBegin" text="+ {model2>planRatio}" />                                    
+                                </HBox>  
+
+                                <HBox width="100%" class="custom-sale-margin-text-box3 red left" visible="{=${model2>planRatio_type}===false}" justifyContent="Start">
+                                    <Text text="계획비" textAlign="Center"/>
+                                    <core:Icon src="sap-icon://up" class="sapUiTinyMarginBegin"/>
+                                    <Text text="{model2>planRatio}" textAlign="Begin"/>
+                                </HBox>    
+
+                            
+                                <HBox width="100%" class="custom-sale-margin-text-box3 blue right" visible="{=${model2>yoy_sale_type}===true}" justifyContent="Start">
+                                    <Text text="전년비" textAlign="Begin"/>
+                                    <Text class="sapUiTinyMarginBegin" text="+ {model2>yoy_sale_rate}" /> 
+                                </HBox>
+
+                                <HBox width="100%" class="custom-sale-margin-text-box3 red right" visible="{=${model2>yoy_sale_type}===false}" justifyContent="Start">
+                                    <Text text="전년비  " textAlign="Center"/>
+                                    <core:Icon src="sap-icon://up" class="sapUiTinyMarginBegin"/>
+                                    <Text text="{model2>yoy_sale_rate}" textAlign="Begin"/>
+                                </HBox>
+
+                            </HBox>
+                        </HBox>
+                    </HBox>
+                </VBox>
+            </Panel>
+            </items>
+            </VBox>
+
+        </HBox>
+</mvc:View>

@@ -1,0 +1,301 @@
+<mvc:View controllerName="bix.master.batch.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:core="sap.ui.core"
+    xmlns:dnd="sap.ui.core.dnd"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    busyIndicatorDelay="0"
+    displayBlock="true"
+    width="100%"
+    height="100%">
+    <Page class="sapUiContentPadding" showFooter="true" showHeader="false">
+        <content>
+            <form:SimpleForm editable="true" class="custom-search-container">
+                <form:content>
+                    <HBox gap="50px">
+                        <Title text="Batch 관리" class="custom-mg-title" />
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M12 S12" />
+                        </layoutData>
+                    </HBox>
+
+                    <HBox class="custom-search-field-box" alignItems="Center">
+                        <Label width="100%" text="마감연월" wrapping="false" tooltip="기간" />
+                        <layoutData>
+                            <layout:GridData span="XL1 L2 M2 S12" />
+                        </layoutData>
+                    </HBox>
+
+                    <HBox width="100%" alignContent="Center" alignItems="Center"
+                        justifyContent="Center" class="custom-dashboard-datepicker">
+                        <DatePicker id="datePicker" width="100%" change=".onChangeDate"
+                            class="sapUiSmallarginEnd"
+                            value="{
+                                path: 'searchModel>/yearMonth',
+                                type: 'sap.ui.model.type.Date',
+                                formatOptions: {
+                                    format: 'yyyyMM',
+                                    pattern: 'yyyy-MM'
+                                }
+                            }" />
+                        <layoutData>
+                            <layout:GridData span="XL2 L2 M2 S12" />
+                        </layoutData>
+                    </HBox>
+
+                    <HBox width="100%" justifyContent="End" class="custom-search-btn-container">
+                        <Button type="Accept" text="{searchModel>/month}월 마감 배치 실행"
+                            class="custom-mg-small-btn" press=".onClosing($event,'Execute')"
+                            enabled="{searchModel>/enableExecute}" />
+                        <Button type="Accept" text="{searchModel>/month}월 마감 확정"
+                            class="custom-mg-small-btn" press=".onClosing($event,'Confirm')"
+                            enabled="{searchModel>/enableConfirm}" />
+                        <Button type="Accept" text="{searchModel>/month}월 마감 취소"
+                            class="custom-mg-small-btn" press=".onClosing($event,'Cancel')"
+                            enabled="{searchModel>/enableCancel}" />
+                        <layoutData>
+                            <layout:GridData span="XL9 L8 M8 S12" />
+                        </layoutData>
+                    </HBox>
+                </form:content>
+            </form:SimpleForm>
+
+            <Panel width="100%" height="calc(100% - 11rem)" class="sapUiSmallMarginTop">
+                <table:TreeTable id="batchTable"
+                    enableColumnReordering="false"
+                    rows="{ 
+                        path:'tableModel>/', 
+                        parameters : {
+                        arrayNames : ['batch_detail'],
+                            numberOfExpandedLevels: 0
+                        }
+                    }"
+                    rowSelectionChange="onSelectTable"
+                    fixedColumnCount="1"
+                    class="custom-table-selector-single custom-mg-uiTable custom-table-rounding-border"
+                    selectionMode="Single"
+                    enableSelectAll="false"
+                    busyIndicatorDelay="0"
+                >
+                    <table:extension>
+                        <OverflowToolbar style="Clear" class="sapUiTinyMarginBottom">
+                            <Title text="{= ${searchModel>/yearMonth}.getFullYear()}년 {= ${searchModel>/yearMonth}.getMonth() + 1}월 배치 목록" />
+                            <ToolbarSpacer />
+                            <Button text="순서 변경" icon="sap-icon://sort" class="custom-mg-small-btn"
+                                press="onChangeSort($event,'Edit')"
+                                visible="{= !${uiModel>/tableVisibleButton}}" />
+                            <Button text="저장" icon="sap-icon://save" type="Accept"
+                                class="custom-mg-small-btn" press=".onChangeSort($event,'Save')"
+                                visible="{= ${uiModel>/tableVisibleButton}}"
+                                enabled="{uiModel>/hasPendingChanges}" />
+                            <Button text="취소" icon="sap-icon://cancel" class="custom-mg-small-btn"
+                                press=".onChangeSort($event,'Cancel')"
+                                visible="{= ${uiModel>/tableVisibleButton}}" />
+                            <!-- <Button text="수정" icon="sap-icon://edit" type="Accept"
+                                class="custom-mg-small-btn" press=".onOpenDialog($event,'Edit')"
+                                enabled="{uiModel>/tableEnabledButton}" /> -->
+                            <Button text="생성" icon="sap-icon://add" type="Accept"
+                                class="custom-mg-small-btn" press=".onOpenDialog($event,'Create')"
+                                enabled="{uiModel>/tableCreateButton}" />
+                            <Button text="삭제" icon="sap-icon://less" type="Accept"
+                                class="custom-mg-small-btn" press=".onDelete"
+                                enabled="{uiModel>/tableDeletedButton}" />
+                        </OverflowToolbar>
+                    </table:extension>
+                    <table:rowMode>
+                        <rowmodes:Auto />
+                    </table:rowMode>
+
+                    <table:columns>
+                        <table:Column width="18rem" hAlign="Center" autoResizable="true">
+                            <Label text="배치명" wrapping="true" />
+                            <table:template>
+                                <HBox>
+                                    <Text
+                                        text="{= ${tableModel>batch_detail} ? ${tableModel>job_info} : ${tableModel>batch_title}}"
+                                        visible="{= !!${tableModel>batch_detail}}" />
+                                    <Link
+                                        text="{= ${tableModel>batch_detail} ? ${tableModel>job_info} : ${tableModel>batch_title}}"
+                                        wrapping="false" width="100%" textAlign="Begin"
+                                        enabled="{= !!!${tableModel>batch_detail}}"
+                                        visible="{= !!!${tableModel>batch_detail}}"
+                                        subtle="true" press=".onOpenDialog($event,'Read')" />
+                                </HBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="18.85rem" hAlign="Center" autoResizable="true">
+                            <Label text="상세정보" wrapping="true" />
+                            <table:template>
+                                <VBox width="100%" renderType="Bare">
+                                    <Text
+                                        text="{= ${tableModel>batch_detail} ? ${tableModel>description} : ${tableModel>batch_desc}}"
+                                        wrapping="false" width="100%" textAlign="Begin" />
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="8rem" hAlign="Center" autoResizable="true">
+                            <Label text="실행 단위" wrapping="true" />
+                            <table:template>
+                                <Text
+                                    text="{= ${tableModel>period} === 'monthly' ? '월간' : ${tableModel>period} === 'weekly' ? '주간' : '비주기'}"
+                                    wrapping="false" width="100%" textAlign="Center" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="10rem" hAlign="Center" autoResizable="true">
+                            <Label text="선행 조건" wrapping="true" />
+                            <table:template>
+                                <Text
+                                    text="{= ${tableModel>before_step_job_name} === 'NA' ? null : ${tableModel>before_step_job_name}}"
+                                    emptyIndicatorMode="On" wrapping="false" width="100%"
+                                    textAlign="Center" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="10rem" hAlign="Center" autoResizable="true">
+                            <Label text="실행 조건" wrapping="true" />
+                            <table:template>
+                                <Text
+                                    text="{= ${tableModel>pattern} === '즉시' &amp;&amp; ${tableModel>due_date} > 0 ? ' 마감일 ' + ${tableModel>due_date}  + '일 이후 ': ${tableModel>pattern} }"
+                                    wrapping="false" emptyIndicatorMode="On" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="13rem" hAlign="Center" autoResizable="true">
+                            <Label text="실행(예정) 시간" wrapping="true" />
+                            <table:template>
+                                <Text text="{
+                                    parts : [
+                                        'tableModel>batch_detail',
+                                        'tableModel>log_detail',
+                                        'tableModel>next_run_at'
+                                    ], formatter : '.onFormatExecuteTime'
+                                }"
+                                    emptyIndicatorMode="On" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column width="5rem" hAlign="Center" autoResizable="true">
+                            <Label text="상태" wrapping="true" />
+                            <table:template>
+                                <HBox justifyContent="Center">
+                                    <Text
+                                        text="{
+                                            parts :[
+                                                    {path: 'tableModel>batch_detail'},
+                                                    {path : 'tableModel>log_detail'},
+                                                    {value : 'text'}
+                                            ],
+                                            formatter : '.handleVisibleForStatus'
+                                        }"
+                                        visible="{
+                                            parts: [
+                                                    {path : 'tableModel>batch_detail'},
+                                                    {path : 'tableModel>log_detail'},
+                                                    {value : 'textVisible'}
+                                            ],
+                                            formatter : '.handleVisibleForStatus'
+                                        }" />
+                                    <Link text="실패"
+                                        subtle="true"
+                                        visible="{
+                                            parts: [
+                                                    {path : 'tableModel>batch_detail'},
+                                                    {path : 'tableModel>log_detail'},
+                                                    {value : 'linkVisible'}
+                                            ],
+                                            formatter : '.handleVisibleForStatus'
+                                        }"
+                                        press="onOpenPopover($event,'Log')"
+                                    />
+                                </HBox>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- <table:Column hAlign="Center" autoResizable="true" width="8rem">
+                            <Label text="실행 로그 이력" />
+                            <table:template>
+                                <VBox alignItems="Center">
+                                    <Button text="로그 조회" press="onOpenPopover($event,'Log')"
+                                        type="Accept" class="custom-mg-small-btn"
+                                        visible="{
+                                            parts: [
+                                                    {path : 'tableModel>batch_detail'},
+                                                    {path : 'tableModel>log_detail'}
+                                            ],
+                                            formatter : '.visibleForLog'
+                                        }"
+                                    />
+                                    <Text emptyIndicatorMode="On"
+                                    />
+                                </VBox>
+                            </table:template>
+                        </table:Column> -->
+
+                        <table:Column hAlign="Center" autoResizable="true" width="7rem">
+                            <Label text="사용 여부" />
+                            <table:template>
+                                <Switch state="{tableModel>use_yn}" class="custom-switch"
+                                    enabled="false" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column hAlign="Center" autoResizable="true" width="8rem">
+                            <Label text="즉시 실행" />
+                            <table:template>
+                                <VBox alignItems="Center">
+                                    <Button text="즉시 실행" type="Accept"
+                                        press=".onExecute($event,'MonthlyDirect')"
+                                        class="custom-mg-small-btn" />
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column hAlign="Center" autoResizable="true" width="7.5rem">
+                            <Label text="새로고침" />
+                            <table:template>
+                                <VBox alignItems="Center">
+                                    <Button text="새로고침" type="Accept"
+                                        visible="{= !!${tableModel>batch_detail}}"
+                                        press=".onExecute($event,'Refresh')"
+                                        class="custom-mg-small-btn" />
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+                        <!-- 순서 정렬을 위한 sort_order 컬럼 visible false 처리 -->
+                        <table:Column hAlign="Center" autoResizable="true" width="8rem"
+                            visible="false" sortProperty="sort_order" showSortMenuEntry="false">
+                            <Label text="순서" />
+                            <table:template>
+                                <Text text='{tableModel>sort_order}' />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+
+                    <!-- <table:rowActionTemplate>
+                        <table:RowAction>
+                            <table:RowActionItem type="Custom" icon="sap-icon://media-play" press=".onOpenPopoverExecute"
+                    tooltip="실행" />
+                        </table:RowAction>
+                    </table:rowActionTemplate> -->
+                </table:TreeTable>
+            </Panel>
+        </content>
+        <footer>
+            <OverflowToolbar
+                style="Clear"
+                class="custom-mg-footer sapUiTinyMargin"
+            >
+                <ToolbarSpacer />
+                <Button text="수정" icon="sap-icon://edit" type="Accept"
+                    class="custom-mg-btn" press=".onOpenDialog($event,'Edit')"
+                    enabled="{uiModel>/tableEnabledButton}" />
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

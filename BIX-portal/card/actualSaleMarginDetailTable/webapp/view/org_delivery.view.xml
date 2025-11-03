@@ -1,0 +1,404 @@
+<mvc:View
+    controllerName="bix.card.actualSaleMarginDetailTable.controller.org_delivery"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:tnt="sap.tnt"
+    width="100%"
+    height="100%"
+    displayBlock="true"
+    busyIndicatorDelay="0"
+>
+    <table:Table
+        id="actual_sale"
+        rows="{path:'/'}"
+        class="custom-table-container custom-table-header custom-table-body custom-pl-detail-table custom-uiTable-selection custom-inherit-height"
+        selectionMode="Single"
+        selectionBehavior="RowOnly"
+        rowsUpdated=".onRowsUpdated"
+        rowSelectionChange=".onRowSelectionChange"
+        fixedColumnCount="2"
+        busyIndicatorDelay="0"
+        visibleRowCountMode="Auto"
+        noData=" "
+    >
+        <table:layoutData>
+            <FlexItemData growFactor="1" />
+        </table:layoutData>
+
+        <table:columns>
+            <table:Column
+                hAlign="Center"
+                width="10rem"
+                resizable="true"
+            >
+                <Label
+                    text="조직"
+                    wrapping="true"
+                />
+                <table:template>
+                    <Text
+                        emptyIndicatorMode="On"
+                        text="{org_name}"
+                        tooltip="{org_name}"
+                        wrapping="false"
+                        width="100%"
+                        textAlign="Begin"
+                    />
+                </table:template>
+                <!--  TableMerge 수정 250701  -->
+                <table:customData>
+                    <core:CustomData
+                        key="mergeKey"
+                        value="org_name"
+                    />
+                </table:customData>
+            </table:Column>
+
+            <table:Column
+                hAlign="Center"
+                width="7rem"
+                resizable="true"
+            >
+                <Label
+                    text="구분"
+                    wrapping="true"
+                />
+                <table:template>
+                    <Text
+                        emptyIndicatorMode="On"
+                        text="{type}"
+                        tooltip="{type}"
+                        wrapping="false"
+                        width="100%"
+                        textAlign="Center"
+                        class="custom-text-regular"
+                    />
+                </table:template>
+            </table:Column>
+
+            <table:Column
+                hAlign="Center"
+                width="7rem"
+                resizable="true"
+            >
+                <Label
+                    text="목표"
+                    wrapping="true"
+                />
+                <table:template>
+                    <Text
+                        emptyIndicatorMode="On"
+                        text="{
+                            parts:[                                                
+                                {path:'target_curr_y_value', targetType: 'any'},                                                
+                                {value:''},
+                                {path:'type',  targetType: 'any'},
+                                {value:'target'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                        tooltip="{     
+                            parts:[                                                         
+                                {path:'target_curr_y_value', targetType: 'any'},                                                        
+                                {value:''},
+                                {path:'type',  targetType: 'any'},
+                                {value:'targetTooltip'}
+                            ],     
+                            formatter: '.onFormatValue'                                 
+                        }"
+                        wrapping="false"
+                        width="100%"
+                        textAlign="End"
+                    />
+                </table:template>
+            </table:Column>
+
+            <table:Column
+                hAlign="Center"
+                headerSpan="3"
+                resizable="true"
+                width="7rem"
+            >
+                <table:multiLabels>
+                    <Label
+                        text="당월 누계 실적"
+                        wrapping="true"
+                    />
+                    <Label
+                        text="당월 누계"
+                        textAlign="Center"
+                        width="100%"
+                    />
+                </table:multiLabels>
+                <table:template>
+                    <Text
+                        emptyIndicatorMode="On"
+                        text="{     
+                    parts:[         
+                        {path:'actual_curr_ym_value', targetType: 'any'},    
+                        {value:''},
+                        {path:'type',  targetType: 'any'}     
+                    ],     
+                    formatter: '.onFormatValue' }"
+                        tooltip="{     
+                            parts:[     
+                                {path:'actual_curr_ym_value', targetType: 'any'},  
+                                {value:''},
+                                {path:'type',  targetType: 'any'},
+                                {value:'tooltip'}
+                            ],     
+                            formatter: '.onFormatValue'                                 
+                        }"
+                        wrapping="false"
+                        width="100%"
+                        textAlign="End"
+                    />
+                </table:template>
+            </table:Column>
+
+            <table:Column
+                hAlign="Center"
+                width="7rem"
+                resizable="true"
+            >
+                <table:multiLabels>
+                    <Label
+                        text="당월 누계 실적"
+                        wrapping="true"
+                    />
+                    <Label
+                        text="전년 동기"
+                        textAlign="Center"
+                        width="100%"
+                    />
+                </table:multiLabels>
+                <table:template>
+                    <Text
+                        emptyIndicatorMode="On"
+                        text="{     
+                        parts:[        
+                            {path:'actual_last_ym_value', targetType: 'any'}, 
+                            {value:''},
+                            {path:'type', targetType: 'any'}
+                        ],     
+                        formatter: '.onFormatValue'
+                    }"
+                        tooltip="{    
+                        parts:[       
+                            {path:'actual_last_ym_value', targetType: 'any'},   
+                            {value:''},
+                            {path:'type',  targetType: 'any'},
+                            {value:'tooltip'}
+                        ],     
+                        formatter: '.onFormatValue'                                 
+                    }"
+                        wrapping="false"
+                        width="100%"
+                        textAlign="End"
+                    />
+                </table:template>
+            </table:Column>
+
+            <table:Column
+                hAlign="Center"
+                width="7rem"
+                resizable="true"
+            >
+                <table:multiLabels>
+                    <Label
+                        text="당월 누계 실적"
+                        wrapping="true"
+                    />
+                    <Label
+                        text="GAP"
+                        textAlign="Center"
+                        width="100%"
+                    />
+                </table:multiLabels>
+                <table:template>
+                    <tnt:InfoLabel
+                        text="{
+                            parts:[ 
+                                {path:'actual_curr_ym_value', targetType: 'any'}, 
+                                {path:'actual_last_ym_value', targetType: 'any'}, 
+                                {path:'type',  targetType: 'any'},
+                                {value:'infoLabel'}
+                            ],
+                            formatter: '.onFormatValue'
+                            }"
+                        tooltip="{
+                            parts:[ 
+                                {path:'actual_curr_ym_value', targetType: 'any'}, 
+                                {path:'actual_last_ym_value', targetType: 'any'}, 
+                                {path:'type',  targetType: 'any'},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                            }"
+                        colorScheme="{
+                            parts: [
+                                {path: 'actual_curr_ym_value', targetType: 'any' },
+                                {path: 'actual_last_ym_value', targetType: 'any' },
+                                {value: ''}
+                            ],
+                            formatter: '.onFormatInfoLabel'}"
+                        icon="{
+                            parts: [
+                                {path: 'actual_curr_ym_value', targetType: 'any' },
+                                {path: 'actual_last_ym_value', targetType: 'any' },
+                                {value: 'icon'}
+                            ],
+                            formatter: '.onFormatInfoLabel'}"
+                        class="custom-pl-cell-color"
+                        width="100%"
+                    />
+                </table:template>
+            </table:Column>
+
+            <table:Column
+                hAlign="Center"
+                width="7rem"
+                resizable="true"
+                headerSpan="3"
+            >
+                <table:multiLabels>
+                    <Label
+                        text="진척도"
+                        wrapping="true"
+                    />
+                    <Label
+                        text="당월 누계"
+                        textAlign="Center"
+                        width="100%"
+                    />
+                </table:multiLabels>
+                <table:template>
+                    <Text
+                        emptyIndicatorMode="On"
+                        text="{
+                            parts:[ 
+                                {path:'actual_curr_ym_rate', targetType: 'any'}, 
+                                {value:''},
+                                {value:'percent'}
+                            ],
+                            formatter: '.onFormatValue'
+                            }"
+                        tooltip="{
+                            parts:[ 
+                                {path:'actual_curr_ym_rate', targetType: 'any'}, 
+                                {value:''},
+                                {value:'percent'},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                            }"
+                        wrapping="false"
+                        width="100%"
+                        textAlign="End"
+                    />
+                </table:template>
+            </table:Column>
+
+            <table:Column
+                hAlign="Center"
+                width="7rem"
+                resizable="true"
+            >
+                <table:multiLabels>
+                    <Label
+                        text="진척도"
+                        wrapping="true"
+                    />
+                    <Label
+                        text="전년 동기"
+                        textAlign="Center"
+                        width="100%"
+                    />
+                </table:multiLabels>
+                <table:template>
+                    <Text
+                        emptyIndicatorMode="On"
+                        text="{
+                            parts:[ 
+                                {path:'actual_last_ym_rate', targetType: 'any'}, 
+                                {value:''},
+                                {value:'percent'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                        tooltip="{
+                            parts:[ 
+                                {path:'actual_last_ym_rate', targetType: 'any'}, 
+                                {value:''},
+                                {value:'percent'},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                        wrapping="false"
+                        width="100%"
+                        textAlign="End"
+                    />
+                </table:template>
+            </table:Column>
+
+            <table:Column
+                hAlign="Center"
+                width="7rem"
+                resizable="true"
+            >
+                <table:multiLabels>
+                    <Label
+                        text="진척도"
+                        wrapping="true"
+                    />
+                    <Label
+                        text="GAP"
+                        textAlign="Center"
+                        width="100%"
+                    />
+                </table:multiLabels>
+                <table:template>
+                    <tnt:InfoLabel
+                        text="{
+                        parts:[ 
+                            {path:'actual_curr_ym_rate', targetType: 'any'}, 
+                            {path:'actual_last_ym_rate', targetType: 'any'}, 
+                            {value:'percent'},
+                            {value:'infoLabel'}
+                        ],
+                        formatter: '.onFormatValue'
+                        }"
+                        tooltip="{
+                            parts:[ 
+                                {path:'actual_curr_ym_rate', targetType: 'any'},
+                                {path:'actual_last_ym_rate', targetType: 'any'}, 
+                                {value:'percent'},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                        colorScheme="{
+                            parts: [
+                                {path: 'actual_curr_ym_rate', targetType: 'any' },
+                                {path: 'actual_last_ym_rate', targetType: 'any' },
+                                {value: ''}
+                            ],
+                            formatter: '.onFormatInfoLabel'}"
+                        icon="{
+                            parts: [
+                                {path: 'actual_curr_ym_rate', targetType: 'any' },
+                                {path: 'actual_last_ym_rate', targetType: 'any' },
+                                {value: 'icon'}
+                            ],
+                            formatter: '.onFormatInfoLabel'}"
+                        class="custom-pl-cell-color"
+                        width="100%"
+                    />
+                </table:template>
+            </table:Column>
+        </table:columns>
+    </table:Table>
+</mvc:View>

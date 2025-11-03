@@ -1,0 +1,252 @@
+<mvc:View
+    controllerName="bix.master.wg.controller.Wg"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    xmlns:unified="sap.ui.unified"
+    busyIndicatorDelay="0"
+    width="100%"
+    height="100%"
+    displayBlock="true"
+>
+    <Page
+        class="sapUiContentPadding custom-noPadding"
+        showFooter="true"
+        showHeader="false"
+    >
+        <content>
+            <form:SimpleForm
+                editable="true"
+                class="custom-search-container">
+                <Title text="WG 관리" class="custom-mg-title">
+                    <layoutData>
+                        <layout:GridData span="XL12 L12 M12 S12" />
+                    </layoutData>
+                </Title>
+                <HBox
+                    class="custom-search-field-box"
+                    alignItems="Center">
+                    <Label
+                        text="마감년월"
+                        tooltip="마감년월"
+                        wrapping="false"
+                    >
+                        <layoutData>
+                            <layout:GridData span="XL2 L2 M2 S12" />
+                        </layoutData>
+                    </Label>
+                    <DatePicker
+                        id="searchMonthYear"
+                        class="sapUiSmallarginEnd"                        
+                        value="{
+                        path: 'searchModel>/yearMonth',
+                        type: 'sap.ui.model.type.Date',
+                        formatOptions: {
+                            format: 'yyyyMM',
+                            pattern: 'yyyy-MM'
+                        }
+                    }"
+                        fieldGroupIds="Search,Required"                        
+                        change="onChangeMonth($event, 'WG')"
+                    />
+                    <layoutData>
+                        <layout:GridData span="XL3 L3 M3 S12" />
+                    </layoutData>
+                </HBox>
+
+                <HBox
+                    width="100%"
+                    justifyContent="End"
+                    class="custom-search-btn-container">                   
+                    <Button
+                        id="searchButton"
+                        text="검색"
+                        type="Accept"
+                        icon="sap-icon://search"
+                        press=".onSearch"
+                        class="custom-mg-small-btn"
+                    />
+                    <layoutData>
+                        <layout:GridData indent="XL6 L6 M6 S0" span="XL3 L3 M3 S12" />
+                    </layoutData>
+                </HBox>
+
+                
+            </form:SimpleForm>
+
+            <Panel width="100%" height="calc(100% - 14rem)" class="sapUiSmallMarginTop" >
+                <table:Table 
+                    id="addTargetTable"
+                    class="custom-mg-uiTable custom-noPadding custom-table-container custom-mg-table-header custom-table-rounding-border highlight-custom"
+                    rows="{expenseCoModel>/}"
+                    selectionMode="None"
+                    selectionBehavior="Row"
+                    fixedColumnCount="6"
+                    busyIndicatorDelay="0"
+                    rowSelectionChange=".onRowSelect2">
+                    
+                    <table:rowMode>
+                        <rowmodes:Auto rowContentHeight="55"/>
+                    </table:rowMode>
+
+                    <table:rowSettingsTemplate >
+                        <table:RowSettings highlight="{expenseCoModel>state}"></table:RowSettings>
+                    </table:rowSettingsTemplate>
+
+                    <table:extension>
+                        <OverflowToolbar height="4rem">
+                            <Title
+                                id="projectTitle"
+                                text="{= ${searchModel>/count} ? '총 ' + ${searchModel>/count} + ' 개' : '총 0개'}"
+                                class="custom-text-medium sapUiSmallMarginEnd"
+                            />
+
+                            <ObjectStatus text="엑셀 업로드" state='Indication09' icon='sap-icon://color-fill'/>
+                            <ObjectStatus text="엑셀 + TC" state='Indication05' icon='sap-icon://color-fill'/>
+                            <ObjectStatus text="TC Project" state='Indication04' icon='sap-icon://color-fill'/>
+                            
+                            <ToolbarSpacer />
+                            <Button visible="{= !${uiModel>/edit}}" icon="sap-icon://search" text="TC 프로젝트 조회/수정" press="onOpenTc" class="custom-mg-small-btn" />
+                            <ToolbarSeparator visible="{= !${uiModel>/edit}}"/>
+                            <Button visible="{= !${uiModel>/edit}}" icon="sap-icon://download" text="엑셀 TC Export" press="onOpenExcelExport('TC')" class="custom-mg-small-btn" />
+                            <unified:FileUploader
+                                id="fileUploader2" class="custom-hide"
+                                sameFilenameAllowed="true" fileType="XLSX,xlsx" buttonOnly="true" 
+                                icon="sap-icon://upload" iconFirst="true" change=".onExcelImport2" 
+                                />
+                            <Button visible="{= !${uiModel>/edit}}" icon="sap-icon://upload" id="menuButton2" text="엑셀 TC Import" press="onImportMenuOpen2" ariaHasPopup="Menu" class="custom-mg-small-btn"/>
+                            <ToolbarSeparator visible="{= !${uiModel>/edit}}"/>
+                            <Button visible="{= !${uiModel>/edit}}" icon="sap-icon://download" text="엑셀 Export" press="onOpenExcelExport" class="custom-mg-small-btn" />
+                            <unified:FileUploader
+                                id="fileUploader" class="custom-hide"
+                                sameFilenameAllowed="true" fileType="XLSX,xlsx" buttonOnly="true" 
+                                icon="sap-icon://upload" iconFirst="true" change=".onExcelImport" 
+                               />
+                            <Button visible="{= !${uiModel>/edit}}" icon="sap-icon://upload" id="menuButton" text="엑셀 Import" press="onImportMenuOpen" ariaHasPopup="Menu" class="custom-mg-small-btn"/>
+                            <Button visible="{uiModel>/edit}" class="custom-mg-small-btn" icon="sap-icon://add" press="onAdd($event)" text="행추가"/>
+                            <Button enabled="{uiModel>/deleteRowAble}" visible="{uiModel>/edit}" class="custom-mg-small-btn" icon="sap-icon://less" press="onDelete($event)" text="행삭제"/>
+
+                           
+                        </OverflowToolbar>
+                    </table:extension>
+                    
+                    <table:columns>
+                        <table:Column  width="3rem" resizable="false" visible="{= ${uiModel>/edit}}">
+                            <table:template>								
+                                <VBox width="100%" height="100%">
+                                    <Button icon="sap-icon://reset" tooltip="초기화" press="onResetData($event)" visible="{=${expenseCoModel>state}==='Error'|| ${expenseCoModel>state}==='Warning'}"/>
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+                        <table:Column  width="7rem" resizable="false">
+                            <Label text="회계연도" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{expenseCoModel>year}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="5rem" resizable="false">
+                            <Label text="마감월" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <Text text="{expenseCoModel>month}" wrapping="false" width="100%" textAlign="Center"/>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="10.5rem" resizable="false" hAlign="Center">
+                            <Label required="{uiModel>/edit}" text="프로젝트번호" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>                                
+                                <ObjectStatus text="{expenseCoModel>prj_no}" state="{= ${expenseCoModel>status} === 'all' ? 'Indication05' : ${expenseCoModel>status} === 'tc' ? 'Indication04' : 'None' }" />                               
+                            </table:template>                            
+                        </table:Column>
+
+                        <table:Column  width="7rem" resizable="false">
+                            <Label required="{uiModel>/edit}" text="수주조직코드" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <VBox width="100%" height="100%">
+                                    <Text text="{expenseCoModel>rodr_ccorg_cd}" wrapping="false" width="100%" textAlign="Center" visible="{= !${uiModel>/edit}}"/>
+                                    <Input id="rodrCode" liveChange=".onChange($event)" value="{expenseCoModel>rodr_ccorg_cd}" visible="{= ${uiModel>/edit}}" editable="{=${expenseCoModel>state}==='Information'}" width="100%"
+                                        valueState="{
+                                            parts: [
+                                                {path: 'expenseCoModel>rodr_ccorg_cd', targetType: 'any'},
+                                                {path: 'expenseCoModel>prj_no', targetType: 'any'}
+
+                                            ],
+                                            targetType: 'any', 
+                                            formatter: '.onCodeCheck'
+                                        }"
+                                        valueStateText="{
+                                            parts: [
+                                                {path: 'expenseCoModel>rodr_ccorg_cd', targetType: 'any'},
+                                                {path: 'expenseCoModel>prj_no', targetType: 'any'}
+
+                                            ],
+                                            targetType: 'any', 
+                                            formatter: '.onCodeCheckText'
+                                        }"
+                                    />
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column  width="7rem" resizable="false">
+                            <Label required="{uiModel>/edit}" text="매출조직코드" wrapping="true" width="100%" textAlign="Center"/>
+                            <table:template>
+                                <VBox width="100%" height="100%">
+                                    <Text text="{expenseCoModel>sale_ccorg_cd}" wrapping="false" width="100%" textAlign="Center" visible="{= !${uiModel>/edit}}"/>
+                                    <Input id="saleCode" liveChange=".onChange($event)" value="{expenseCoModel>sale_ccorg_cd}" visible="{= ${uiModel>/edit}}" editable="{=${expenseCoModel>state}==='Information'}" width="100%"
+                                        valueState="{
+                                            parts: [
+                                                {path: 'expenseCoModel>sale_ccorg_cd', targetType: 'any'},
+                                                {path: 'expenseCoModel>prj_no', targetType: 'any'}
+
+                                            ],
+                                            targetType: 'any', 
+                                            formatter: '.onCodeCheck'
+                                        }"
+                                        valueStateText="{
+                                            parts: [
+                                                {path: 'expenseCoModel>sale_ccorg_cd', targetType: 'any'},
+                                                {path: 'expenseCoModel>prj_no', targetType: 'any'}
+
+                                            ],
+                                            targetType: 'any', 
+                                            formatter: '.onCodeCheckText'
+                                        }"
+                                    />
+                                    <!-- <customData>
+                                        <core:CustomData
+                                            key="status"
+                                            value='{expenseCoModel>status}'
+                                            writeToDom="true"
+                                        />
+                                    </customData> -->
+                                </VBox>
+                            </table:template>
+                        </table:Column>                        
+                    </table:columns>
+                </table:Table>                
+            </Panel>
+
+            <OverflowToolbar  height="4rem" class="align-items-start">
+                <ToolbarSpacer />
+                <Button type="Accept" class="custom-mg-btn" icon="sap-icon://edit" text="수정" tooltip="수정" press=".onFooterButton($event,'edit')"
+                    enabled="{uiModel>/able}" 
+                    visible="{= !${uiModel>/edit}}">
+                </Button>
+
+                <Button type="Accept" class="custom-mg-btn" icon="sap-icon://save" text="저장" tooltip="저장" press=".onFooterButton($event,'save')" 
+                    enabled="{uiModel>/saveAble}"
+                    visible="{uiModel>/edit}">
+                </Button>
+
+                <Button class="custom-mg-btn" icon="sap-icon://cancel" text="취소" tooltip="취소" press=".onFooterButton($event,'cancel')" 
+                    visible="{uiModel>/edit}">
+                </Button>
+            </OverflowToolbar>
+        </content>
+    </Page>
+</mvc:View>

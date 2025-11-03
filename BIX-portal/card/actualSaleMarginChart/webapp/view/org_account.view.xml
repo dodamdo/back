@@ -1,0 +1,381 @@
+<mvc:View controllerName="bix.card.actualSaleMarginChart.controller.org_account"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    width="100%"
+    height="100%"
+    displayBlock="true"
+>
+    <HBox id="loadingBox4" class="custom-loading-box" height="90%" justifyContent="Center">
+        <VBox
+        id="vBox4"
+        items="{model3>/}"
+        width="100%"
+        gap="5px"
+        >
+            <items>
+            <Panel
+                class="custom-panel-repeat"
+                width="100%"
+            >
+                <VBox
+                    justifyContent="Center"
+                    alignContent="Center"
+                    alignItems="Center"                    
+                >
+                    <HBox
+                        width="100%"
+                        alignContent="Center"
+                        alignItems="Center"
+                    >
+                        <VBox
+                            width="15%"
+                            justifyContent="End"
+                        >
+                            <Title text="{model3>org_name}" wrapping="true" class="custom-text-semibold word-break-all" />
+                        </VBox>
+                        <VBox width="40%">
+                            <VBox
+                                width="100%"
+                                height="80%"
+                                class="dotted-box"
+                            >
+                                
+                                <VBox class="cross" />
+
+                                <HBox width="95%" justifyContent="Start">
+                                    <HBox
+                                        width="24%"
+                                        alignItems="Stretch"
+                                        justifyContent="End"
+                                    >
+                                        <Text
+                                            text="매출"
+                                            width="100%"
+                                            class="sapUiTinyMarginEnd"
+                                        />
+                                    </HBox>
+
+                                    <VBox
+                                        width="100%"
+                                        class="custom-base-box"
+                                        visible="{=${model3>sale_type}===true}"
+                                    >
+                                        <HBox
+                                            width="100%"
+                                            height="100%"
+                                            alignItems="Center"
+                                        >
+                                            <HBox
+                                                width="{model3>sale_size}"
+                                                height="100%"
+                                                class="custom-sale-box sky"
+                                            />
+                                        </HBox>
+
+                                        <HBox
+                                            class="custom-box-text sky"
+                                            width="100%"
+                                        >
+                                            <Text
+                                                text="실적 : {model3>curr_sale}"
+                                                emptyIndicatorMode="On"
+                                            />
+                                        </HBox>
+                                    </VBox>
+
+                                    <VBox
+                                        width="100%"
+                                        class="custom-base-box"
+                                        visible="{=${model3>sale_type}===false}"
+                                    >
+                                        <HBox
+                                            width="100%"
+                                            height="100%"
+                                            alignItems="Center"
+                                        >
+                                            <HBox
+                                                width="{model3>sale_size}"
+                                                height="100%"
+                                                class="custom-sale-box coral"
+                                            />
+                                            <HBox
+                                                width="{model3>sale_size2}"
+                                                height="100%"
+                                                class="custom-sale-box coral2"
+                                            />
+                                        </HBox>
+
+                                        <HBox
+                                            class="custom-box-text coral"
+                                            width="100%"
+                                        >
+                                            <Text
+                                                text="실적 : {model3>curr_sale}"
+                                                emptyIndicatorMode="On"
+                                            />
+                                        </HBox>
+                                    </VBox>
+                                </HBox>
+
+                                <HBox height="0.5rem">
+                                    <HBox width="24%" />
+                                    <HBox width="80%" />
+                                </HBox>
+
+                                <HBox width="95%" justifyContent="Start">
+                                    <HBox
+                                        width="24%"
+                                        alignItems="Center"                                        
+                                        justifyContent="End"
+                                    >
+                                        <Text
+                                            text="마진"
+                                            width="100%"
+                                            class="sapUiTinyMarginEnd"
+                                        />
+                                    </HBox>
+
+                                    <VBox
+                                        width="100%"
+                                        class="custom-base-box"
+                                        visible="{=${model3>margin_type}===true}"
+                                    >
+                                        <HBox
+                                            width="100%"
+                                            height="100%"
+                                            alignItems="Center"
+                                        >
+                                            <HBox
+                                                width="{model3>margin_size}"
+                                                height="100%"
+                                                class="custom-sale-box sky"
+                                            />
+                                        </HBox>
+
+                                        <HBox
+                                            class="custom-box-text sky"
+                                            width="100%"
+                                        >
+                                            <Text
+                                                text="실적 : {model3>curr_margin}"
+                                                emptyIndicatorMode="On"
+                                            />
+                                        </HBox>
+                                    </VBox>
+
+                                    <VBox
+                                        width="100%"
+                                        class="custom-base-box"
+                                        visible="{=${model3>margin_type}===false}"
+                                    >
+                                        <HBox
+                                            width="100%"
+                                            height="100%"
+                                            alignItems="Center"
+                                        >
+                                            <HBox
+                                                width="{model3>margin_size}"
+                                                height="100%"
+                                                class="custom-sale-box coral"
+                                            />
+                                            <HBox
+                                                width="{model3>margin_size2}"
+                                                height="100%"
+                                                class="custom-sale-box coral2"
+                                            />
+                                        </HBox>
+
+                                        <HBox
+                                            class="custom-box-text coral"
+                                            width="100%"
+                                        >
+                                            <Text
+                                                text="실적 : {model3>curr_margin}"
+                                                emptyIndicatorMode="On"
+                                            />
+                                        </HBox>
+                                    </VBox>
+                                </HBox>
+
+                                <HBox height="0.5rem" visible="{=${model3>marginRate_data}===true}">
+                                    <HBox width="24%" />
+                                    <HBox width="80%" />
+                                </HBox>
+
+                                <HBox width="95%" justifyContent="Start" visible="{=${model3>marginRate_data}===true}">
+                                    <HBox
+                                        width="24%"
+                                        alignItems="Stretch"
+                                        justifyContent="End"
+                                    >
+                                        <Text
+                                            text="마진율"
+                                            width="100%"
+                                            class="sapUiTinyMarginEnd"
+                                        />
+                                    </HBox>
+
+                                    <VBox
+                                        width="100%"
+                                        class="custom-base-box"
+                                        visible="{=${model3>marginRate_type}===true}"
+                                    >
+                                        <HBox
+                                            width="100%"
+                                            height="100%"
+                                            alignItems="Center"
+                                        >
+                                            <HBox
+                                                width="{model3>marginRate_size}"
+                                                height="100%"
+                                                class="custom-sale-box sky"
+                                            />
+                                        </HBox>
+
+                                        <HBox
+                                            class="custom-box-text sky"
+                                            width="100%"
+                                        >
+                                            <Text
+                                                text="실적 : {model3>curr_marginRate}"
+                                                emptyIndicatorMode="On"
+                                            />
+                                        </HBox>
+                                    </VBox>
+
+                                    <VBox
+                                        width="100%"
+                                        class="custom-base-box"
+                                        visible="{=${model3>marginRate_type}===false}"
+                                    >
+                                        <HBox
+                                            width="100%"
+                                            height="100%"
+                                            alignItems="Center"
+                                        >
+                                            <HBox
+                                                width="{model3>marginRate_size}"
+                                                height="100%"
+                                                class="custom-sale-box coral"
+                                            />
+                                            <HBox
+                                                width="{model3>marginRate_size2}"
+                                                height="100%"
+                                                class="custom-sale-box coral2"
+                                            />
+                                        </HBox>
+
+                                        <HBox
+                                            class="custom-box-text coral"
+                                            width="100%"
+                                        >
+                                            <Text
+                                                text="실적 : {model3>curr_marginRate}"
+                                                emptyIndicatorMode="On"
+                                            />
+                                        </HBox>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+                        </VBox>
+
+                        <VBox width="24%" class="sapUiTinyMarginBegin">
+                            <VBox width="80%" height="80%">
+                                <HBox class="custom-sale-margin-text-box" justifyContent="Center" visible="{=${model3>sale_difference} !== '0.0억'}">
+                                    <Text text="목표 : {model3>sale_target} / 잔여 : {model3>sale_difference}" width="100%" textAlign="Center"/>
+                                </HBox>
+
+                                <HBox class="custom-sale-margin-text-box success" justifyContent="Center" visible="{=${model3>sale_difference} === '0.0억'}">
+                                    <Text text="목표 : {model3>sale_target} / 달성" width="100%" textAlign="Center" />
+                                </HBox>    
+
+                                <HBox height="0.5rem">
+                                    <HBox width="24%" />
+                                    <HBox width="80%" />
+                                </HBox>
+
+                                <HBox class="custom-sale-margin-text-box" justifyContent="Center" visible="{=${model3>margin_difference} !== '0.0억'}">
+                                    <Text text="목표 : {model3>margin_target} / 잔여 : {model3>margin_difference}" width="100%" textAlign="Center"/>
+                                </HBox>
+
+                                <HBox class="custom-sale-margin-text-box success" justifyContent="Center" visible="{=${model3>margin_difference} === '0.0억'}">
+                                    <Text text="목표 : {model3>margin_difference} / 달성" width="100%" textAlign="Center" />
+                                </HBox>
+
+                                <HBox height="0.5rem" visible="{=${model3>marginRate_data}===true}">
+                                    <HBox width="24%" />
+                                    <HBox width="80%" />
+                                </HBox>
+
+                                <HBox class="custom-sale-margin-text-box" justifyContent="Center" visible="{=${model3>marginRate_data}===true &amp;&amp; ${model3>marginRate_difference} !== '0.00%'}">
+                                    <Text text="목표 : {model3>marginRate_target} / 잔여 : {model3>marginRate_difference}" width="100%" textAlign="Center"/>
+                                </HBox>
+
+                                <HBox class="custom-sale-margin-text-box success" justifyContent="Center" visible="{=${model3>marginRate_data}===true &amp;&amp; ${model3>marginRate_difference} === '0.00%'}">
+                                    <Text text="목표 : {model3>marginRate_target} / 달성" width="100%" textAlign="Center" />
+                                </HBox>
+                            </VBox>
+                        </VBox>
+
+                        <VBox width="15%" class="sapUiSmallMarginBegin">
+                            <VBox
+                                width="80%"
+                                height="80%"
+                            >
+                                <HBox width="100%" class="custom-sale-margin-text-box2 blue" visible="{=${model3>yoy_sale_type}===true}" justifyContent="Start">
+                                    <Text text="전년대비" textAlign="Center"/>
+                                    <Text class="custom-text-bold sapUiTinyMarginBegin" text="+ {model3>yoy_sale_rate}" textAlign="Center"/>
+                                </HBox>
+
+                                <HBox class="custom-sale-margin-text-box2 red" visible="{=${model3>yoy_sale_type}===false}" justifyContent="Start">
+                                    <Text text="전년대비" textAlign="Center"/>
+                                    <core:Icon src="sap-icon://up" class="sapUiTinyMarginBegin"/>
+                                    <Text class="custom-text-bold " text="{model3>yoy_sale_rate}" textAlign="Center"/>
+                                </HBox>
+
+                                <HBox height="0.5rem">
+                                    <HBox width="24%" />
+                                    <HBox width="80%" />
+                                </HBox>
+
+                                <HBox width="100%" class="custom-sale-margin-text-box2 blue" visible="{=${model3>yoy_margin_type}===true}" justifyContent="Start">
+                                    <Text text="전년대비" textAlign="Center"/>
+                                    <Text class="custom-text-bold sapUiTinyMarginBegin" text="+ {model3>yoy_margin_rate}" textAlign="Center"/>
+                                </HBox>
+
+                                <HBox class="custom-sale-margin-text-box2 red" visible="{=${model3>yoy_margin_type}===false}" justifyContent="Start">
+                                    <Text text="전년대비" textAlign="Center"/>
+                                    <core:Icon src="sap-icon://up" class="sapUiTinyMarginBegin"/>
+                                    <Text class="custom-text-bold" text="{model3>yoy_margin_rate}" textAlign="Center"/>
+                                </HBox>
+                                <VBox visible="{=${model3>marginRate_data}===true}">
+                                    <HBox height="0.5rem" >
+                                        <HBox width="24%" />
+                                        <HBox width="80%" />
+                                    </HBox>
+
+                                    <HBox width="100%" class="custom-sale-margin-text-box2 blue" visible="{=${model3>yoy_marginRate_type}===true}" justifyContent="Start">
+                                        <Text text="전년대비" textAlign="Center"/>
+                                        <Text class="custom-text-bold sapUiTinyMarginBegin" text="+ {model3>yoy_marginRate_rate}" textAlign="Center"/>
+                                    </HBox>
+
+                                    <HBox class="custom-sale-margin-text-box2 red" visible="{=${model3>yoy_marginRate_type}===false}" justifyContent="Start">
+                                        <Text text="전년대비" textAlign="Center"/>
+                                        <core:Icon src="sap-icon://up" class="sapUiTinyMarginBegin"/>
+                                        <Text class="custom-text-bold" text="{model3>yoy_marginRate_rate}" textAlign="Center"/>
+                                    </HBox>
+                                </VBox>
+                            </VBox>
+                        </VBox>
+
+
+                        
+                    </HBox>
+                </VBox>
+            </Panel>
+            </items>
+        </VBox>
+
+    </HBox>
+</mvc:View>

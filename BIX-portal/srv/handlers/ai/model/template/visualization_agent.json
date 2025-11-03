@@ -1,0 +1,85 @@
+{
+  "agent_id": "visualization_agent",
+  "processing_flow": {
+    "flow_type": "langchain_sequential",
+    "execution_mode": "sequential",
+    "steps": [
+      {
+        "step_id": "get_meta_card_list",
+        "step_sequence": 1,
+        "component": {
+          "id": "tool_01",
+          "type": "tool",
+          "description": "메타 카드 리스트 조회",
+          "tool_file": "card_list_tool",
+          "input_variables": {},
+          "output_variable": "cards_info"
+        }
+      },
+      {
+        "step_id": "card_matcher",
+        "step_sequence": 2,
+        "component": {
+          "id": "prompt_01",
+          "type": "prompt",
+          "description": "카드매칭",
+          "template": {
+            "type": "static",
+            "path": "visualizationAgent.static.selector"
+          },
+          "model_config": {
+            "model_id": "model_01",
+            "model_name": "gemini-2.0-flash-lite",
+            "model_params": {
+                "temperature": 0.3,
+                "max_tokens": 4000
+            },
+            "model_version": "001"
+          },
+          "input_variables":{
+            "user_input": "$input:user_input",
+            "cards_info": "$var:cards_info",
+            "current_date": "$input:current_date",
+            "current_year": "$input:current_year",
+            "current_month": "$input:current_month",
+            "auth_org": "$input:auth_org"
+          },
+          "output_variable": "selected_cards"
+        }
+      },
+      {
+        "step_id": "extract_card_meta",
+        "step_sequence": 3,
+        "component": {
+          "id": "tool_02",
+          "type": "tool",
+          "description": "카드 메타 추출",
+          "tool_file": "card_meta_extract_tool",
+          "input_variables": {
+            "selected_cards": "$var:selected_cards"
+          },
+          "output_variables": {
+            "card_name": "card_name",
+            "function_name": "function_name",
+            "function_params": "function_params"
+          }
+        }
+      },
+      {
+        "step_id": "get_data",
+        "step_sequence": 4,
+        "component": {
+          "id": "tool_03",
+          "type": "tool",
+          "description": "데이터 조회",
+          "tool_file": "data_fetch_tool",
+          "input_variables": {
+            "function_name": "$var:function_name",
+            "function_params": "$var:function_params"
+          },
+          "output_variable": "final"
+        }
+      }
+    ]
+  }
+}

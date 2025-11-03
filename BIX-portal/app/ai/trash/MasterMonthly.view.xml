@@ -1,0 +1,42 @@
+<mvc:View xmlns:launchpad="sap.ushell.ui.launchpad" controllerName="bix.ai.list.controller.MasterMonthly"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:w="sap.ui.integration.widgets"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout" height="100%">
+    <Page class="sapUiContentPadding custom-ai-report-test-container detail" id="aiMonthlyReport" showHeader="false" showFooter="false" enableScrolling="false">
+        <content>
+            <form:SimpleForm editable="false" class="custom-ai-simpleform">
+                <OverflowToolbar class="custom-toolbar sapUiSmallMarginBegin sapUiSmallMarginEnd">
+                    <Button id="aiAgentButton" icon="./resource/icon/ai_agent/report.png" text="보고서 에이전트" type="Neutral" class="custom-button-color" width="15%" />
+                    <ToolbarSpacer />
+                    <HBox width="300px" alignContent="Center" alignItems="Center" justifyContent="Center" class="custom-ai-report-box">
+                        <Select selectedKey="{uiModel>/selectedKey}"
+                                change=".onSelectChange"
+                                id="selectMonthlyReport"
+                                items="{path:'selectModel>/'}"
+                                class="custom-ai-report-box">
+                            <core:Item text="{path : 'selectModel>display_text'}" key="{selectModel>id}" />
+                        </Select>
+                    </HBox>
+                    <Button text="PDF 다운로드"
+                            id="pdfDownload"
+                            class="custom-text-semibold"
+                            icon="sap-icon://pdf-attachment"
+                            type="Neutral"
+                            press="onPDF"
+                            enabled="{uiModel>/bPdfFlag}"
+                            busy="{uiModel>/busyFlag}"
+                            busyIndicatorDelay="0" />
+                </OverflowToolbar>
+            </form:SimpleForm>
+            <NavContainer id="navCon" height="90%" navigationFinished="onNavFinished">
+                <mvc:XMLView viewName="bix.ai.list.view.AllMonthly" id="all" height="100%" visible="false" />
+                <mvc:XMLView viewName="bix.ai.list.view.DeliveryMonthly" id="delivery" height="100%" visible="false" />
+                <mvc:XMLView viewName="bix.ai.list.view.AccountMonthly" id="account"  height="100%" visible="false" />
+            </NavContainer>
+        </content>
+    </Page>
+</mvc:View>

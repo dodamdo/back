@@ -1,0 +1,482 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    height="100%"
+    busyIndicatorDelay="0"
+    width="100%"
+>
+    <Dialog
+        class="sapUiContentPadding"
+        draggable="true"
+        resizable="false"
+        showHeader="false"
+        contentWidth="45rem"
+        id="batch2LvDialog"
+        busyIndicatorDelay="0"
+    >
+        <content>
+            <FlexBox width="100%" height="100%" direction="Column" fitContainer="true">
+                <OverflowToolbar width="100%" height="3rem" style="Standard"
+                    class="custom-dialog-toolbar">
+                    <Title
+                        text="{= ${uiModel>/popupEdit} ? '배치 수정' : ${uiModel>/popupCreate}  ? '배치 생성' :  '배치 조회'}"
+                        class="custom-header-subtitle" />
+                    <ToolbarSpacer />
+                    <Button icon="sap-icon://decline" class="custom-button-color"
+                        press="onPopoverClose($event, 'Level2')" />
+                </OverflowToolbar>
+
+                <form:SimpleForm layout="ResponsiveGridLayout" editable="true">
+                    <form:content>
+
+                        <VBox class="sapUiSmallMarginTop" visible="{uiModel>/popupCreate}">
+                            <Label text="신규/ 불러오기" design="Bold">
+                            </Label>
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M12 S12" />
+                            </layoutData>
+                        </VBox>
+
+                        <Text text="배치 목록" class="custom-mg-tx" visible="{uiModel>/popupCreate}">
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"/>
+                            </layoutData>
+                        </Text>
+                        <Select width="100%" class="custom-select" id="interfaceSelect"
+                            items="{path : 'interfaceItemModel>/', templateShareable: false}"
+                            selectedKey="{interfaceItemModel>/job_name}"
+                            change="onInterfaceItemSelectChange"
+                            editable="{uiModel>/popupCreate}"
+                            visible="{uiModel>/popupCreate}">
+                            <core:Item key="{interfaceItemModel>batch_title}"
+                                text="{= ${interfaceItemModel>batch_desc} ? (${interfaceItemModel>batch_title} + ' / ' + ${interfaceItemModel>batch_desc}) : ${interfaceItemModel>batch_title}}"
+                            />
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12" />
+                            </layoutData>
+                        </Select>
+
+                        <VBox class="sapUiSmallMarginTop">
+                            <Label text="기본 정보" design="Bold">
+                            </Label>
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M12 S12" />
+                            </layoutData>
+                        </VBox>
+
+                        <Text text="타입" class="custom-mg-tx">
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true" />
+                            </layoutData>
+                        </Text>
+
+                        <Select width="100%" class="custom-select" id="typeSelect"
+                            items="{path : 'executeSelectModel>/a2LvType', templateShareable: false}"
+                            selectedKey="{executeSelectModel>/key}" change="on2LvSelectChange"
+                            editable="{uiModel>/popupCreate}"
+                            visible="{= ${uiModel>/popupEdit} || ${uiModel>/popupCreate}}">
+                            <core:Item key="{executeSelectModel>key}"
+                                text="{executeSelectModel>text}" />
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12" />
+                            </layoutData>
+                        </Select>
+
+                        <Text text="{batch2LvModel>/type}" visible="{uiModel>/popupRead}"
+                            emptyIndicatorMode="On">
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12"
+                                    visibleM="{uiModel>/popupRead}" visibleS="{uiModel>/popupRead}" />
+                            </layoutData>
+                        </Text>
+
+                        <Text text="배치 스케줄명" class="custom-mg-tx-required">
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"/>
+                            </layoutData>
+                        </Text>
+
+                        <Select
+                            editable="{= ${uiModel>/popupJobName} &amp;&amp; ${uiModel>/popupCreate}}"
+                            items="{path : 'scheduleModel>/', templateShareable: false}"
+                            selectedKey="{batch2LvModel>/job_name}"
+                            visible="{= ${uiModel>/popupEdit} || ${uiModel>/popupCreate}}"
+                        >
+                            <core:Item key="{scheduleModel>job_name}"
+                                text="{scheduleModel>job_name}" />
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12" />
+                            </layoutData>
+                        </Select>
+
+                        <Text text="{batch2LvModel>/job_name}" visible="{uiModel>/popupRead}"
+                            emptyIndicatorMode="On">
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12"
+                                    visibleM="{uiModel>/popupRead}" visibleS="{uiModel>/popupRead}" />
+                            </layoutData>
+                        </Text>
+
+                        <!-- 공통 -->
+                        <Text text="인터페이스명" class="custom-mg-tx-required">
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"/>
+                            </layoutData>
+                        </Text>
+                        <Input value="{batch2LvModel>/batch_title}" maxLength="50"
+                            fieldGroupIds="validCheck"
+                            liveChange="onValidCheckLiveChange($event, 'Level2')"
+                            visible="{= ${uiModel>/popupEdit} || ${uiModel>/popupCreate}}">
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12" />
+                            </layoutData>
+                        </Input>
+                        <Text text="{batch2LvModel>/batch_title}" visible="{uiModel>/popupRead}"
+                            emptyIndicatorMode="On">
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12" 
+                                    visibleM="{uiModel>/popupRead}" visibleS="{uiModel>/popupRead}" />
+                            </layoutData>
+                        </Text>
+
+                        <Text text="인터페이스 설명" class="custom-mg-tx"
+                        >
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"/>
+                            </layoutData>
+                        </Text>
+                        <Input value="{batch2LvModel>/batch_desc}" maxLength="50"
+                            visible="{= ${uiModel>/popupEdit} || ${uiModel>/popupCreate}}"
+                        >
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12" />
+                            </layoutData>
+                        </Input>
+                        <Text text="{batch2LvModel>/batch_desc}" visible="{uiModel>/popupRead}"
+                            emptyIndicatorMode="On">
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12"
+                                    visibleM="{uiModel>/popupRead}" visibleS="{uiModel>/popupRead}" />
+                            </layoutData>
+                        </Text>
+
+                        <Text text="IS 여부(ERP I/F 제외)" class="custom-mg-tx"
+                            visible="{= ${executeSelectModel>/key} === 'interface'}">
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"
+                                    visibleM="{= ${executeSelectModel>/key} === 'interface'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'interface'}" />
+                            </layoutData>
+                        </Text>
+                        <Switch state="{batch2LvModel>/is_yn}" class="custom-switch"
+                            enabled="{= ${uiModel>/popupEdit} || ${uiModel>/popupCreate}}"
+                            visible="{= ${executeSelectModel>/key} === 'interface'}"
+                            type="AcceptReject">
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12"
+                                    visibleM="{= ${executeSelectModel>/key} === 'interface'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'interface'}" />
+                            </layoutData>
+                        </Switch>
+                        <!-- <CheckBox selected="{batch2LvModel>/is_yn}"
+                            class="custom-checkBox sapUiTinyMarginBegin"
+                            visible="{= ${executeSelectModel>/key} === 'interface'}"
+                            editable="{= ${uiModel>/popupEdit} || ${uiModel>/popupCreate}}">
+                        </CheckBox> -->
+                        <VBox>
+                            <Text text="사용 여부" class="custom-mg-tx" />
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"/>
+                            </layoutData>
+                        </VBox>
+                        <VBox>
+                            <Switch state="{batch2LvModel>/use_yn}" class="custom-switch"
+                                enabled="{= ${uiModel>/popupEdit} || ${uiModel>/popupCreate}}"
+                                type="AcceptReject" />
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12" />
+                            </layoutData>
+                        </VBox>
+                        <!-- 인터페이스 수행 -->
+                        <VBox visible="{= ${executeSelectModel>/key} === 'interface'}"
+                            class="sapUiSmallMarginTop">
+                            <Label text="RCV" design="Bold" />
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M12 S12"
+                                    visibleM="{= ${executeSelectModel>/key} === 'interface'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'interface'}" />
+                            </layoutData>
+                        </VBox>
+                        <VBox visible="{= ${executeSelectModel>/key} === 'interface'}">
+                            <Text text="데이터 출처"
+                                class="custom-mg-tx-required" />
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"
+                                    visibleM="{= ${executeSelectModel>/key} === 'interface'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'interface'}" />
+                            </layoutData>
+                        </VBox>
+                        <VBox visible="{= ${executeSelectModel>/key} === 'interface'}">
+                            <Input value="{batch2LvModel>/source}" maxLength="50"
+                                editable="{uiModel>/popupCreate}"
+                                visible="{= ${uiModel>/popupEdit} || ${uiModel>/popupCreate}}"
+                                fieldGroupIds="{= ${executeSelectModel>/key} === 'interface' ? 'validCheck' : ''}"
+                                liveChange="onValidCheckLiveChange($event, 'Level2')"
+                            />
+                            <Text text="{batch2LvModel>/source}" visible="{uiModel>/popupRead}"
+                                emptyIndicatorMode="On" />
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12"
+                                    visibleM="{= ${executeSelectModel>/key} === 'interface'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'interface'}" />
+                            </layoutData>
+                        </VBox>
+                        <VBox visible="{= ${executeSelectModel>/key} === 'interface'}">
+                            <Text text="테이블명" class="custom-mg-tx-required" />
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"
+                                    visibleM="{= ${executeSelectModel>/key} === 'interface'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'interface'}" />
+                            </layoutData>
+                        </VBox>
+                        <VBox visible="{= ${executeSelectModel>/key} === 'interface'}">
+                            <Input value="{batch2LvModel>/table_name}" maxLength="50"
+                                editable="{uiModel>/popupCreate}"
+                                visible="{= ${uiModel>/popupEdit} || ${uiModel>/popupCreate}}"
+                                fieldGroupIds="{= ${executeSelectModel>/key} === 'interface' ? 'validCheck' : ''}"
+                                liveChange="onValidCheckLiveChange($event, 'Level2')"
+                            />
+                            <Text text="{batch2LvModel>/table_name}" visible="{uiModel>/popupRead}"
+                                emptyIndicatorMode="On" />
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12" 
+                                    visibleM="{= ${executeSelectModel>/key} === 'interface'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'interface'}" />
+                            </layoutData>
+                        </VBox>
+                        <VBox visible="{= ${executeSelectModel>/key} === 'interface'}">
+                            <Text text="프로시저명" class="custom-mg-tx-required" />
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"
+                                    visibleM="{= ${executeSelectModel>/key} === 'interface'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'interface'}" />
+                            </layoutData>
+                        </VBox>
+                        <VBox visible="{= ${executeSelectModel>/key} === 'interface'}">
+                            <Input value="{batch2LvModel>/procedure_name}" maxLength="50"
+                                liveChange="onValidCheckLiveChange($event, 'Level2')"
+                                visible="{= ${uiModel>/popupEdit} || ${uiModel>/popupCreate}}"
+                                fieldGroupIds="{= ${executeSelectModel>/key} === 'interface' ? 'validCheck' : ''}"
+                            />
+                            <Text text="{batch2LvModel>/procedure_name}"
+                                visible="{uiModel>/popupRead}"
+                                emptyIndicatorMode="On" />
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12"
+                                    visibleM="{= ${executeSelectModel>/key} === 'interface'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'interface'}" />
+                            </layoutData>
+                        </VBox>
+                        <VBox visible="{= ${executeSelectModel>/key} === 'interface'}">
+                            <Text text="설명" class="custom-mg-tx" />
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"
+                                    visibleM="{= ${executeSelectModel>/key} === 'interface'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'interface'}" />
+                            </layoutData>
+                        </VBox>
+                        <VBox visible="{= ${executeSelectModel>/key} === 'interface'}">
+                            <Input value="{batch2LvModel>/description}" maxLength="50"
+                                visible="{= ${uiModel>/popupEdit} || ${uiModel>/popupCreate}}"
+                            />
+                            <Text text="{batch2LvModel>/procedure_name}"
+                                visible="{uiModel>/popupRead}"
+                                emptyIndicatorMode="On" />
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12"
+                                    visibleM="{= ${executeSelectModel>/key} === 'interface'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'interface'}" />
+                            </layoutData>
+                        </VBox>
+
+                        <!-- TRSF 수행 -->
+                        <VBox visible="{= ${executeSelectModel>/key} === 'interface'}"
+                            class="sapUiSmallMarginTop">
+                            <Label text="TRSF" design="Bold" />
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M12 S12"
+                                    visibleM="{= ${executeSelectModel>/key} === 'interface'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'interface'}" />
+                            </layoutData>
+                        </VBox>
+                        <VBox
+                            visible="{= ${executeSelectModel>/key} === 'interface'}">
+                            <Text text="테이블명" class="custom-mg-tx-required" />
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"
+                                    visibleM="{= ${executeSelectModel>/key} === 'interface'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'interface'}" />
+                            </layoutData>
+                        </VBox>
+                        <VBox
+                            visible="{= ${executeSelectModel>/key} === 'interface'}">
+                            <Input value="{batch2LvModel>/trsf_table_name}" maxLength="50"
+                                editable="{uiModel>/popupCreate}"
+                                visible="{= ${uiModel>/popupEdit} || ${uiModel>/popupCreate}}"
+                                fieldGroupIds="{= ${executeSelectModel>/key} === 'interface' ? 'validCheck' : ''}"
+                                liveChange="onValidCheckLiveChange($event, 'Level2')"
+                            />
+                            <Text text="{batch2LvModel>/trsf_table_name}"
+                                visible="{uiModel>/popupRead}"
+                                emptyIndicatorMode="On" />
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12"
+                                    visibleM="{= ${executeSelectModel>/key} === 'interface'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'interface'}" />
+                            </layoutData>
+                        </VBox>
+
+                        <VBox
+                            visible="{= ${executeSelectModel>/key} === 'interface'}">
+                            <Text text="프로시저명" class="custom-mg-tx-required" />
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"
+                                    visibleM="{= ${executeSelectModel>/key} === 'interface'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'interface'}" />
+                            </layoutData>
+                        </VBox>
+                        <VBox
+                            visible="{= ${executeSelectModel>/key} === 'interface'}">
+                            <Input value="{batch2LvModel>/trsf_procedure_name}" maxLength="50"
+                                visible="{= ${uiModel>/popupEdit} || ${uiModel>/popupCreate}}"
+                                liveChange="onValidCheckLiveChange($event, 'Level2')"
+                                fieldGroupIds="{= ${executeSelectModel>/key} === 'interface' ? 'validCheck' : ''}" />
+                            <Text text="{batch2LvModel>/trsf_procedure_name}"
+                                visible="{uiModel>/popupRead}"
+                                emptyIndicatorMode="On" />
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12"
+                                    visibleM="{= ${executeSelectModel>/key} === 'interface'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'interface'}" />
+                            </layoutData>
+                        </VBox>
+                        <VBox
+                            visible="{= ${executeSelectModel>/key} === 'interface'}">
+                            <Text text="설명" class="custom-mg-tx" />
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"
+                                    visibleM="{= ${executeSelectModel>/key} === 'interface'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'interface'}" />
+                            </layoutData>
+                        </VBox>
+                        <VBox
+                            visible="{= ${executeSelectModel>/key} === 'interface'}">
+                            <Input value="{batch2LvModel>/trsf_description}" maxLength="50"
+                                visible="{= ${uiModel>/popupEdit} || ${uiModel>/popupCreate}}"
+                            />
+                            <Text text="{batch2LvModel>/trsf_description}"
+                                visible="{uiModel>/popupRead}"
+                                emptyIndicatorMode="On" />
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12"
+                                    visibleM="{= ${executeSelectModel>/key} === 'interface'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'interface'}" />
+                            </layoutData>
+                        </VBox>
+                        <!-- 코드 실행 -->
+                        <VBox visible="{= ${executeSelectModel>/key} === 'code'}">
+                            <Text text="호출 코드 경로" class="custom-mg-tx-required" />
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"/>
+                            </layoutData>
+                        </VBox>
+                        <VBox visible="{= ${executeSelectModel>/key} === 'code'}">
+                            <Input value="{batch2LvModel>/source}" maxLength="50"
+                                fieldGroupIds="{= ${executeSelectModel>/key} === 'code' ? 'validCheck' : ''}"
+                                visible="{= ${uiModel>/popupEdit} || ${uiModel>/popupCreate}}"
+                                liveChange="onValidCheckLiveChange($event, 'Level2')"
+                                editable="{= !${uiModel>/popupEdit}}"
+                            />
+                            <Text text="{batch2LvModel>/source}"
+                                visible="{uiModel>/popupRead}"
+                                emptyIndicatorMode="On" />
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12" />
+                            </layoutData>
+                        </VBox>
+
+                        <VBox visible="{= ${executeSelectModel>/key} === 'code'}">
+                            <Text text="호출 API" class="custom-mg-tx-required">
+                            </Text>
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"/>
+                            </layoutData>
+                        </VBox>
+                        <VBox visible="{= ${executeSelectModel>/key} === 'code'}">
+                            <Input value="{batch2LvModel>/api}" maxLength="50"
+                                fieldGroupIds="{= ${executeSelectModel>/key} === 'code' ? 'validCheck' : ''}"
+                                visible="{= ${uiModel>/popupEdit} || ${uiModel>/popupCreate}}"
+                                liveChange="onValidCheckLiveChange($event, 'Level2')" />
+                            <Text text="{batch2LvModel>/api}"
+                                visible="{uiModel>/popupRead}"
+                                emptyIndicatorMode="On" />
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12" />
+                            </layoutData>
+                        </VBox>
+
+                        <VBox visible="{= ${executeSelectModel>/key} === 'code'}">
+                            <Text text="호출 파라미터 양식" class="custom-mg-tx-required" />
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"/>
+                            </layoutData>
+                        </VBox>
+                        <VBox visible="{= ${executeSelectModel>/key} === 'code'}">
+                            <Input value="{batch2LvModel>/api_parameter}" maxLength="50"
+                                fieldGroupIds="{= ${executeSelectModel>/key} === 'code' ? 'validCheck' : ''}"
+                                visible="{= ${uiModel>/popupEdit} || ${uiModel>/popupCreate}}"
+                                liveChange="onValidCheckLiveChange($event, 'Level2')" />
+                            <Text text="{batch2LvModel>/api_parameter}"
+                                visible="{uiModel>/popupRead}"
+                                emptyIndicatorMode="On" />
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12" />
+                            </layoutData>
+                        </VBox>
+
+                        <VBox visible="{= ${executeSelectModel>/key} === 'code'}">
+                            <Text text="설명" class="custom-mg-tx" />
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"/>
+                            </layoutData>
+                        </VBox>
+                        <VBox visible="{= ${executeSelectModel>/key} === 'code'}">
+                            <Input value="{batch2LvModel>/description}" maxLength="50"
+                                visible="{= ${uiModel>/popupEdit} || ${uiModel>/popupCreate}}"
+                            />
+                            <Text text="{batch2LvModel>/description}"
+                                visible="{uiModel>/popupRead}"
+                                emptyIndicatorMode="On" />
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12" />
+                            </layoutData>
+                        </VBox>
+                    </form:content>
+                </form:SimpleForm>
+
+                <FlexBox width="100%" direction="Row" justifyContent="End" fitContainer="true">
+                    <Button width="auto" type="Emphasized" text="저장"
+                        class="custom-button-color custom-button-size sapUiTinyMarginBegin"
+                        press="handleSaveButton($event, 'Level2')"
+                        enabled="{uiModel>/hasPendingChanges}" visible="{= !${uiModel>/popupRead}}"
+                    />
+                    <Button width="auto" type="Ghost" text="취소"
+                        class="custom-button-color custom-button-size sapUiTinyMarginBegin"
+                        press="onPopoverClose($event, 'Level2')"
+                        visible="{= !${uiModel>/popupRead}}" />
+                </FlexBox>
+            </FlexBox>
+        </content>
+    </Dialog>
+    / </core:FragmentDefinition>

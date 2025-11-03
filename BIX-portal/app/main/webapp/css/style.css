@@ -1,0 +1,8179 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans+KR:wght@100..900&display=swap');
+
+/* ==================== 공통 ==================== */
+/* side Navigation 관련 */
+.sapTntNL.sapTntNLNoIcons:not(.sapTntNLPopup) .sapTntNLIFirstLevel .sapMText {
+    padding-left: 2rem;
+}
+.sapUiTable {
+    .sapMLabel {
+        cursor: default !important;
+    }
+    .sapUiTableHeaderDataCell {
+        cursor: default !important;
+    }
+    .sapUiTableHeaderCell:hover{
+        background-color: inherit !important;
+        cursor: default !important;
+    }
+}
+
+
+/* 테이블 로딩관련 css */
+.sapUiTable .sapUiLocalBusyIndicator {
+    z-index: 11 !important;
+}
+
+/* 세션팝업 */
+.custom-session-popup {
+    box-shadow: none;
+    .sapMDialogScrollCont {
+        padding: 20px 50px
+    }
+
+    .session-desc {
+        font-size: 20px;
+        font-weight: 700;
+
+        .logout-highlight {
+            color: #0064D9;
+        }
+    }
+
+    .session-sub-desc {
+        font-size: 13px;
+        color: #666;
+    }
+
+    .sapMDialogFooter {
+        .sapMIBar {
+            border-top-color: transparent !important;
+            padding: 0px 1.5rem;
+        }
+    }
+
+    .sapMBtn {
+        .sapMBtnInner {
+            &.sapMBtnEmphasized {
+                background-color: #0064D9 !important;
+                border-color: #0064D9 !important;
+                color: #fff !important;
+                height: 2.5rem !important;
+                align-items: center !important;
+
+                >.sapMBtnIcon {
+                    color: #fff !important;
+                }
+            }
+
+            &.sapMBtnDefault {
+                color: #212121 !important;
+                border-color: var(--custom_black6) !important;
+                height: 2.5rem !important;
+                align-items: center !important;
+
+                >.sapMBtnIcon {
+                    color: #212121 !important;
+                }
+            }
+        }
+
+        &:hover {
+            .sapMBtnInner .sapMBtnContent {
+                >* {
+                    color: inherit !important;
+                }
+            }
+
+            >.sapMBtnIcon {
+                color: inherit !important;
+            }
+
+            .sapMBtnDefault {
+                border-color: var(--custom_black6) !important;
+            }
+
+            .sapMBtnAccept {
+                border-color: #0064D9 !important;
+            }
+        }
+    }
+}
+
+.custom-side-popover {
+    box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.15);
+
+    .sapUiScrollDelegate{
+        overflow-x: hidden !important;
+    }
+    .sapMLnk {
+        color: var(--custom_black1) !important;
+    }
+    .sapMLIB:has(.sapMLnk) {
+        background-color: transparent;
+    }
+    .sapMLIBActive {
+        .sapMLnk {
+            text-decoration: none;
+        }
+    }
+    .sapMLnk:hover {
+        color: var(--sapLink_Hover_Color) !important;
+    }
+
+    .sapMTreeItemBaseChildren {
+        background-color: transparent;
+    }
+}
+
+.sapMHrdrCntrInner {
+    border-width: 1px !important;
+}
+
+.sideMainMenuCustom {
+    text-align: left;
+    margin-left: -1rem;
+}
+
+/* 카드 하위 position 설정 */
+/* .sapMFlexItem:has(.custom-card-status) {
+    position: static;
+    background-color: inherit;
+} */
+
+.custom-loading-box {
+    position: relative;
+    .sapMFlexItem:has(.custom-card-status) {
+        position: static;
+        background-color: inherit;
+    }
+}
+
+.custom-card-status {
+    position: absolute;
+    background-color: inherit;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* 단일 메뉴 디자인 */
+.sapTntNLI.sapTntNLIFirstLevel .sapMText.sapTntNLIText.sapMTextNoWrap {
+    color: #555 !important;
+    font-size: 14px !important;
+    margin-left: -1.1rem !important;
+    font-weight: inherit !important;
+}
+
+/* 폴더 하위 메뉴 디자인 */
+.sapTntNLIItemsContainer .sapTntNLI.sapTntNLIFirstLevel .sapMText.sapTntNLIText.sapMTextNoWrap {
+    color: #212121 !important;
+    font-weight: 700 !important;
+}
+
+/* 단일메뉴 클릭 시 */
+.sapTntNLIItemsContainer .sapTntNLI.sapTntNLIFirstLevel a:focus .sapMText.sapTntNLIText.sapMTextNoWrap {
+    color: red !important;
+}
+
+/* 그룹안에 있는 메뉴 클릭 시 */
+.sapTntNLI.sapTntNLIFirstLevel a:focus .sapMText.sapTntNLIText.sapMTextNoWrap {
+    color: red !important;
+    font-weight: 700 !important;
+}
+
+.custom-hide {
+    display: none;
+}
+
+.custom-card-header-hide {
+    .sapFCardHeader {
+        display: none;
+    }
+}
+
+/* 그룹과 단일항목 사이 간격조정 */
+.sapTntNLSeparator {
+    display: none !important;
+}
+
+/* 선택된 메뉴 */
+.sapTntNLI.sapTntNLIFirstLevel.sapTntNLISelected .sapMText.sapTntNLIText.sapMTextNoWrap {
+    color: red !important;
+}
+
+/* 사이드바 하단 텍스트 */
+.sapTntSideNavigationFixed .sapTntNLI.sapTntNLIFirstLevel a .sapMText.sapTntNLIText.sapMTextNoWrap {
+    margin-left: 1px !important;
+}
+
+/* input placeholder */
+.sapMInput,
+.sapMSFF {
+    input::placeholder {
+        font-style: normal;
+    }
+}
+
+/* 카드 관련 */
+.sapFCard {
+    border-left: none;
+    border-right: none;
+    box-shadow: 0 0 .125rem 0 rgba(34, 53, 72, 0.05), 0 .125rem .25rem 0 rgba(34, 53, 72, 0.05) !important;
+
+    .sapFCardContent {
+        border-radius: 0 !important;
+    }
+}
+
+/* 툴바 separator 구분선 */
+.sapMTBSeparator {
+    height: 0.5rem !important;
+    margin-right: 0.3rem !important;
+}
+
+/* splitter 구분선 관련 */
+.sapUiLoSplitterBar,
+.sapFFCLColumnBegin,
+.sapFFCLColumnMid {
+    border: none !important;
+}
+
+.sapFFCLColumnSeparatorDecorationBefore {
+    background-image: linear-gradient(to top, #d9d9d9, transparent) !important;
+}
+
+.sapFFCLColumnSeparatorDecorationAfter {
+    background-image: linear-gradient(to bottom, #d9d9d9, transparent) !important;
+}
+
+/* 버튼 관련 */
+.sapMBtn {
+    .sapMBtnActive {
+        border-color: transparent !important;
+    }
+}
+
+.sapMSFF {
+    border: 0.0625rem solid var(--custom_black6);
+}
+
+/* 파일업로더 버튼 */
+.custom-uploader-btn {
+    .sapMBtn {
+        height: 2rem;
+        border-radius: 5px;
+        margin-top: 0.185rem;
+        border: 1px solid var(--custom_black6);
+
+        .sapMBtnText,
+        .sapMBtnIcon {
+            color: var(--custom_black1) !important;
+
+            bdi {
+                color: inherit !important;
+            }
+        }
+    }
+}
+
+.custom-uploader-table {
+    .sapUiTableCnt{
+        content-visibility: hidden !important;
+    }
+}
+
+/* 커스텀 스위치 */
+.custom-switch {
+
+    .sapMSwt,
+    .sapMSwt:hover {
+        width: 2.5rem !important;
+        height: 1.25rem !important;
+
+        .sapMSwtHandle {
+            width: 1rem !important;
+            box-shadow: none !important;
+        }
+
+        .sapMSwtLabel {
+            display: none;
+        }
+
+        &.sapMSwtOn {
+            background-color: #0064d9 !important;
+            border-color: #0064d9 !important;
+
+            .sapMSwtHandle {
+                background-color: #edf6ff !important;
+                border-color: #edf6ff;
+                left: 2.5rem !important;
+            }
+        }
+
+        &.sapMSwtOff {
+            background-color: #cdcdcd !important;
+            border-color: #cdcdcd !important;
+
+            .sapMSwtHandle {
+                background-color: #fff;
+                border-color: #fff;
+                right: 2.5rem !important;
+            }
+        }
+    }
+}
+
+/* 이미지 이용 아이콘 */
+.custom-icon-btn {
+    .sapMBtnInner {
+        display: flex;
+        align-items: center;
+
+        .sapMImg {
+            width: 1.3125rem;
+        }
+    }
+}
+
+
+/* segment button */
+.custom-segment-btn {
+    width: 12.5rem !important;
+    font-size: 1rem;
+
+    &.sapMSegB {
+        height: 2.5rem;
+    }
+
+    .sapMSegBBtn {
+        padding: 0 !important;
+
+        &:first-child .sapMSegBBtnInnerWrapper {
+            border-top-left-radius: 2rem;
+            border-bottom-left-radius: 2rem;
+            border-left: 1px solid #f5f5f5;
+        }
+
+        &:last-child .sapMSegBBtnInnerWrapper {
+            border-top-right-radius: 2rem;
+            border-bottom-right-radius: 2rem;
+            border-right: 1px solid #f5f5f5;
+        }
+
+        &.sapMSegBBtnFocusable:hover .sapMSegBBtnInner {
+            background: #f5f5f5 !important;
+            border-color: #f5f5f5 !important;
+        }
+
+        &.sapMSegBBtnSel:hover,
+        &.sapMBtnActive:hover {
+            .sapMSegBBtnInner {
+                border-right: none;
+                background-color: #212121 !important;
+            }
+
+            &:active .sapMSegBBtnInner {
+                color: #fff;
+            }
+        }
+
+        .sapMSegBBtnInnerWrapper {
+            border-top: 1px solid #f5f5f5;
+            border-bottom: 1px solid #f5f5f5;
+            background-color: #f5f5f5;
+
+            .sapMSegBBtnInner {
+                height: 2.5rem;
+                color: var(--custom_black3);
+                font-size: 1rem;
+                font-weight: 600;
+                line-height: 2.4rem;
+                padding-left: 0.7rem;
+                padding-right: 0.7rem;
+                border: inherit;
+                border-radius: 2rem !important;
+
+                .sapUiIcon {
+                    color: inherit;
+                    line-height: inherit;
+                }
+            }
+        }
+
+        &.sapMSegBBtnSel {
+            .sapMSegBBtnInner {
+                background: #212121;
+                color: #fff;
+                border-color: #212121;
+                border-radius: 2rem;
+            }
+        }
+    }
+}
+
+.custom-segment-btn-intable {
+    margin: 0.313rem 0 0.625rem 0;
+    width: 100% !important;
+    font-size: 0.813rem;
+
+    &.sapMSegB {
+        height: 2.188rem;
+    }
+
+    .sapMSegBBtn {
+        padding: 0 !important;
+
+        &:first-child .sapMSegBBtnInnerWrapper {
+            border-top-left-radius: 0.625rem;
+            border-bottom-left-radius: 0.625rem;
+            border-left: 1px solid #f5f5f5;
+        }
+
+        &:last-child .sapMSegBBtnInnerWrapper {
+            border-top-right-radius: 0.625rem;
+            border-bottom-right-radius: 0.625rem;
+            border-right: 1px solid #f5f5f5;
+        }
+
+        &.sapMSegBBtnFocusable:hover .sapMSegBBtnInner {
+            background: #f5f5f5 !important;
+            border-color: #f5f5f5 !important;
+        }
+
+        &.sapMSegBBtnSel:hover,
+        &.sapMBtnActive:hover {
+            .sapMSegBBtnInner {
+                border-right: transparent;
+                background-color: #2970F0 !important;
+            }
+
+            &:active .sapMSegBBtnInner {
+                color: #fff;
+            }
+        }
+
+        .sapMSegBBtnInnerWrapper {
+            border-top: 1px solid #f5f5f5;
+            border-bottom: 1px solid #f5f5f5;
+            background-color: #f5f5f5;
+
+            .sapMSegBBtnInner {
+                height: 2.188rem;
+                color: var(--custom_black1);
+                font-weight: 600;
+                line-height: 2.188rem;
+                padding-left: 0.5rem;
+                padding-right: 0.5rem;
+                border: inherit;
+                border-radius: 0.625rem !important;
+
+                .sapUiIcon {
+                    color: inherit;
+                    line-height: inherit;
+                }
+            }
+        }
+
+        &.sapMSegBBtnSel {
+            .sapMSegBBtnInner {
+                background: #2970F0;
+                color: #fff;
+                border-color: #2970F0;
+                border-radius: 0.625rem;
+            }
+        }
+    }
+}
+
+/* OverflowToolbar 커스텀 */
+.custom-overflow-toolbar {
+    border-bottom: none !important;
+}
+
+/* card table Vbox padding 커스텀*/
+.custom-vbox-wrap-table {
+    padding-right: 0.5rem;
+    padding-left: 0.5rem;
+    box-sizing: border-box;
+}
+
+
+/* table css */
+/* 테이블 컨테이너 */
+.custom-table-container {
+    .sapMIBar {
+        border: none;
+
+        .sapFAvatar {
+            background-color: transparent;
+            font-weight: 600;
+        }
+
+        .sapMBtn {
+
+            .sapMBtnText,
+            .sapMBtnIcon {
+                color: #212121;
+            }
+        }
+
+        .sapMText {
+            color: #212121;
+            line-height: 1.625rem;
+        }
+    }
+
+    .sapUiTableFirstColumnCell,
+    .sapUiTableCellInner {
+        padding: 0 0.5rem !important;
+    }
+
+    .sapUiTableCCnt {
+        border-bottom: none;
+    }
+
+    .sapUiTableCellLastFixed {
+        border-right: 0.0625rem solid #e0e0e0;
+    }
+
+    /* TableMerge 수정 250701 */
+    /* Perfom Cell Merge with Alt Color */
+    .mergedCell {
+        display: none !important;
+    }
+
+    .sapUiTableCell:has(.sapMText.mergedContainer),
+    .sapUiTableCell:has(.sapTntInfoLabel.mergedContainer) {
+        border-bottom-color: transparent;
+    }
+
+    .altColor {
+        background: #f7f7f7;
+    }
+}
+
+.custom-table-container-fixed {
+    .sapUiTableCnt {
+        height: calc(100% - 1rem);
+
+        &:has(.sapUiTableHSb:not(.sapUiTableHidden)) {
+            .sapUiTableCCnt {
+                margin-bottom: -1rem !important;
+            }
+
+            .sapUiTableHSb {
+                top: 0;
+            }
+        }
+    }
+}
+
+
+/* 테이블 헤더 */
+.custom-table-header {
+    .sapUiTableHeaderDataCell {
+        &:has(.custom-table-white-headerline) {
+            border-right-color: #ffffff;
+        }
+
+        &:has(.custom-table-emphasis-col-color) {
+            background-color: #f5f5f5;
+        }
+
+        &:has(.custom-table-emphasis-col-line) {
+            border-right-color: #f5f5f5;
+        }
+    }
+
+    .sapUiTableColHdrCnt {
+        background-color: #f8f8f8;
+
+        .sapUiTableVSbHeader {
+            background-color: transparent;
+        }
+
+        .sapUiTableHeaderRow {
+            background-color: inherit;
+
+            .sapUiTableCell {
+                &.sapUiTableHeaderCell {
+                    &.sapUiTableCellLast {
+                        border-right: none
+                    }
+                }
+
+                &.sapUiTableHeaderDataCell {
+                    .sapMLabel {
+                        font-size: 14px;
+                        font-weight: 650;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* 테이블 바디 */
+.custom-table-body {
+    .sapUiTableCCnt {
+        .sapUiTableDataCell .sapMText {
+            font-size: 15px;
+            font-weight: bold;
+        }
+    }
+}
+
+/* 테이블 첫번째 열 강조 */
+.custom-table-first-emphasis {
+    .sapUiTableCCnt {
+        .sapUiTableRow:not(.sapUiTableRowHvr):not(.sapUiTableRowSel) {
+            .sapUiTableCellFirst:not(.sapUiTableHeaderDataCell) {
+                background-color: #ffffff;
+            }
+        }
+    }
+}
+
+/* 커스텀테이블 다른 색상버전 (조직팝업) */
+.custom-table-white {
+    overflow: hidden;
+
+    .sapUiTableColHdrCnt {
+        border-bottom: .0625rem solid #212121;
+        background-color: transparent;
+
+        .sapUiTableHeaderRow {
+            border-bottom: .0625rem solid #212121;
+            background-color: inherit;
+
+            .sapUiTableCell {
+                &:hover {
+                    background-color: inherit;
+                }
+
+                &.sapUiTableHeaderCell {
+                    &.sapUiTableCellLast {
+                        border-right: none;
+                    }
+                }
+
+                &.sapUiTableHeaderDataCell {
+                    .sapMLabel {
+                        color: #212121;
+                        font-size: 15px;
+                        font-weight: bold;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* 테이블 테두리 */
+.custom-table-rounding-border {
+    .sapUiTableCnt {
+        border: 1px solid #e0e0e0 !important;
+        border-radius: 1rem !important;
+    }
+
+    .sapUiTableVSbContainer {
+        border-left: none !important;
+    }
+}
+
+/* pl org table의 중앙 row 색상 변경 및 높이 조절 */
+.custom-orgTable-middleLine {
+    .sapUiTableTr:nth-child(6) {
+        height: 1rem !important;
+
+        .sapUiTableCell {
+            background-color: #E3E3E3 !important;
+        }
+    }
+
+    .sapUiTableHSb {
+        position: relative;
+        top: -1rem;
+    }
+}
+
+/* 카드 높이 조정 */
+.custom-card-size {
+    .sapFCardContent {
+        height: 100% !important;
+
+        .sapFCardComponentContent {
+            height: 100% !important;
+
+            .sapUiComponentContainer {
+                height: 100% !important;
+
+                >* {
+                    height: 100% !important;
+
+                    >* {
+                        height: 100% !important;
+                    }
+                }
+            }
+        }
+
+        .sapMPanel {
+            height: 100% !important;
+            padding-bottom: 1.5rem;
+            border-radius: 0;
+            .sapMPanelContent {
+                height: 100% !important;
+                               
+
+                .sapUiView {
+                    height: 94% !important;
+                }
+            }
+
+            &.chart {
+                height: 670px !important;
+                overflow : visible;
+
+                .sapMPanelContent {
+                height: 100% !important;
+                padding-top : 0px !important;
+                padding-bottom : 20px !important;
+                margin-top: 20px;
+                
+
+
+                .sapUiView {
+                    height: 94% !important;
+                }
+            }
+            }   
+        }
+    }
+}
+
+
+
+
+/* 카드 높이 조정 */
+.custom-inherit-height {
+    line-height: 1 !important;
+}
+
+/* 테이블 행 선택 시 선택한 행 강조 */
+.custom-uiTable-selection {
+    .sapUiTableRowSel {
+
+        /* 선택한 행 */
+        >.sapUiTableCell {
+            /* 선택한 행의 위아래 테두리 설정 */
+            border-top: 1px solid #2970F0 !important;
+            border-bottom: 1px solid #2970F0 !important;
+
+            &.sapUiTableCellFirst {
+                /* 첫 번째 셀의 테두리 추가 */
+                border-left: 1px solid #2970F0 !important;
+                border-bottom: 1px solid #2970F0 !important;
+            }
+
+            &.sapUiTableCellLast {
+                border-right: 1px solid #2970F0 !important;
+            }
+
+            >.sapUiTableCellInner .sapMText {
+                /* 셀 내부 텍스트 색 */
+                color: #2970F0 !important;
+            }
+        }
+    }
+
+    &.custom-selection-radius {
+        .sapUiTableRowSel:last-of-type {
+            .sapUiTableCellLast {
+
+                /* 마지막 셀의 테두리 추가 */
+                &:last-of-type {
+                    border-radius: 0px 0px 0.688rem 0px;
+                }
+
+            }
+        }
+    }
+
+    &.custom-pl-table {
+        .sapUiTableCCnt {
+            .sapUiTableRowSel {
+                .sapUiTableCellFirst.sapUiTableCellLastFixed {
+                    background-color: #2970F0;
+
+                    .sapMText {
+                        color: #fff !important;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* UI Table 내부 선 제거 */
+.custom-uiTable-noLine {
+    .sapUiTableVSbContainer {
+        border: none;
+    }
+
+    .sapUiTableRow {
+        >.sapUiTableCell {
+            /* 선택한 행의 위아래 테두리 설정 */
+            border: none;
+        }
+    }
+
+    .sapUiTableCCnt {
+        /* 테이블 최하단 밑줄 제거 */
+        border-bottom: none !important;
+    }
+}
+
+/* page padding 처리 */
+.custom-page-padding-top {
+    >section {
+        padding-top: 1rem !important;
+    }
+}
+
+.custom-page-padding-bottom {
+    >section {
+        padding-bottom: 1rem !important;
+    }
+}
+
+.custom-page-padding-left {
+    >section {
+        padding-left: 1rem !important;
+    }
+}
+
+.custom-page-padding-right {
+    >section {
+        padding-right: 1rem !important;
+    }
+}
+
+/* css 변수선언 */
+:root {
+    /* 검정계열 색상 */
+    --custom_black1: #212121;
+    --custom_black2: #333;
+    --custom_black3: #707070;
+    --custom_black4: #999;
+    --custom_black5: #e0e0e0;
+    --custom_black6: #ddd;
+    --custom_black7: #f4f4f4;
+    --custom_black8: #f5f5f5;
+    --custom_black9: #fff;
+    --custom_black10: hsla(0, 0%, 100%, 0.26);
+
+    /* 차트색상 */
+    --custom_Chart1: #2798f7;
+    --custom_Chart2: #1cd1a1;
+    --custom_Chart3: #feca57;
+    --custom_Chart4: #fe5578;
+    --custom_Chart5: #fa4646;
+    --custom_Chart6: #373cfa;
+    --custom_Chart7: #12a356;
+    --custom_Chart8: #ff962a;
+    --custom_Chart9: #2bc875;
+    --custom_Chart10: #c2f6ae;
+    --custom_Chart11: #4020c3;
+    --custom_Chart12: #13b4fa;
+    --custom_Chart13: #fd1111;
+    --custom_Chart14: #b31865;
+    --custom_Chart15: #feacad;
+    --custom_Chart16: #9800b6;
+    --custom_Chart17: #fe66e3;
+    --custom_Chart18: #feccec;
+    --custom_Chart19: #93450e;
+    --custom_Chart20: #ffd181;
+    --custom_Chart21: rgba(19, 181, 250, 0.300);
+    --custom_Chart22: #30c78a;
+}
+
+/* 대시보드 workpage */
+.workPage {
+    /* width: 1400px !important; */
+    margin: auto;
+
+    .workPageRow {
+        /* margin-left: 0rem !important;
+        margin-right: 0rem !important;
+        padding-top: 0 !important; */
+
+        &.workPageRowFirst .sapFCardHeaderMainPart::after {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 85%;
+            height: 100%;
+            /* border-bottom: 1px solid #e0e0e0; */
+            content: '';
+            z-index: 1;
+        }
+
+        .workPageRowInner {
+            .workPageColumn {
+                padding-top: 0 !important;
+
+                .sapFCard .sapFCardContent {
+                    padding: 0 1.5rem 1rem 1.5rem;
+                }
+
+                .sapFCard {
+                    font-size: 1.25rem !important;
+                    font-weight: 500 !important;
+                    color: #333 !important;
+
+                    .sapFCardHeader {
+                        .sapFCardHeaderMainPart {
+                            /* important 제거 필요시 점검 */
+                            padding: 1.75rem 1.5rem 0.8rem 1.5rem;
+                            position: relative;
+
+                            .sapFCardHeaderText .sapFCardTitle {
+                                font-size: 1.25rem !important;
+                                font-weight: 700 !important;
+                                color: #333 !important;
+                            }
+                        }
+                    }
+
+                    .sapMPanelContent {
+                        padding: 0 0 1rem 0 !important;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* ==================== 포탈 적용 사항 ==================== */
+/* portal wrapper 가장 높은 위치 css */
+.custom-portal-wrapper {
+    >.sapTntToolPageHeaderWrapper {
+        box-shadow: 0 .125rem .125rem 0 rgba(34, 53, 72, 0.03), inset 0 -0.0625rem 0 0 rgba(34, 53, 72, 0.03) !important;
+    }
+}
+
+/* 상단헤더 팝오버 */
+.sapTntToolHeaderPopover {
+    .sapMBtn {
+        .sapMBtnInner {
+            font-weight: 500;
+
+            &.sapMBtnText,
+            .sapMBtnIcon {
+                color: #212121;
+            }
+
+            .sapMImg {
+                width: 1.25rem;
+
+            }
+        }
+
+        &.custom-icon-btn {
+            .sapMBtnInner {
+                padding-left: 0.3125rem !important;
+            }
+        }
+    }
+
+    .sapMBtn:hover {
+        .sapMBtnIcon {
+            color: var(--sapButton_Lite_Hover_TextColor);
+        }
+
+        .sapMImg {
+            opacity: 0.5;
+        }
+    }
+}
+
+/* 포탈 로고 */
+.custom-logo {
+    height: 2.188rem !important;
+    width: 2.6875rem;
+}
+
+/* 포탈 메뉴탭 */
+.custom-portalheader {
+    padding: 0 3.125rem !important;
+    height: inherit;
+
+    .sapUiIcon {
+        color: #212121 !important;
+
+        &:before {
+            font-size: 1.125rem;
+        }
+    }
+
+    .sapMToggleBtnPressed {
+        border-color: transparent !important;
+    }
+}
+
+/* 포탈 메뉴탭 */
+.custom-menutab {
+    padding: 0 !important;
+    height: inherit !important;
+
+    &.end {
+        flex: none !important;
+    }
+    
+
+    .sapMITBHead {
+        height: inherit !important;
+
+        .sapMITBItem {
+            height: inherit !important;
+
+            .sapMITBFilterWrapper {
+                height: inherit !important;
+
+                .sapMITBBadgeHolder {
+                    margin-top: 1.375rem;
+                }
+
+                .sapMITBContentArrow {
+                    height: 1.625rem !important;
+                }
+            }
+        }
+    }
+}
+
+/* header 아바타 */
+.custom-portalheader-avatar {
+    height: 2.25rem !important;
+    width: 2.25rem !important;
+}
+
+/* header 유저 프로필 텍스트 */
+.custom-profile {
+    >.sapMFlexItem:nth-child(1) .sapMText {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #333;
+    }
+
+    >.sapMFlexItem:nth-child(2) .sapMText {
+        color: #707070;
+        font-size: 0.8125rem;
+    }
+}
+
+/* 챗봇 */
+.custom-chatbot-btn {
+    position: fixed;
+    bottom: 4rem;
+    right: 3rem;
+
+    &.custom-dashboard-version {
+        right: max(3rem, ((100vw - 1400px)/ 2) - 5rem);
+
+        &.custom-dashboard-side-version {
+            right: max(3rem, (((100vw - 16rem) - 1400px)/ 2) - 5rem);
+        }
+    }
+}
+
+.custom-allmenu-dialog {
+    max-height: 100vh !important;
+    max-width: 100vw !important;
+    box-shadow: none;
+    left: 100% !important;    
+    animation: slideInFromRight 0.5s forwards;
+    &.close{
+        animation: slideOutToRight 0.5s forwards !important;
+    }
+
+    &.openState {
+        left: auto !important;
+        right: 0;
+    }   
+    .sapMDialogSection {
+        border-radius: 0 !important;
+    }
+
+    .sapMHeader-CTX{
+        height: 6rem !important;
+        box-shadow: none !important;
+    }    
+
+    .sapMBarRight{
+        padding-right: 3rem !important;
+        height: 9rem !important;
+        line-height: 4rem !important;
+
+        .sapMBtnIcon{
+            font-size: 1.5rem !important;
+            color : #212121 !important
+        }
+    }
+    
+    
+}
+
+@keyframes slideInFromRight{
+    from{
+        transform: translateX(100%);
+        opacity: 1;
+    }
+    to{
+        transform: translateX(0);
+        opacity: 1;
+    }    
+}
+
+@keyframes slideOutToRight{
+    from{
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to{
+        transform: translateX(100%);
+        opacity: 1;
+    }    
+}
+.memo-panel-container {
+    position: relative;
+    .custom-memo-header {
+        .custom-memo-searchField {
+            height: 2.25rem;
+            background-color: transparent;
+            .sapMSFF {
+                height: inherit;
+                border-color: #f7f9fb;
+                box-shadow: none;
+                background-color: #f7f9fb;
+                > .sapMSFS,
+                > .sapMSFR {
+                    line-height: 2.25rem;
+                }
+            }
+        }
+        .chat-close-button {
+            .sapUiIcon {
+                line-height: 1.75rem;
+            }
+        }
+        .sapUiRespGrid  {
+            padding: 0.5rem 0;
+        }
+    }
+    .custom-memo-list {
+        .sapFGridContainerItemWrapper {
+            display:flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .sapFCard {
+            border: 1px solid #ddd;
+            .sapFCardHeader {
+                .sapMText {
+                    color: var(--custom_black1);
+                    font-weight: 700;
+                    font-size: 0.913rem;
+                }
+            }
+            .sapFCardContent {
+                display: block;
+                word-wrap: break-word;
+                margin: 0rem 1rem .75rem 1rem;
+                .sapMFT {
+                    overflow: hidden;
+                }
+            }
+            &:hover {
+                box-shadow: 0 0 4px rgba(0,0,0,0.25) !important;
+            }
+        }
+    }
+    .custom-memo-write {
+        padding: 1rem;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        .custom-title-input {
+            height: 2.25rem;
+            margin-bottom: 0.5rem;
+            .sapMInputBaseContentWrapper {
+                height: 2.25rem;
+                box-shadow: none;
+                background: none;
+            }
+        }
+    }
+    .custom-memo-detail {
+        padding: 1rem;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        .sapMScrollContScroll {
+            word-wrap: break-word;
+        }
+    }
+    .emphaized-btn {
+        .sapMBtnInner {
+            height: 45px;
+            align-items: center;
+            border-radius: 50%;
+            background-color: #2970F0;
+            .sapUiIcon {
+                color: #fff !important;
+            }
+        }
+    }
+    .btn-box {
+        z-index: 9;
+        width: 80%;
+        justify-content: end;
+        right: 1.25rem; 
+        bottom: 2.25rem;
+        position : absolute;
+    }
+    .custom-memo-button {
+        height: 2.25rem;
+        .sapMBtnInner {
+            height: 2.25rem;
+            border-color: transparent !important;
+            background-color: #f4f4f4 !important;
+            &.sapMBtnEmphasized {
+                background-color: var(--custom_black2) !important;
+                
+            }
+        }
+        .sapMBtnContent {
+            line-height: 2.25rem;
+        }
+    }
+}
+
+.custom-richTextEditor {
+    /* border: 1px solid #ddd; */
+    border-radius: 5px;
+    overflow: hidden;
+    .sapUiRTECustomToolbar {
+        background-color : #f8f8f8 !important;
+        height: 2.75rem;
+        .sapMBtnBase {
+            background-color : #f8f8f8 !important;
+            .sapMBtnInner {
+                box-shadow: none !important;
+                background-color: transparent !important;
+                &.sapMToggleBtnPressed {
+                    background-color: transparent !important;
+                }
+            }
+        }
+        .sapUiIcon {
+            color: var(--custom_black1);
+        }
+    }
+}
+
+/* ==================== 대시보드 ==================== */
+
+/* 대시보드 툴바 */
+.custom-dashboard-toolbar {
+    padding: 2rem;
+    background-color: transparent;
+    width: calc(100% - 8px * 2) !important;
+    /* card margin만큼 빼기 */
+    margin: 0 auto;
+    position: relative;
+}
+
+/* 대시보드 타이틀 */
+.custom-dashboard-title {
+    .sapMTitle {
+        font-size: 2.25rem !important;
+        font-weight: 700;
+        color: #333;
+        vertical-align: bottom;
+        line-height: 1.5;
+    }
+
+    .sapMText {
+        color: #666;
+        vertical-align: bottom;
+        line-height: 2.6;
+    }
+}
+
+/* 대시보드 다운로드 버튼 */
+.custom-dashboard-download-btn {
+    padding: 0 0.5rem !important;
+    border: solid 1px #212121;
+    height: 2.5rem !important;
+    border-radius: 0.313rem;
+    background-color: #212121;
+    --sapButton_Lite_TextColor: #fff;
+
+    .sapMBtnInner {
+        justify-content: space-between;
+        background-color: #212121 !important;
+    }
+
+    &:hover {
+        .sapMBtnInner {
+            border-color: #212121 !important;
+        }
+    }
+
+    &:focus .sapMBtnInner,
+    &:active .sapMBtnInner {
+        background-color: transparent !important;
+        outline: none !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    /*버튼 클릭 후 after로 테두리 남는부분 제거, 전체로 설정해서 버튼 클릭시 글자 깨짐 방지*/
+    &::before,
+    &::after,
+    *::after,
+    *::before,
+    * {
+        outline: none !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+}
+
+
+
+
+/* 대시보드 DatePicker */
+.custom-dashboard-datepicker {
+    padding: 0 0.5rem !important;
+    justify-content: space-between;
+    font-size: 0.9375rem;
+    height: 2.5rem;
+    background-color: #fff;
+    border: solid 1px #e0e0e0;
+    /* 색상 검토*/
+    border-radius: 0.313rem;
+    --sapField_Focus_Background: transparent;
+    --sapField_Focus_BorderColor: transparent;
+    --sapField_Active_BorderColor: transparent;
+    --sapField_Hover_BackgroundStyle: none;
+    --sapField_Hover_BorderColor: transparent;
+    --sapField_Hover_Shadow: none;
+
+    .sapMFlexItem {
+
+        &:last-child {
+            flex: auto !important;
+        }
+        .sapMLabel {
+            font-size: inherit;
+            margin-top: 0.25rem;
+            line-height: 1;
+
+        }
+
+        .sapMInputBaseContentWrapper {
+            background: none;
+            border-color: transparent;
+
+            .sapMInputBaseInner {
+                font-weight: 600;
+                font-size: inherit;
+            }
+        }
+
+        .sapMInputBaseContentWrapper:not(.sapMInputBaseReadonlyWrapper):not(.sapMInputBaseContentWrapperState) {
+            box-shadow: none;
+            border: none;
+        }
+    }
+}
+
+/* 동월 대비 영업이익 GAP 차트 타이틀 */
+.custom-card-salesPerformance-title {
+    font-size: 1.5rem !important;
+}
+
+/* 대시보드 첫째 줄 카드 타이틀 */
+.custom-card-content-title {
+    font-size: 1.8rem !important;
+    font-weight: 700 !important;
+}
+
+
+/* ==================== 실적PL ==================== */
+/*  */
+.custom-pl-container {
+    > section {
+        padding: 0 1.5rem !important;
+        /* padding-left: 0rem !important; */
+    }
+    /* 여백을 맞추기 위해 세번째 스플리터 리사이증바 제거 */
+    .sapUiLoSplitterBar:nth-of-type(3)  {
+        display:none !important;
+    }
+    .sapMPageSubHeader {
+        &::after {
+            box-shadow: none !important;
+            /* background-color: var(--custom_black6);
+            width: calc(100% - 1rem) !important;
+            left: 0.5rem;
+            z-index: 2 !important; */
+        }
+    }
+}
+
+.custom-toolbar-bottom-line {
+    &::after {
+        content: '';
+        position: absolute;
+        height: 1px;
+        bottom: 0;
+        background-color: var(--custom_black6);
+        width: calc(100% - 1rem);
+        left: 0.5rem;
+        z-index: 2;
+    }
+}
+
+.custom-pl-table-bar {
+    .sapMTitle {
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .sapMText {
+        font-size: 0.813rem
+    }
+}
+
+.custom-top-line {
+    >.sapMFlexItem:first-child::before {
+        content: '';
+        position: absolute;
+        height: 1px;
+        top: 0;
+        background-color: var(--custom_black6);
+        width: calc(100% - 1rem);
+        left: 0.5rem;
+        z-index: 2;
+    }
+}
+
+/* 서브헤더 타이틀 */
+.custom-header-title {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+}
+
+/* 디테일 타이틀/ 팝업 타이틀 */
+.custom-header-subtitle {
+    font-size: 1.25rem !important;
+    font-weight: 600 !important;
+}
+
+/* 서브헤더 separator */
+.custom-subheader-separator {
+    height: 1rem !important;
+    margin-left: 1.5rem !important;
+}
+
+/* 디테일 depth 컨테이너 */
+.depth-container {
+    .sapMHdrCntrCntr {
+        &.Horizontal {
+            .sapMHrdrCntrInner:not(div:first-of-type) {
+                margin-left: 0.25rem;
+            }
+        }
+    }
+}
+
+/* 디테일 depth 메뉴 */
+.custom-pl-depth-btn {
+    /* min-width: 7.5rem; */
+    height: 2.5rem !important;
+    padding: 0 !important;
+
+    &:has(.sapMToggleBtnPressed) {
+        &::after {
+            color: var(--custom_black9) !important;
+        }
+    }
+
+    &::after {
+        content: attr(data-text);
+        position: absolute;
+        font-family: var(--sapFontSemiboldDuplexFamily);
+        ;
+        top: 46%;
+        width: 100%;
+        left: 0;
+        transform: translateY(-50%);
+        font-size: 1rem;
+        color: transparent !important;
+        font-weight: 700;
+    }
+
+    .sapMBtnInner {
+        padding: 0 1.563rem !important;
+        align-items: center;
+        height: inherit;
+        color: var(--custom_black1) !important;
+        font-weight: 500;
+        font-size: 1rem;
+        background-color: transparent !important;
+        border-color: transparent !important;
+        border-radius: 0.313rem;
+
+        &.sapMToggleBtnPressed {
+            color: transparent !important;
+            background-color: var(--custom_black1) !important;
+            border-color: var(--custom_black1);
+            border-radius: 0.313rem;
+        }
+    }
+
+    &:hover {
+        .sapMBtnInner:not(.sapMToggleBtnPressed) {
+            background-color: #e4e8ef !important;
+        }
+    }
+}
+
+/* depth 버튼*/
+.custom-depth-btn {
+    /* min-width: 7.5rem; */
+    height: 2.5rem !important;
+    padding: 0 !important;
+
+    .sapMBtnInner {
+        padding: 0 1.563rem !important;
+        align-items: center;
+        height: inherit;
+        color: var(--custom_black1) !important;
+        /* font-size: 1rem; */
+        font-weight: 500;
+        background-color: var(--custom_black9) !important;
+        border-color: #555 !important;
+        border-radius: 0.313rem;
+        &.sapMToggleBtnPressed {
+            color: var(--custom_black9) !important;
+            font-weight: 700;
+            background-color: var(--custom_black1) !important;
+            border: var(--custom_black1);
+            border-radius: 0.313rem;
+        }
+    }
+    &.custom-mg {
+        height: 2rem !important;
+        .sapMBtnInner {
+            padding: 0 1rem !important;
+        }
+    }
+}
+
+/* pl 헤더 */
+.custom-pl-section-header {
+    padding: 0 !important;
+    border-radius: 1.25rem 1.25rem 0 0;
+}
+
+/* 디테일 depth 헤더 */
+.custom-pl-detail-header {
+    padding: 0 !important;
+    border-radius: 1.25rem 1.25rem 0 0;
+
+    .sapMHrdrCntrInner {
+        padding: 0;
+    }
+}
+
+/* 모델 반복 Panel */
+.custom-panel-repeat {
+    border: 0.1rem #dfe0e4 solid !important;
+    border-radius: 0.5rem !important;
+    padding: 0rem !important;
+}
+
+/* 점선그리기 */
+.cross-dotted {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 40px auto;
+    background: white
+}
+
+.dotted-box {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+/* .dotted-cross1 {
+    position: absolute;
+    top: 50%;
+    right: 0%;
+    height: 1px;
+    width: 80%;
+    background-image:
+        linear-gradient(90deg, transparent, transparent 50%, #fff 50%, #fff 100%),
+        linear-gradient(90deg, #fff, #e4eaf0, #e4eaf0, #e4eaf0, #fff);
+    background-size: 10px 3px, 100% 3px;
+    border: none
+} */
+/* 
+.dotted-cross2 {
+    position: absolute;
+    top: 0%;
+    left: 50%;
+    height: 100%;
+    width: 1px;
+    background-image:
+        linear-gradient(0deg, transparent, transparent 50%, #fff 50%, #fff 100%),
+        linear-gradient(0deg, #e4eaf0, #e4eaf0, #e4eaf0, #e4eaf0, #e4eaf0);
+    background-size: 30px 10px, 100% 3px;
+    border: none;
+    transform: rotate(90deg);
+} */
+
+.cross {
+    position: absolute;
+    top: 0%;
+    left: 18%;
+    height: 100%;
+    width: 1px;
+    background-color: #e4eaf0;
+}
+
+.marginRate-circle-bar {
+    position: absolute;
+    height: 70%;
+    top: 25%;
+    transform: translateY(-50%);
+    z-index: 999;
+    width: 100%;
+}
+
+.marginRate-talking-bar {
+    position: absolute;
+    top: 5%;
+    transform: translateY(-50%);
+    z-index: 999;
+    width: 100%;
+}
+
+.marginRate-talking {
+    position: relative;
+    border: 1px solid white;
+    background-color: white;
+    border-radius: 10px;
+    height: 26.66px !important;
+    width: 70px !important;
+    box-shadow: 0px 2px 4px rgba(50, 50, 50, 0.2);
+    font-size: 12px;
+
+    &.blue {
+        .sapMText {
+            color: #3182f6;
+            font-weight: 700;
+        }
+    }
+
+    &.red {
+        .sapMText {
+            color: #fa4646;
+            font-weight: 700;
+        }
+
+        .sapUiIcon {
+            color: #fa4646
+        }
+    }
+}
+
+.marginRate-talking::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-bottom: 8px solid transparent;
+    border-top: 8px solid white;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+}
+
+.marginRate-circle {
+    border: 3px solid white;
+
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+
+    &.red {
+        background: #fa4646;
+
+    }
+
+    &.blue {
+        background: #3182f6;
+    }
+}
+
+/* emptybox */
+.custom-box-empty {
+    border-radius: 0.3rem;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    padding-left: 11px;
+    padding-right: 11px;
+
+    &.green {
+        border: 1px solid #03bf2d;
+        border-radius: 12px;
+
+        .sapMText {
+            color: #03bf2d !important;
+            font-size: 15px;
+        }
+    }
+
+    &.red {
+        border: 1px solid #fa4646;
+        border-radius: 12px;
+
+        .sapMText {
+            color: #fa4646 !important;
+            font-size: 15px;
+        }
+    }
+}
+
+/* positive box */
+.custom-green-box {
+    background-color: #31ca81;
+    border-radius: 0.3rem;
+    padding: 0.5rem;
+
+    .sapMText {
+        color: white !important;
+        font-weight: bold;
+        font-size: 14px;
+    }
+}
+
+.custom-box-text {
+    position: absolute;
+    left: 5px;
+
+    &.sky {
+        .sapMText {
+            color: white !important;
+            font-weight: bold;
+            font-size: 14px;
+            text-shadow:
+                -1px 1px 0 #4AA7FF,
+                1px -1px 0 #4AA7FF,
+                -1px 1px 0 #4AA7FF,
+                1px 1px 0 #4AA7FF,
+                0px -1px 0 #4AA7FF,
+                0px 1px 0 #4AA7FF,
+                -1px 0px 0 #4AA7FF,
+                1px 0px 0 #4AA7FF;
+        }
+    }
+
+    &.coral {
+        .sapMText {
+            color: white !important;
+            font-weight: bold;
+            font-size: 14px;
+            text-shadow:
+                -1px 1px 0 #FF5d5d,
+                1px -1px 0 #FF5d5d,
+                -1px 1px 0 #FF5d5d,
+                1px 1px 0 #FF5d5d,
+                0px -1px 0 #FF5d5d,
+                0px 1px 0 #FF5d5d,
+                -1px 0px 0 #FF5d5d,
+                1px 0px 0 #FF5d5d;
+        }
+    }
+
+
+
+}
+
+.custom-base-box {
+    background-color: #edf0f4;
+    border-start-end-radius: 2rem;
+    border-end-end-radius: 2rem;
+    height: 25px !important;
+    overflow: hidden;
+}
+
+.custom-sale-margin-text-box {
+    width: 220px !important;
+    height: 25px !important;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+
+    .sapMText {
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    &.success{
+        border: 1px solid #F0fedd;
+        background-color: #F0fedd;
+
+        .sapMText{
+            color: #12b532;
+        }
+    }
+}
+
+.custom-sale-margin-text-box2 {
+    width: 160px !important;
+    height: 25px !important;
+    border-radius: 5px;
+    align-items: center;
+    justify-content: center !important;
+
+
+    .sapMText {
+        font-size: 14px;
+    }
+
+    &.blue {
+        border: 1px solid #3182f6;
+
+        .sapMText {
+            color: #3182f6;
+        }
+
+        .sapUiIcon {
+            color: #3182f6;
+            font-size: 12px;
+        }
+    }
+
+    &.red {
+        border: 1px solid #fa4646;
+
+        .sapMText {
+            color: #fa4646;
+        }
+
+        .sapUiIcon {
+            color: #fa4646;
+            font-size: 12px;
+        }
+    }
+
+}
+
+.custom-sale-margin-text-box3 {
+    width: 140px !important;
+    height: 28px !important;
+    align-items: center;
+    font-weight: 700;
+   
+
+    &.left{
+        border-top-left-radius: 5px;
+        border-bottom-left-radius: 5px;;
+         padding-left: 13px !important;
+    }
+
+    &.right{
+        border-top-right-radius: 5px;
+        border-bottom-right-radius: 5px;
+        padding-left: 6.5px !important;
+    }
+
+
+    .sapMText {
+        font-size: 14px;
+    }
+
+    .sapUiIcon{
+        margin-top: 0.3rem;
+        margin-right: 0.1rem;
+    }
+
+    &.blue {
+        background-color: #f7f9fb;
+
+        .sapMText {
+            color: #3182f6;
+        }
+
+        .sapUiIcon {
+            color: #3182f6;
+            font-size: 12px;
+        }
+    }
+
+    &.red {
+        background-color: #f7f9fb;
+
+        .sapMText {
+            color: #fa4646;
+        }
+
+        .sapUiIcon {
+            color: #fa4646;
+            font-size: 12px;
+        }
+    }
+
+    &.white {
+        background-color: #f4f4f4;
+    }
+
+}
+
+.custom-sale-box {
+    padding: 0rem;
+
+    &.sky {
+        background-color: #4AA7FF !important;
+    }
+
+    &.coral {
+        background-color: #FF5d5d !important;
+    }
+
+    &.coral2 {
+        background-color: #FFd1b7 !important;
+    }
+}
+
+
+/* negative box1 */
+.custom-orange-box1 {
+    background-color: #ff7135;
+    border-radius: 0.3rem;
+    padding: 0.5rem;
+
+    .sapMText {
+        color: white !important;
+        font-weight: bold;
+        font-size: 14px;
+    }
+}
+
+/* negative box2 */
+.custom-orange-box2 {
+    background-color: #ffd1b7;
+    border-radius: 0.3rem;
+    padding: 0.5rem;
+
+    .sapMText {
+        color: white !important;
+        font-weight: bold;
+    }
+}
+
+/* gray box */
+.custom-gray-box {
+    background-color: #edf0f4;
+    border-radius: 0.3rem;
+    padding: 0.5rem;
+
+    .sapMText {
+        color: white !important;
+        font-weight: bold;
+    }
+}
+
+/* gray box2 */
+.custom-gray-box2 {
+    background-color: #f4f4f4;
+    border-radius: 2rem;
+    padding: 5px;
+    justify-content: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+
+    .sapMText {
+        font-weight: 600;
+    }
+
+}
+
+/* blue box */
+.custom-blue-box {
+    background-color: #eef6ff;
+    border-radius: 2rem;
+    padding: 5px;
+    justify-content: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+
+    .sapMText {
+        font-weight: 600;
+    }
+
+}
+
+/* green box */
+.custom-green-box2 {
+    background-color: #ecf8f4;
+    border-radius: 2rem;
+    padding: 5px;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    justify-content: center;
+
+    .sapMText {
+        font-weight: 600;
+    }
+
+}
+
+
+/* red box */
+.custom-red-box {
+    background-color: #fdeeee;
+    border-radius: 2rem;
+    padding: 5px;
+    justify-content: center;
+
+    .sapMText {
+        font-weight: 600;
+    }
+
+}
+
+/* %를 한글 높이 맞추기 */
+.custom-percent-line-height {
+    line-height: 1.6;
+}
+
+/* Panel 테두리 */
+.custom-panel-border {
+    border-radius: 0;
+}
+
+/* Panel Content 패딩 제거 */
+.custom-panel-no-content-padding {
+    >.sapMPanelContent {
+        padding: 0 !important;
+    }
+}
+
+.custom-card-form {
+    .sapUiFormResGridCont>div {
+        padding: 0 0.5rem;
+    }
+
+    .sapFCard {
+        border: 0.0625rem solid #f5f5f5;
+
+        .sapMIBar {
+            border: none;
+        }
+    }
+}
+
+.custom-pl-table {
+    border-bottom: 1px solid #dfe0e4;
+
+    .sapUiTableColHdrCnt {
+        border-top: 1px solid var(--custom_black2);
+        border-bottom: 1px solid var(--custom_black2);
+        background-color: #fff;
+
+        .sapUiTableHeaderRow {
+            .sapUiTableCell {
+                border-right-color: transparent;
+                position: relative;
+
+                &:has(.plan-emphasize) {
+                    background-color: #deeaf3 !important;
+                }
+
+                &.sapUiTableHeaderDataCell {
+                    .sapMLabel {
+                        font-size: 0.813rem;
+                        font-weight: 600;
+                    }
+                }
+            }
+        }
+
+        .sapUiTableHeaderRow:not(:last-child) {
+            .sapUiTableCell {
+                .sapUiTableHeaderDataCell {
+                    .sapMLabel {
+                        color: var(--custom_black2);
+                    }
+                }
+            }
+        }
+
+        .sapUiTableCtrlScr {
+            .sapUiTableCell {
+                &::before {
+                    content: "";
+                    height: 50%;
+                    border: 1px solid #dfe0e4;
+                    left: 0;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    position: absolute;
+                }
+            }
+
+            .sapUiTableHeaderRow:not(:last-child) {
+                .sapUiTableHeaderDataCell {
+                    border-bottom: 1px solid #d4d6de;
+                }
+            }
+        }
+    }
+
+    .sapUiTableCCnt {
+        .sapUiTableCtrlScrFixed {
+
+            .sapUiTableContentCell .sapMText,
+            .sapTntInfoLabelText {
+                font-size: 0.813rem;
+                font-weight: 600;
+            }
+        }
+
+        .sapUiTableCtrlScr {
+            .sapUiTableContentCell .sapMText {
+                &.positive {
+                    color: #fa4646;
+                }
+
+                &.negative {
+                    color: #1454ff;
+                }
+
+                font-size: 0.875rem;
+                font-weight: 700;
+                color: var(--custom_black2);
+            }
+
+            .sapUiTableRow {
+                .sapUiTableCell:has([data-kpi="hide"]),
+                .sapUiTableCell:has([data-target="hide"]) {
+                    opacity: 0.6;
+                    background-image: url(../resource/image/pattern_nodata.png);
+                    background-repeat: repeat;
+
+                    .sapMText,
+                    .sapTntInfoLabel,
+                    .sapUiIcon {
+                        display: none;
+                        color: transparent !important
+                    }
+                }
+            }
+
+            /* .sapUiTableRow:nth-child(2) {
+                .sapUiTableCell:has(.fixed-empty-actual-oi) {
+                    opacity: 0.6;
+                    background-image: url(../resource/image/pattern_nodata.png);
+                    background-repeat: repeat;
+
+                    .sapMText,
+                    .sapTntInfoLabelText,
+                    .sapUiIcon {
+                        color: transparent !important
+                    }
+                }
+            } */
+
+            .sapUiTableRow:nth-child(n+4) {
+                .sapUiTableCell:has(.fixed-empty-plan-pl):nth-child(3) {
+                    opacity: 0.6;
+                    background-image: url(../resource/image/pattern_nodata.png);
+                    background-repeat: repeat;
+
+                    .sapMText,
+                    .sapTntInfoLabel,
+                    .sapUiIcon {
+                        display: none;
+                        color: transparent !important
+                    }
+                }
+            }
+
+            .sapUiTableRow:nth-child(8) {
+                .sapUiTableCell:has(.fixed-empty-plan-pl):nth-child(4) {
+                    opacity: 0.6;
+                    background-image: url(../resource/image/pattern_nodata.png);
+                    background-repeat: repeat;
+
+                    .sapMText,
+                    .sapTntInfoLabel,
+                    .sapUiIcon {
+                        display: none;
+                        color: transparent !important
+                    }
+                }
+            }
+
+            .sapUiTableRow:nth-child(2) {
+                .sapUiTableCell:has(.fixed-empty-plan-oi):nth-child(2),
+                .sapUiTableCell:has(.fixed-empty-plan-oi):nth-child(3) {
+                    opacity: 0.6;
+                    background-image: url(../resource/image/pattern_nodata.png);
+                    background-repeat: repeat;
+
+                    .sapMText,
+                    .sapTntInfoLabel,
+                    .sapUiIcon {
+                        display: none;
+                        color: transparent !important
+                    }
+                }
+            }
+            .sapUiTableRow:nth-child(3) {
+                .sapUiTableCell:has(.no-data):nth-child(4) {
+                    opacity: 0.6;
+                    background-image: url(../resource/image/pattern_nodata.png);
+                    background-repeat: repeat;
+
+                    .sapMText,
+                    .sapTntInfoLabel,
+                    .sapUiIcon {
+                        display: none;
+                        color: transparent !important
+                    }
+                }
+            }
+        }
+
+        .sapUiTableRowHvr {
+            background-color: #e4e8ef;
+        }
+    }
+}
+
+.custom-pl-detail-table {
+    .sapUiTableColHdrCnt {
+        border-top: 1px solid var(--custom_black2);
+        background-color: #f3f3f3;
+
+        .sapUiTableHeaderRow {
+            .sapUiTableCell {
+                &:has(.plan-emphasize) {
+                    background-color: #deeaf3 !important;
+                }
+
+                &.sapUiTableHeaderDataCell {
+                    .sapMLabel {
+                        font-size: 0.813rem;
+                        font-weight: 700;
+                    }
+                }
+            }
+        }
+
+        .sapUiTableHeaderRow:not(:last-child) {
+            .sapUiTableHeaderDataCell {
+                .sapMLabel {
+                    color: var(--custom_black2);
+                }
+            }
+        }
+
+        .sapUiTableHeaderRow:not(:first-child) {
+            .sapUiTableHeaderDataCell {
+                border-top: 1px solid #d4d6de;
+
+                &:not(:has(.sapMLabel)) {
+                    border-top: none;
+                }
+            }
+        }
+    }
+
+    .sapUiTableCCnt {
+        border-bottom: 1px solid #e0e0e0;
+
+        .sapUiTableCellDummy {
+            background-image: url(../resource/image/pattern_checkered.png) !important;
+        }
+
+        .sapUiTableCtrlScrFixed {
+            .sapUiTableContentCell .sapMText {
+                font-size: 0.813rem;
+                font-weight: 700;
+            }
+        }
+
+        .sapUiTableCell:has(.cutsom-table-empty-cell) {
+            height: 100%;
+            width: 100%;
+            opacity: 0.6;
+            background-image: url(../resource/image/pattern_nodata.png);
+            background-repeat: repeat;
+
+            .sapMText,
+            .sapTntInfoLabel,
+            .sapUiIcon {
+                display: none;
+                color: transparent !important;
+            }
+        }
+
+        .sapUiTableCtrlScr {
+
+            .sapUiTableContentCell .sapMText,
+            .sapTntInfoLabelText {
+                font-size: 0.875rem;
+                font-weight: 600;
+                color: #5d5d5d;
+            }
+
+            /* .backgroundColor1 {
+                .sapTntInfoLabelText {
+                    color: #5d5d5d;
+                }
+            } */
+        }
+
+        .row-alternate-color {
+            background-color: #f8f8f8;
+        }
+
+        .sapUiTableRowSel {
+            background-color: var(--sapList_SelectionBackgroundColor);
+        }
+
+        .sapUiTableRowHvr {
+            background-color: #e4e8ef;
+        }
+
+        .row-active-highlight {
+            border-top: 1px solid #2970F0;
+            border-bottom: 1px solid#2970F0;
+            background-color: var(--sapList_SelectionBackgroundColor);
+
+            &.first-row {
+                border-left: 1px solid#2970F0;
+            }
+
+            .sapMText {
+                color: #2970F0 !important;
+            }
+        }
+
+        .row-hover-highlight {
+            background-color: #e4e8ef;
+        }
+    }
+}
+
+
+.custom-bar {
+    height: 1px;
+    border-top: solid 1px black;
+}
+
+.custom-detail-select-btn {
+    font-size: 1rem;
+
+    &.sapMSegB {
+        height: 2.188rem;
+    }
+
+    .sapMSegBBtn {
+        padding: 0 !important;
+
+        &:first-child .sapMSegBBtnInnerWrapper {
+            border-top-left-radius: 0.5rem;
+            border-bottom-left-radius: 0.5rem;
+            border-left: 1px solid #f3f3f5;
+        }
+
+        &:last-child .sapMSegBBtnInnerWrapper {
+            border-top-right-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+            border-right: 1px solid #f3f3f5;
+        }
+
+        &.sapMSegBBtnFocusable:hover .sapMSegBBtnInner {
+            background: #fff !important;
+            border-color: #2970F0 !important;
+        }
+
+        &.sapMSegBBtnSel:hover,
+        &.sapMBtnActive:hover {
+            .sapMSegBBtnInner {
+                border-color: #2970F0;
+                background-color: #fff !important;
+            }
+
+            &:active .sapMSegBBtnInner {
+                color: #fff;
+            }
+        }
+
+        .sapMSegBBtnInnerWrapper {
+            /* border: 1px solid #f3f3f5; */
+            border-top: 1px solid #f3f3f5;
+            border-bottom: 1px solid #f3f3f5;
+            background-color: #f3f3f5;
+
+            .sapMSegBBtnInner {
+                height: 2.188rem;
+                color: var(--custom_black2);
+                font-size: 0.875rem;
+                font-weight: 500;
+                line-height: 2.188rem;
+                padding-left: 0.7rem;
+                padding-right: 0.7rem;
+                border-color: transparent;
+                border-radius: 0.5rem !important;
+
+                .sapUiIcon {
+                    color: inherit;
+                    line-height: inherit;
+                }
+            }
+        }
+
+        &.sapMSegBBtnSel {
+            .sapMSegBBtnInner {
+                background: #fff;
+                color: #2970F0;
+                border-color: #2970F0;
+                border-radius: 0.5rem;
+            }
+        }
+    }
+}
+
+.custom-pl-detail-title {
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--custom_black1);
+}
+
+.custom-pl-section-padding {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    &.sapMIBar {
+        .sapMBarChild~.sapMBarChild {
+            margin: 0 0 0 0.2rem;
+        }
+    }
+}
+
+.custom-pl-detail-section-padding {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-bottom: 1rem;
+}
+
+.custom-pl-detail-section-padding-pl {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    min-height: 660px;
+}
+
+.custom-pl-cell-color {
+    padding: 0;
+    background-color: transparent;
+
+    .sapTntInfoLabelInner {
+        width: 100%;
+        display: flex;
+        justify-content: end;
+
+        .sapTntInfoLabelText {
+            display: inline-block;
+            text-align: end;
+        }
+    }
+
+    &.backgroundColor1 {
+        .sapTntInfoLabelText {
+            color: var(--custom_black1);
+        }
+    }
+
+    &.backgroundColor2 {
+
+        .sapTntInfoLabelText,
+        .sapUiIcon {
+            color: #fa4646 !important;
+        }
+    }
+
+    &.backgroundColor8 {
+
+        .sapTntInfoLabelText,
+        .sapUiIcon {
+            color: #1454ff !important;
+        }
+
+    }
+}
+
+.custom-ai-btn {
+    .sapUiIcon::before {
+        aspect-ratio: 52/58;
+        width: 1rem;
+        content: "";
+        background-image: url(../resource/image/ai_icon.png);
+        background-size: 16px 18px;
+        background-repeat: no-repeat;
+    }
+
+    .sapUiIcon {
+        background: radial-gradient(#dc0b2b, #f4801b);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent !important;
+    }
+
+    .sapMBtnContent {
+        background: radial-gradient(#dc0b2b, #f4801bed);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent !important;
+        font-weight: 600;
+    }
+}
+
+.custom-pl-plan-chart-table {    
+    .sapMColumnHeader{
+        padding: 0rem !important;
+        .sapMFlexItem {
+            width: 100% !important;
+            .sapMBtnInner{
+                border: none !important;
+                .sapMBtnContent {
+                font-size: 0.813rem;
+                font-weight: 600;
+            }
+            }
+        }
+    }
+    > .sapMListTbl  {
+        border-spacing: 0 2px;
+        > .sapMTableTHead {
+            .sapMListTblCell  {
+                border-top: 1px solid var(--custom_black2);
+                border-bottom: 1px solid var(--custom_black2);
+                background-color: #fff;
+                
+            }
+            .sapMText {
+                font-size: 0.813rem;
+                font-weight: 600;
+            }
+        }
+        
+        > .sapMTableTBody  { 
+            > .sapMListTblRow {
+                
+                .sapMText {
+                    font-size: 0.813rem;
+                }
+                .table-amt {
+                    color: #12b532;
+                    font-weight: 600;
+                    font-size: 0.875rem;
+                }
+                /* 셀설정 */
+                .sapMListTblCell  {
+                    border-top: 1px solid #ddd;
+                    border-bottom: 1px solid #ddd;
+                    &:nth-of-type(2) {
+                        border-left: 1px solid #ddd;
+                        border-top-left-radius: 0.5rem;
+                        border-bottom-left-radius: 0.5rem;
+                        padding-left: 20px;
+                        padding-right: 20px;
+                    }
+                    &:nth-of-type(4) {
+                        padding-left: 20px;
+                        padding-right: 20px;
+                    }
+                    &:nth-of-type(5) {
+                        padding-left: 20px;
+                        padding-right: 20px;
+                    }
+                    &:nth-of-type(8) {
+                        border-right: 1px solid #ddd;
+                        border-top-right-radius: 0.5rem;
+                        border-bottom-right-radius: 0.5rem;
+                    }
+                    &.sapMListTblCellNoIllustratedMessage {
+                        height: 30px !important;
+                        padding: 0;
+                        border-top: none;
+                        border-left: none;
+                        border-radius: 0;
+                    }
+                }
+                .prj-box {
+                    > :first-child {
+                        max-width:calc(100% - 3.5rem); 
+                    }
+                    > :last-child {
+                        min-width:3.5rem !important;;
+                    }
+                }
+                &:has(.sapUiHiddenPlaceholder) {
+                    .prj-box {
+                        > :first-child {
+                            max-width:100%; 
+                        }
+                    }
+                }
+                &:has(.sapUiHiddenPlaceholder),
+                &:has(.custom-collapse) {
+                    & + .sapMListTblSubRow {                        
+                        .sapMListTblSubRowCell  {
+                            border-color: transparent;
+                            .sapMListTblSubCnt:has(.sapUiHiddenPlaceholder) {
+                                display:none;
+                            }
+                        }
+                    }
+                }
+                &:has(.custom-expand) {
+                    .sapMListTblCell  {
+                        border-color: #12b532;
+                        border-bottom-color: #ddd;
+                        &:nth-of-type(2) {
+                            border-bottom-left-radius: 0;
+                        }
+                        &:nth-of-type(8) {
+                            border-bottom-right-radius: 0;
+                        }
+                    }
+                    & + .sapMListTblSubRow {
+                        .sapMListTblSubRowCell  {
+                            position: relative;
+                            border-bottom: 1px solid #12b532;
+                            &:nth-of-type(2) {
+                                border-left: 1px solid #12b532;
+                                border-right: 1px solid #12b532;
+                                border-bottom-right-radius: 0.5rem;
+                                border-bottom-left-radius: 0.5rem;
+                            }
+                            &:nth-of-type(2)::after {
+                                position: absolute;
+                                content: "";
+                                top:-5px;
+                                left:-1px;
+                                display:block;
+                                width:100%;
+                                height:5px;
+                                border-left: 1px solid #12b532;
+                                border-right: 1px solid #12b532;
+                            }
+                        }
+                    }
+    
+                }
+            }
+            
+        }
+    }
+    /* 세부 클래스 */
+    .org-bedge {
+        padding: 1px 5px;
+        border: 1px solid #eee;
+        border-radius: 10px;
+        font-size: 0.75rem !important;
+        color: #555;
+        font-weight: 500;
+    }
+    .detail-table {
+        .sapMListHdrText {
+            font-size: 0.813rem;
+            font-weight: 500;
+            height: auto;
+            line-height: 1;
+            border-bottom:none;
+        }
+        > .sapMListTbl  {
+            border-spacing: 0 5px;
+            .sapMListTblRow {
+                .detail-box {
+                    > :first-child {
+                        min-width:1rem !important; 
+                    }
+                    > :last-child {
+                        max-width:calc(100% - 1rem);
+                    }
+                }
+                .sapMListTblCell  {
+                    border-color: #f7f9fb;
+                    background-color: #f7f9fb;
+                    &:nth-of-type(2) {
+                        border-top-left-radius: 0.625rem;
+                        border-bottom-left-radius: 0.625rem;
+                    }
+                    &:nth-of-type(3) {
+                        border-top-right-radius: 0.625rem;
+                        border-bottom-right-radius: 0.625rem;
+                    }
+                }
+                .detail-box {
+                    .sapUiIcon {
+                        font-size: 0.75rem;
+                        color: #12b532 !important;
+                    }
+                    .sapMText {
+                        font-size: 0.813rem;
+                    }  
+                }
+                .sapMFT {
+                    font-size: 0.875rem;
+                    font-weight: 700;
+                    white-space: nowrap;
+                    text-overflow: ellipsis;
+                    overflow: hidden;
+                    .currency-text {
+                        font-size:0.625rem;
+                    }
+                }
+            }
+        }
+    }
+    .sapFAvatar {
+        vertical-align: bottom;
+        border-color: #ddd;
+        .sapUiIcon {
+            font-size: 0.75rem;
+            top: 60% !important
+        }
+        &.custom-expand {
+            background-color: #12b532 !important;
+            color: var(--custom_black9);
+        }
+        &.custom-collapse {
+            color: var(--custom_black2);
+            background-color: #fff !important;
+        }
+    }
+}
+
+/* ==================== 단순 스타일 적용 전용 (폰트,크기,색상...) ==================== */
+/* 텍스트 굵기 */
+.custom-text-bold {
+    font-weight: bold !important;
+}
+
+.custom-text-medium {
+    font-weight: 500 !important;
+}
+
+.custom-text-semibold {
+    font-weight: 600 !important;
+}
+
+.custom-text-regular {
+    font-weight: 400 !important;
+}
+
+.custom-text-size12 {
+    font-size: 0.75rem;
+}
+
+.custom-text-size13 {
+    font-size: 0.813rem;
+}
+
+.custom-text-size14 {
+    font-size: 0.875rem;
+}
+
+.custom-toolbar-margin {
+    >*:not(:first-child) {
+        margin-bottom: 0.8rem !important
+    }
+}
+.custom-box-relative {
+    position: relative;
+}
+.custom-absoulte {
+    position: absolute;
+}
+
+.custom-nopadding-top {
+    padding-top: 0;
+}
+
+.custom-tiny-top-margin {
+    margin-top: 1.4rem !important;
+}
+
+/* 배경색 */
+.custom-back-white {
+    background-color: #fff;
+
+    &.sapUiSimpleForm {
+        .sapUiRespGrid {
+            >div {
+                background-color: #fff;
+            }
+        }
+    }
+}
+
+/* 텍스트 색상 */
+.custom-text-black {
+    color: #212121 !important;
+}
+
+/* 텍스트 색상 */
+.custom-font-black * {
+    color: black !important;
+}
+
+/* 페이지 배경색 조정 */
+.custom-page-backcolor {
+    background-color: #ffffff00 !important;
+}
+
+/* 버튼 Type에 따른 색 변경 */
+.custom-button-color {
+    .sapMBtnEmphasized {
+        /* Emphasized */
+        color: #212121 !important;
+        border-color: #212121 !important;
+        background-color: #212121 !important;
+
+        .sapMBtnContent {
+            color: white !important;
+        }
+    }
+
+    .sapMBtnGhost {
+        /* Ghost */
+        background-color: white !important;
+
+        .sapMBtnContent {
+            color: #212121 !important;
+        }
+    }
+
+    .sapMBtnBase {
+        /* Default */
+        background-color: transparent !important;
+
+        .sapMBtnContent {
+            color: #212121 !important;
+        }
+    }
+
+    /* 호버링 시 테두리 */
+    &:hover {
+        .sapMBtnGhost {
+            /* Ghost */
+            border: 0.0625rem solid #e0e0e0 !important;
+        }
+    }
+}
+
+/* 버튼 사이즈 조절 */
+.custom-button-size {
+    padding: 0 !important;
+    width: 100% !important;
+    min-width: 60px !important;
+    height: 2.5rem !important;
+    border-radius: 0.313rem;
+    display: flex !important;
+
+    .sapMBtnInner {
+        flex-wrap: wrap !important;
+        padding: 0 0.5rem !important;
+        min-width: 60px !important;
+        height: 2.5rem !important;
+        border-radius: 0.313rem;
+        align-content: center !important;
+        justify-content: center !important;
+    }
+}
+
+/* input 설정 */
+.custom-input-size {
+    height: 2.5rem !important;
+    margin: 0px !important;
+
+    .sapMInputBaseContentWrapper {
+        height: 2.5rem !important;
+        align-items: center !important;
+        border-radius: 2rem !important;
+        border: none !important;
+        padding-right: 5px !important;
+
+        .sapMInputBaseIconContainer {
+            align-content: center !important;
+        }
+    }
+
+    .sapMInputBaseContentWrapper::before {
+        border-radius: 2rem !important;
+    }
+
+    .sapMInput {
+        height: 2.5rem !important;
+        align-items: center !important;
+    }
+
+    .sapMInputBaseInner {
+        font-size: 1rem !important;
+        padding-left: 1rem !important;
+    }
+
+    .sapMInputBaseInner::placeholder {
+        font-size: auto !important;
+        color: gray !important;
+    }
+}
+
+/* 패딩 설정 */
+.custom-noPadding {
+    padding: 0 !important;
+}
+
+.custom-default-padding {
+    padding: 0 0.5rem !important;
+}
+
+.custom-no-padding {
+    padding: 0 !important;
+}
+
+.custom-padding-noBottom {
+    padding-top: 1rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+}
+
+/* 배경 설정 */
+.custom-default-background {
+    background-color: #f5f6f7 !important;
+}
+
+/* box shadow 설정 */
+.custom-no-box-shadow {
+    box-shadow: none !important;
+}
+
+/* 배경색 설정 */
+.custom-background-transparent {
+    background-color: transparent !important;
+}
+
+.custom-background-white {
+    background-color: white !important;
+}
+
+/* 조직팝업 search */
+.custom-searchField {
+    height: 2.5rem !important;
+
+    >.sapMSFF {
+        height: 2.5rem !important;
+        border-radius: 2rem !important;
+        border: 1px solid #e0e0e0 !important;
+        align-items: center !important;
+        padding-right: 5px !important;
+        background: none !important;
+
+        .sapMSFI {
+            height: 2.5rem !important;
+            font-size: 1rem !important;
+        }
+
+        .sapMSFB {
+            /* 내부의 검색, 취소 버튼 */
+            height: 2.5rem !important;
+            align-content: center !important;
+        }
+    }
+
+    >.sapMSFF::before {
+        border: none !important;
+    }
+}
+
+/* Dialog Toolbar 밑줄 설정 */
+.custom-dialog-toolbar {
+    border-bottom: 1px solid #212121 !important;
+}
+
+/* 보더 설정 */
+.custom-border-radius {
+    border-radius: 1.25rem !important;
+}
+
+.custom-border-radius-top {
+    border-radius: 1.25rem 1.25rem 0 0;
+}
+
+.custom-border-radius-bottom {
+    border-radius: 0 0 1.25rem 1.25rem !important;
+}
+
+/* formattedText 설정 */
+.custom-formattedText-background {
+    background-color: none !important;
+}
+/* select 형식 */
+.custom-select {
+    border: var(--sapField_BorderWidth) var(--sapField_BorderStyle) var(--sapField_BorderColor);
+    background: none;
+}
+/* ==================== 챗봇 페이지 ==================== */
+
+/*PL AI 페이지 설정*/
+.custom-ai-page {
+    .sapFDynamicPageActualFooterControl.sapMIBar {
+        height: 3.5rem !important;
+        margin-left: 0;
+        margin-right: 1rem;
+        padding-bottom: 0.3rem;
+        padding-right: 1rem;
+        box-shadow: inset 0 0.0625rem #f5f5f5;
+    }
+    .sapFDynamicPageContentFitContainer {
+        padding-left:0 !important;
+    }
+}
+/*pl 메모 페이지 설정*/
+.custom-memo-page {
+    .sapFDynamicPageContentFitContainer {
+        padding-right:0 !important;
+        padding-left:0 !important;
+    }
+}
+
+/* 날짜 표시 */
+.custom-ai-date-label {
+    background-color: #f5f5f5;
+    color: black !important;
+    padding: 0.2rem 1rem;
+    border-radius: 1rem;
+    font-size: 0.9rem;
+    display: inline;
+    margin-bottom: 1rem;
+
+    .sapTntInfoLabelInner {
+        color: black !important;
+        font-size: 0.9rem;
+        font-weight: 300;
+    }
+}
+
+/* 챗봇대화 이미지 설정 */
+.custom-ai-image {
+    width: 3rem;
+    height: 3rem;
+    margin: 1rem 0 0 0;
+}
+
+/*버튼 설정*/
+.custom-ai-button-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding: 0.4rem;
+
+    .sapMBtn {
+        height: 2.25rem !important;
+        font-size: 0.9rem;
+        border-radius: 1.5rem;
+        border: 1px solid #ccc;
+        color: #333;
+        background-color: #ffffff;
+        padding-left: 1rem;
+        padding-right: 1rem;
+
+        &:hover {
+            background-color: #f5f5f5 !important;
+        }
+
+        .sapMBtnInner {
+            border: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            padding-left: 1.2rem;
+            padding-right: 1.2rem;
+        }
+    }
+}
+
+.custom-ai-simpleform {
+    .sapMIBar {
+        height: 50px !important;
+    }
+}
+
+
+
+/* 챗봇 타이틀 */
+.custom-ai-title {
+    font-size: 1.563rem;
+    font-weight: 700;
+}
+
+.custom-ai-section-title {
+    align-items: center;
+    gap: 0.125rem;
+
+    .sapHBox {
+        height: 1.375rem;
+        align-items: center;
+    }
+
+    .sapMText {
+        line-height: 1.3;
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+}
+
+.custom-ai-section-margin-s {
+    margin-bottom: 0.313rem;
+}
+
+.custom-ai-section-margin-m {
+    margin-bottom: 0.625rem;
+}
+
+.custom-ai-section-margin-l {
+    margin-bottom: 1.563rem;
+}
+
+/* 타일 컨테이너 */
+.custom-ai-tile-container {
+    padding-top: 0.2rem;
+
+    .sapUiRespGrid {
+        padding: 0;
+    }
+
+    .sapMFlexBox {
+        gap: 0.5rem;
+    }
+
+    .sapMGT {
+        width: 100%;
+        height: 5.938rem;
+        background-color: #f7f9fb;
+        border-color: transparent;
+        border-width: 2px;
+        box-shadow: none;
+
+        .sapMGTHdrContent {
+            height: 2.5rem;
+            padding-top: 0.875rem;
+            padding-left: 0.875rem;
+            padding-right: 0.875rem;
+
+            .sapMText {
+                font-size: 1rem;
+                font-weight: 600;
+            }
+        }
+
+        .sapMGTContent {
+            height: 2.813rem;
+
+            .sapMTileCnt {
+                .sapMTileCntContent {
+                    padding-left: 0.875rem;
+                    padding-right: 0.875rem;
+
+                    .sapTntInfoLabel {
+                        background-color: #fff;
+                        border-radius: 0.813rem;
+
+                        .sapTntInfoLabelInner {
+                            font-size: 0.75rem;
+                            color: #6b7684;
+                        }
+                    }
+                }
+
+                &.sapMFrameTypeAuto {
+                    min-width: auto;
+                }
+            }
+        }
+
+        &:hover,
+        &.tileActive {
+            &:not(.sapMGTStateDisabled) {
+                &.tile-blue {
+                    border-color: #4788ed;
+
+                    .sapTntInfoLabel {
+                        background-color: #d8f1ff !important;
+
+                        .sapTntInfoLabelInner {
+                            color: #2589f4 !important;
+                        }
+                    }
+                }
+
+                &.tile-navy {
+                    border-color: #1e3a8a;
+
+                    .sapTntInfoLabel {
+                        background-color: #1e40af !important;
+                    }
+
+                    .sapTntInfoLabelInner {
+                        color: #bfdbfe !important;
+                    }
+                }
+
+                &.tile-green {
+                    border-color: #15d072;
+
+                    .sapTntInfoLabel {
+                        background-color: #d4ffea !important;
+
+                        .sapTntInfoLabelInner {
+                            color: #13b463 !important;
+                        }
+                    }
+                }
+
+                &.tile-red {
+                    border-color: #ff5656;
+
+                    .sapTntInfoLabel {
+                        background-color: #ffd4d4 !important;
+
+                        .sapTntInfoLabelInner {
+                            color: #ff5656 !important;
+                        }
+                    }
+                }
+
+                &.tile-pink {
+                    border-color: #ff83bc;
+
+                    .sapTntInfoLabel {
+                        background-color: #ffe5f8 !important;
+
+                        .sapTntInfoLabelInner {
+                            color: #ff77a5 !important;
+                        }
+                    }
+                }
+
+                &.tile-yellow {
+                    border-color: #feba01;
+
+                    .sapTntInfoLabel {
+                        background-color: #fff3dd !important;
+
+                        .sapTntInfoLabelInner {
+                            color: #feba01 !important;
+                        }
+                    }
+                }
+
+                &.tile-purple {
+                    border-color: #9133b7;
+                }
+
+                background-color: #fff !important;
+                box-shadow: none !important;
+            }
+        }
+
+        &.sapMGTStateDisabled {
+            cursor: not-allowed !important;
+            opacity: 0.5 !important;
+        }
+    }
+}
+
+.custom-ai-tile-carousel {
+    background-color: #fff;
+
+    .sapMCrslInner {
+        background-color: #fff
+    }
+
+    .sapMCrslItem {
+        visibility: visible;
+    }
+}
+
+.custom-ai-carousel-container {
+    background-color: #fff;
+
+    .sapMCrslInner {
+        background-color: #fff;
+
+        .sapMCrslItem {
+            width: 70% !important;
+            visibility: visible;
+            /* .sapMScrollCont {
+                border: 1px solid;
+                padding: 0;
+                height: 250px;
+                border: 1px solid black;
+            } */
+        }
+    }
+
+    .sapMCrslControlsNoArrows {
+        background-color: transparent;
+        border-color: transparent;
+    }
+
+    .sapMCrslBulleted {
+        >span {
+            width: .5rem;
+            height: .5rem;
+        }
+
+        >span.sapMCrslActive {
+            width: 20px !important;
+            border-radius: 5px;
+        }
+
+    }
+
+    .sapMBtn {
+        height: 50px;
+
+        .sapMBtnInner {
+            align-items: center;
+            border-radius: 10px;
+            height: 50px;
+            background-color: #f0f3f6;
+            justify-content: space-between;
+
+            .sapMBtnContent {
+                text-align: start;
+                white-space: pre-wrap;
+            }
+        }
+    }
+
+    .sapTntInfoLabel {
+        background-color: #d8f1ff;
+        border-radius: 0.813rem;
+
+        .sapTntInfoLabelInner {
+            font-size: 0.75rem;
+            color: #2589f4;
+        }
+    }
+}
+
+/*=============== AI 어시스턴트 =======================*/
+.chat-main-container {
+    .chat-header {
+        justify-content: space-between;
+        padding: 0.5rem 0;
+
+        .chat-header-content {
+            gap: 0.25rem;
+
+            .sapMTitle {
+                font-size: 1.25rem;
+                font-weight: 700;
+            }
+
+            .sapUiIcon {
+                background: radial-gradient(#dc0b2b, #f4801b);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent !important;
+            }
+        }
+
+        .chat-header-action {
+            gap: 1rem;
+            align-items: center;
+
+            .sapMBtn {
+
+                &.chat-lead-button {
+                    width: 5rem;
+                    height: 2.125rem;
+                    border-radius: 0.5rem;
+
+                    .sapMBtnInner {
+                        align-items: center;
+                        padding: 0.125rem;
+                        height: 30px;
+                        border-radius: 0.5rem;
+
+                        .sapUiIcon {
+                            background: radial-gradient(#dc0b2b, #f4801b);
+                            -webkit-background-clip: text;
+                            background-clip: text;
+                            color: transparent !important;
+                        }
+                    }
+                }
+
+                &.chat-close-button {
+                    .sapMBtnInner {
+                        border: none;
+                    }
+
+                    .sapUiIcon {
+                        &::before {
+                            font-size: 1.25rem;
+                        }
+
+                        color: var(--custom_black1);
+                    }
+                }
+            }
+        }
+
+    }
+
+    .chat-messages-container {
+        scrollbar-width: none;
+
+        .chat-messages-wrapper {
+            .chat-message-list {
+                .chat-message-item {
+                    .user-message-row {
+                        padding-top: 1.25rem;
+
+                        &::after {
+                            content: "";
+                            width: 100%;
+                            border-bottom: 1px solid #e0e0e0;
+                            position: absolute;
+                            top: 0;
+                        }
+
+                        .user-message-bubble {
+                            .user-message-text {
+                                font-size: 0.938rem;
+                                font-weight: 700;
+                                line-height: 1.8;
+                            }
+                        }
+                    }
+
+                    .ai-message-row {
+                        padding-top: 1.25rem;
+
+                        .ai-message-wrapper {
+                            width: 100%;
+
+                            .ai-avatar-container {
+                                .ai-avatar-icon {}
+                            }
+
+                            .ai-message-content {
+                                width: 100%;
+                                gap: 0.938rem;
+                                padding-bottom: 1.25rem;
+
+                                .ai-agent-badge-container {
+                                    >.sapMHBox {
+                                        gap: 0.313rem;
+                                    }
+
+                                    .ai-agent-badge-icon {}
+
+                                    .ai-agent-badge-text {
+                                        font-weight: 500;
+                                    }
+                                }
+
+                                .ai-message-bubble {
+
+                                    .ai-message-text {}
+
+                                    .ai-navigation-section {
+                                        .navigation-no-menu {
+                                            .navigation-text {}
+
+                                            .navigation-message {}
+
+                                            .navigation-button-main {
+                                                .sapMBtnInner {
+                                                    border-radius: 0.313rem;
+                                                    background-color: var(--custom_black1);
+                                                }
+
+                                                .sapMBtnContent {
+                                                    color: #fff;
+                                                }
+                                            }
+                                        }
+
+                                        .navigation-multiple-menus {
+                                            .navigation-title {
+                                                font-size: 0.875rem;
+                                                font-weight: 500;
+
+                                            }
+
+                                            .navigation-message {}
+
+                                            .navigation-buttons-container {
+                                                .navigation-menu-list {
+                                                    .navigation-menu-item {
+                                                        margin-top: 0.625rem;
+
+                                                        .navigation-button-menu {
+                                                            .sapMBtnInner {
+                                                                border-radius: 0.313rem;
+                                                            }
+
+                                                            .sapMBtnContent {
+                                                                color: #2c3746;
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    .ai-report-section {
+                                        .no-report {
+                                            .report-text {}
+
+                                            .report-message {}
+
+                                            .report-button-main {
+                                                .sapMBtnInner {
+                                                    border-radius: 0.313rem;
+                                                    background-color: var(--custom_black1);
+                                                }
+
+                                                .sapMBtnContent {
+                                                    color: #fff;
+                                                }
+                                            }
+                                        }
+
+                                        .multiple-reports {
+                                            .report-title {
+                                                font-size: 0.875rem;
+                                                font-weight: 500;
+                                            }
+
+                                            .report-message {}
+
+                                            .report-buttons-container {
+                                                .report-list {
+                                                    .report-item {
+                                                        margin-top: 0.625rem;
+
+                                                        .report-button {
+                                                            .sapMBtnInner {
+                                                                border-radius: 0.313rem;
+                                                            }
+
+                                                            .sapMBtnContent {
+                                                                color: #2c3746;
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    .ai-data-table {
+                                        .table-header {}
+
+                                        .table-row {
+                                            .table-cell {}
+
+                                            .table-number {}
+                                        }
+                                    }
+
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            .ai-message-row {
+                padding-top: 1.25rem;
+
+                .ai-message-wrapper {
+                    .ai-avatar-container {
+                        .ai-avatar-icon {}
+
+                        .loading-avatar {}
+                    }
+
+                    .ai-message-content {
+                        .ai-message-bubble {}
+
+                        .loading-bubble {
+                            .loading-content {
+                                .loading-spinner {
+                                    width: 1.25rem;
+                                    margin-right: 8px;
+
+                                    .sapUiBlockLayer {
+                                        width: 1.25rem;
+                                    }
+
+                                    .sapUiLocalBusyIndicatorAnimation {
+                                        width: 18px;
+                                        height: 18px;
+                                        display: block;
+                                        box-sizing: border-box;
+                                        position: relative;
+                                        background-color: #d9d9d9;
+                                        border-radius: 50%;
+                                        left: 0;
+                                        top: 4px;
+                                        animation: rotation 1s linear infinite;
+
+                                        &::after {
+                                            content: url(../resource/icon/ai_icon13.png);
+                                            position: absolute;
+                                            left: -3px;
+                                            width: 18px;
+                                            height: 18px;
+                                            bottom: 2px;
+                                        }
+
+                                        >div {
+                                            display: none;
+                                        }
+                                    }
+                                }
+
+                                .loading-text {
+                                    font-size: 0.75rem;
+                                    line-height: 1.8;
+                                    color: #999;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: #aaa;
+        }
+
+        .sapMText {
+            line-height: 1.8;
+        }
+    }
+}
+
+@keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* 전체적인 AI 텍스트 관련 css  */
+/* 텍스트 타입 */
+.text_type01 {
+    font-size: 0.875rem;
+    line-height: 200%;
+    color: #333;
+    font-weight: 500;
+    word-break: keep-all;
+}
+
+.text_type02 {
+    font-size: 0.875rem;
+    line-height: 200%;
+    color: #333;
+    font-weight: 400;
+    word-break: keep-all;
+}
+
+.text_type03 {
+    font-size: 0.8125rem;
+    line-height: 200%;
+    color: #333;
+    font-weight: 500;
+    word-break: keep-all;
+}
+
+.text_type04 {
+    font-size: 0.8125rem;
+    line-height: 200%;
+    color: #333;
+    font-weight: 400;
+    word-break: keep-all;
+}
+
+/* 리스트 타입 */
+.list_type {
+    margin-bottom: 1rem;
+}
+
+.list_type dt {
+    font-size: 0.875rem;
+    line-height: 200%;
+    color: #333;
+    font-weight: 500;
+    word-break: keep-all;
+    margin-bottom: 0.625rem;
+}
+
+.list_type dd {
+    font-size: 0.875rem;
+    line-height: 200%;
+    color: #333;
+    font-weight: 400;
+    word-break: keep-all;
+    position: relative;
+    padding-left: 0.625rem;
+    margin-left: 1rem;
+}
+
+.list_type dd::before {
+    position: absolute;
+    left: 0;
+    top: 0.75rem;
+    background-color: #444;
+    width: 0.1875rem;
+    height: 0.1875rem;
+    border-radius: 50%;
+    content: '';
+}
+
+/* Board Area */
+.bg_area {
+    background-color: #f0f3f6;
+    padding: 1.5rem 1.5rem 0.5rem;
+    border-radius: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.bg_area dl {
+    margin-top: 0;
+}
+
+/* 추가 AI 텍스트 */
+.text_add span {
+    font-size: 0.875rem;
+    line-height: 200%;
+    color: #333;
+    font-weight: 500;
+    word-break: keep-all;
+    padding-left: 1.5rem;
+    position: relative;
+    margin-bottom: 0.625rem;
+    display: inline-block;
+}
+
+.text_add span::before {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.25rem;
+    height: 1.25rem;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 1.125rem;
+    content: '';
+}
+
+.text_add.icon01 span::before {
+    background-image: url(../../../main/resource/icon/ai_icon10.png);
+    background-size: 0.85rem;
+}
+
+/*질의형*/
+.text_add.icon02 span::before {
+    background-image: url(../../../main/resource/icon/ai_icon02.png);
+}
+
+/*즉답형*/
+.text_add.icon03 span::before {
+    background-image: url(../../../main/resource/icon/ai_icon03.png);
+}
+
+/*시각화형*/
+.text_add.icon04 span::before {
+    background-image: url(../../../main/resource/icon/ai_icon04.png);
+}
+
+/*네비게이터형*/
+.text_add.icon05 span::before {
+    background-image: url(../../../main/resource/icon/ai_icon05.png);
+    background-size: 0.9rem;
+}
+
+/*현황분석형*/
+.text_add.icon06 span::before {
+    background-image: url(../../../main/resource/icon/ai_icon06.png);
+}
+
+/*사용안내형*/
+.text_add.icon07 span::before {
+    background-image: url(../../../main/resource/icon/ai_icon11.png);
+}
+
+/*보고서형*/
+
+/* report 이미지 */
+.report_img {
+    width: 100%;
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+.report_img img {
+    width: 100%;
+}
+
+
+/* 경영현황리포트 */
+.ai_report a {
+    cursor: pointer;
+}
+
+.ai_report .report_img {
+    height: 100%;
+}
+
+
+/* ai전문가 */
+.ai_assistant a {
+    cursor: pointer;
+}
+
+.ai_assistant .report_img {
+    max-height: 9rem;
+}
+
+.chat-close-button {
+    .sapMBtnInner {
+        border: none;
+    }
+
+    .sapUiIcon {
+        &::before {
+            font-size: 1.25rem;
+        }
+
+        color: var(--custom_black1);
+    }
+}
+
+/* 챗봇 대화 입력창 */
+.custom-ai-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 4rem;
+
+    .custom-ai-searchField {
+        height: 2.5rem !important;
+
+        >.sapMSFF {
+            background: #f0f0f0 !important;
+            height: 2.5rem !important;
+            border-radius: 2rem !important;
+            align-items: center !important;
+            padding-right: 5px !important;
+
+            .sapMSFI {
+                display: flex;
+                align-items: center;
+                height: 2.5rem !important;
+                font-size: 1rem !important;
+            }
+
+            &::before {
+                border: none !important;
+            }
+        }
+
+        .sapMSFB {
+            &:hover {
+                border: none !important;
+                background: transparent !important;
+                box-shadow: none !important;
+            }
+
+            &::after {
+                content: url('../resource/icon/ai_icon14.png');
+                font-family: 'SAP-icons';
+                font-size: 1.25rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 100%;
+                color: gray;
+            }
+
+            >.sapUiIcon {
+                display: none !important;
+            }
+        }
+
+        .sapMSFR {
+            display: none !important;
+        }
+    }
+}
+
+/* 관리자 페이지 */
+/* 버튼 */
+.custom-mg-btn {
+    .sapMBtnInner {
+        background-color: #fff !important;
+        &.sapMBtnAccept {
+            border-color: #0064D9 !important;
+            color: #0064D9 !important;
+            height: 2.5rem !important;
+            align-items: center !important;
+
+            >.sapMBtnIcon {
+                color: #0064D9 !important;
+            }
+        }
+
+        &.sapMBtnDefault {
+            
+            color: #212121 !important;
+            border-color: var(--custom_black6) !important;
+            height: 2.5rem !important;
+            align-items: center !important;
+
+            >.sapMBtnIcon {
+                color: #212121 !important;
+            }
+        }
+    }
+
+    &:hover {
+        .sapMBtnInner .sapMBtnContent {
+            >* {
+                color: inherit !important;
+            }
+        }
+
+        >.sapMBtnIcon {
+            color: inherit !important;
+        }
+
+        .sapMBtnDefault {
+            border-color: var(--custom_black6) !important;
+        }
+
+        .sapMBtnAccept {
+            border-color: #0064D9 !important;
+        }
+    }
+}
+
+.custom-mg-small-btn {
+     display: flex;
+     align-items: center;
+    .sapMBtnInner {
+       
+        height: 2rem !important;
+        background-color: #fff !important;
+        align-items: center !important;
+        font-size: 0.813rem;
+
+        .sapMBtnIcon {
+            font-size: inherit;
+        }
+
+        &.sapMBtnAccept {
+        
+            color: #0064D9 !important;
+            border-color: #0064D9 !important;
+
+            >.sapMBtnIcon {
+                color: #0064D9 !important;
+            }
+        }
+
+        &.sapMBtnDefault {
+            color: #212121 !important;
+            border-color: var(--custom_black6) !important;
+
+            >.sapMBtnIcon {
+                color: #212121 !important;
+            }
+        }
+    }
+
+    &:hover {
+        .sapMBtnInner .sapMBtnContent {
+            >* {
+                color: inherit !important;
+            }
+
+            >.sapMBtnIcon {
+                color: inherit !important;
+            }
+        }
+
+        .sapMBtnDefault {
+            border-color: var(--custom_black6) !important;
+        }
+
+        .sapMBtnAccept {
+            border-color: #0064D9 !important;
+        }
+    }
+}
+
+/* 생성/디테일 상단 헤더 */
+.custom-toolbar {
+    height: 70px !important;
+}
+
+/* SimpleForm 내부 Content 높이 100%로 설정 */
+.custom-simpleForm {
+    height: 100% !important;
+
+    >* {
+        height: 100% !important;
+
+        >* {
+            height: 100% !important;
+
+            >* {
+                height: 100% !important;
+            }
+        }
+    }
+   
+    .custom-inquiry-simpleForm-text{
+            color : #3182F6;
+    }
+    .custom-inquiry-simpleForm-status-wait{
+        border: 1px solid #dddddd;
+        border-radius: 5px;
+        width: 75px;
+        height: 25px;
+        color: #AAAAAA;
+    }
+     .custom-inquiry-simpleForm-status-com{
+        border: 1px solid #2d99ff;
+        border-radius: 5px;
+        width: 75px;
+        height: 25px;
+        color: #3182f6;
+    }
+    .custom-inquiry-simpleForm-btn{
+        width: 120px;
+        height: 40px !important;
+        background: #EBF7FF;
+        border-radius: 5px !important;
+        margin-top: 5px;
+       
+        .sapMBtnContent{
+            color :  #2970f0 !important;
+            font-weight: bold !important;
+        }
+        .sapUiFupGroup{
+            text-align: center !important;
+            width: 120px !important;
+            height: 40px;
+            justify-content: center;
+            display: flex;
+            align-items: center;
+        }
+        .sapMBtn:hover>.sapMBtnHoverable{
+            color :  #2970f0 !important;
+            background: #EBF7FF !important;
+        }
+       .sapUiFup .sapMBtnTransparent:hover.sapMBtnHoverable{
+            color :  #2970f0 !important;
+            background: #EBF7FF !important;
+       }
+       .sapMBtn:hover>.sapMBtnTransparent.sapMBtnHoverable:not(.sapMBtnActive):not(.sapMToggleBtnPressed) bdi{
+            color :  #2970f0 !important;
+       }
+    }
+    .custom-inquiry-simpleForm-label{
+        .sapMLabelColonAndRequired::after{
+            content : '●';
+            color :#2970F0 !important;
+            font-size: 5px !important;
+            height: 10px !important;
+            display: inline-block !important;
+        }
+    }
+    .cutsom-inquiry-simpleForm-radio{
+        .sapMRb[aria-checked="false"]{
+             .sapMRb .sapMRbHasLabel{
+                .sapMRbBInn{
+                            fill: #e5e8eb;
+                    }
+             }
+        }
+
+        .sapMRb[aria-checked="true"]{
+            .sapMRbBOut{fill: #2970F0;}
+        }
+
+        .sapMRb[aria-checked="true"]:not(.sapMRbErr):not(.sapMRbWarn):not(.sapMRbInfo):not(.sapMRbSucc):not(.sapMRbDis) .sapMRbHoverable:hover .sapMRbBOut {
+            fill: #2970F0;
+        }
+         .sapMRb[aria-checked="false"]:not(.sapMRbErr):not(.sapMRbWarn):not(.sapMRbInfo):not(.sapMRbSucc):not(.sapMRbDis) .sapMRbHoverable:hover .sapMRbBOut {
+            fill: #fff;
+        }
+
+        .sapMRb .sapMRbHasLabel{
+             .sapMRbBInn{
+                         fill: #e5e8eb;
+                }
+        }
+        .sapMRbSel .sapMRbBInn{
+            fill: #fff;
+            
+        }
+    }
+}
+
+/* 헤더 타이틀 */
+.custom-mg-title {
+    font-weight: bold !important;
+    font-size: 20px !important;
+}
+
+/* 테이블 */
+.custom-mg-uiTable {
+    .sapUiTableColHdrCnt {
+        background-color: #f5f5f5;
+
+        .sapUiTableVSbHeader {
+            background-color: inherit;
+            border: none !important;
+        }
+
+        .sapUiTableHeaderRow {
+            background-color: inherit;
+
+            .sapUiTableCell {
+                &.sapUiTableHeaderCell {
+                    .sapMLabel {
+                        font-weight: 700;
+                    }
+
+                    &.sapUiTableCellLast {
+                        border-right: none
+                    }
+                }
+            }
+        }
+    }
+
+    .mergedCell {
+        display: none !important;
+    }
+
+    .sapUiTableCell:has(.sapMText.mergedContainer),
+    .sapUiTableCell:has(.sapTntInfoLabel.mergedContainer) {
+        border-bottom-color: transparent;
+    }
+    .sapUiTableCell:has(.sapMText.mergedInRow),
+    .sapUiTableCell:has(.sapTntInfoLabel.mergedInRow) {
+        border-right-color: transparent;
+    }
+
+    &:not(.rowSelect) {
+        .sapUiTableRowSel {
+
+            &.sapUiTableRowHvr {
+                background-color: #e9eff4;
+    
+                .sapUiTableRowSelectionCell::after {
+                    background-color: transparent;
+                    box-shadow: none;
+                }
+            }
+    
+            .sapUiTableRowSelectionCell::after {
+                border: none;
+                content: '\e03f';
+                color: #dc082b;
+                font-size: 1rem;
+            }
+        }
+    }
+
+    .sapUiTableSelAllVisible:not(.sapUiTableSelAll) {
+        &:hover {
+            background-color: #e9eff4;
+
+            .sapUiTableSelectAllCheckBox::after {
+                background-color: transparent;
+                box-shadow: none;
+            }
+        }
+
+        .sapUiTableSelectAllCheckBox::after {
+            border: none;
+            content: '\e03f';
+            color: #dc082b;
+            font-size: 1rem;
+        }
+    }
+    .sapMLnk:focus {
+        color: black !important;
+        text-decoration: underline !important;
+    }
+    
+    .sapUiTableRowSelectionHeaderCell {
+        border-right: none;
+    }
+}
+
+.custom-table-selector-single {
+    .sapUiTableRowSelectionCell::after {
+        display: block;
+    }
+}
+
+.custom-mg-table-header {
+    .sapUiTableColHdrCnt {
+        background-color: var(--custom_black8);
+
+        .sapUiTableVSbHeader {
+            border-left: none;
+            background-color: inherit;
+        }
+
+        .sapUiTableRowSelectionHeaderCell {
+            border-right: none;
+        }
+
+        .sapUiTableHeaderRow {
+            background-color: inherit;
+
+            .sapUiTableCell {
+                &.sapUiTableHeaderCell:has([data-line="true"]) {
+                    border-right: none
+                }
+
+                &.sapUiTableHeaderDataCell {
+                    .sapMLabel {
+                        font-size: 15px;
+                        font-weight: bold;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* 인디케이터 바 한줄로 */
+.custom-indicator-bar-one-line {
+    width: 100%;
+
+    .sapMPIText {
+        top: -0.3rem !important;
+        left: 21rem !important;
+    }
+}
+
+/* 테이블 라인 삭제 */
+.custom-mg-uiTable-noline {
+    .sapUiTableRow {
+        >.sapUiTableCell {
+            /* 선택한 행의 위아래 테두리 설정 */
+            border-left: none;
+            border-right: none;
+        }
+    }
+
+    .sapUiTableRowActionHeaderCell {
+        border-left: none;
+        border-right: none;
+    }
+
+    .sapUiTableCCnt {
+        /* 테이블 최하단 밑줄 제거 */
+        border-bottom: none !important;
+    }
+}
+
+/* 목록 기준점 */
+.custom-mg-tx {
+    &.sapMText {
+        font-weight: 500 !important;
+
+        &:before {
+            content: "■" !important;
+            color: #999999 !important;
+            margin: 12px !important;
+            font-size: 7px !important;
+            line-height: 1px !important;
+            position: relative !important;
+            bottom: 3px !important;
+        }
+    }
+}
+
+/* required 추가 */
+.custom-mg-tx-required {
+    &.sapMText {
+        font-weight: 500 !important;
+
+        &:before {
+            content: "■" !important;
+            color: #999999 !important;
+            margin: 12px !important;
+            font-size: 7px !important;
+            line-height: 1px !important;
+            position: relative !important;
+            bottom: 3px !important;
+        }
+
+        &:after {
+            content: '*';
+            color: var(--sapField_RequiredColor);
+            font-family: var(--sapFontFamily);
+            font-size: var(--sapFontLargeSize);
+            font-weight: bold;
+            vertical-align: middle;
+            line-height: 0;
+            margin-left: 0.125rem;
+        }
+    }
+}
+
+/*Select 커스텀*/
+.custom-select-box {
+    height: 2.3rem;
+
+    >.sapMFlexItem:last-child {
+        width: min(100%, 12.5rem);
+    }
+
+    .sapMSlt {
+        width: 100% !important;
+        box-shadow: none !important;
+        border: 1px solid #dddddd !important;
+        height: 2rem !important;
+        background-image: none !important;
+        font-weight: 600;
+
+        .sapMSltArrow {
+            line-height: 2rem !important;
+        }
+    }
+}
+
+/* 카드 커스텀 속성 */
+.custom-vbox-item-multi {
+    .sapMFlexBoxWrapNoWrap {
+        border-left: solid 0.1px
+    }
+
+    .sapSuiteRMCVerticalAlignmentContainer.sapSuiteRMCAlignLeft {
+        justify-content: center !important;
+    }
+}
+
+.custom-vbox-chart {
+    border: solid 0.1px;
+    padding: none !important;
+    background-image: repeating-linear-gradient(to bottom,
+            #000,
+            #000 1px,
+            transparent 1px,
+            transparent 4rem);
+}
+
+.custom-donught-up-card {
+    height: 475px !important;
+
+    .sapFCardContent {
+        padding: 0 !important;
+    }
+
+}
+
+.custom-dashboard-top-card {
+    height: 170px !important;
+
+    .sapFCardContent {
+        align-items: center;
+        padding: 0 1.5rem !important;
+    }
+}
+
+.custom-donught-left-card {
+    height: 230px !important;
+
+    .sapFCardContent {
+        padding: 0 !important;
+    }
+}
+
+.custom-donught-title {
+    text-align: center;
+    justify-content: center;
+    position: absolute;
+}
+
+.custom-donught-title2 {
+    text-align: center;
+    justify-content: center;
+    position: absolute;
+}
+
+.custom-repeat-card {
+    .sapMFlexItemAlignAuto {
+        margin-bottom: 0.5rem;
+    }
+}
+
+.custom-manifest-card {
+    border-radius: 0.25rem !important;
+    height: 220px;
+
+    .sapUiFormM:not(.sapUiFormEdit)>.sapUiFormResGrid>div:not(.sapMTB) {
+        padding-bottom: 0.75rem;
+        height: 7rem;
+    }
+
+    .sapFCard .sapFCardContent {
+        padding: 0rem 2rem 0rem 1.0rem !important;
+    }
+
+    .sapUiFormResGrid>div {
+        padding: 0rem 0rem;
+        box-sizing: border-box;
+    }
+
+    .sapFCardHeader {
+        position: relative;
+    }
+
+    .sapFCardHeader::after {
+        content: "";
+        display: block;
+        bottom: 0;
+        border: 1px solid #f4f4f4;
+        width: 80%;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .sapFCardHeaderMainPart::after {
+        border-bottom: none !important;
+
+    }
+
+    &.chart {
+        height: 610px;
+    }
+
+    &.chart-select {
+        height: 610px;
+
+        .sapFCardHeader .sapFCardHeaderMainPart {
+            width: 50%;
+            z-index: 1
+        }
+
+        .sapFCardContent {
+            position: absolute;
+            top: 2rem;
+            right: 1rem;
+        }
+    }
+
+
+
+
+    &.salesAmt {
+        .sapFAvatarIcon {
+            color: #664dfe !important;
+        }
+
+        .sapFAvatar {
+            background-color: rgba(143, 74, 179, 0.1) !important;
+        }
+    }
+
+    &.marginAmt {
+        .sapFAvatarIcon {
+            color: #0eca60 !important;
+        }
+
+        .sapFAvatar {
+            background-color: rgba(22, 171, 155, 0.1);
+        }
+    }
+
+    &.marginRate {
+        .sapFAvatarIcon {
+            color: #f04d1d !important;
+        }
+
+        .sapFAvatar {
+            background-color: #FFF4e9;
+        }
+    }
+
+    &.orderAmt {
+        .sapFAvatarIcon {
+            color: #00c4ef !important;
+        }
+
+        .sapFAvatar {
+            background-color: rgba(0, 196, 239, 0.1);
+        }
+    }
+
+}
+
+.custom-title-card-color {
+    &.salesAmt {
+        color: #664dfe !important;
+    }
+
+    &.marginAmt {
+        color: #0eca60 !important;
+    }
+
+    &.marginRate {
+        color: #f04d1d !important;
+    }
+
+    &.orderAmt {
+        color: #00c4ef !important;
+    }
+
+}
+
+.custom-pipeline-icon {
+    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 0.5rem;
+
+    &.totalTake {
+        background-color: rgba(0, 196, 239, 0.1) !important;
+    }
+
+    &.totalSale {
+        background-color: rgba(102, 77, 254, 0.1) !important;
+    }
+
+    &.totalChance {
+        background-color: rgba(240, 104, 26, 0.1) !important;
+    }
+
+}
+
+.custom-table-extension-box-add {
+    background-color: #DDD;
+    justify-content: center;
+    font-weight: 700;
+    border-radius: 10px;
+}
+
+.custom-manifest-card-inner {
+    margin-top: 1.5rem;
+
+    .sapMTitleStyleAuto {
+        font-weight: bold;
+    }
+
+    .sapMText {
+        font-weight: 500;
+        color: #999;
+    }
+
+    .sapMPIBar {
+        border: none
+    }
+
+    /* .sapMPI.sapMPIDisplayOnly {
+        height: 3rem; 
+    } */
+
+    &.salesAmt {
+        .sapMPIDisplayOnly:not(.sapMPIBarDisabled) .sapMPIBarNeutral {
+            height: 8px;
+            margin: 0;
+            background-color: #664dfe;
+        }
+
+        .sapMPIDisplayOnly:not(.sapMPIBarDisabled) .sapMPIBarNeutral+.sapMPIBarRemaining::after,
+        .sapMPIBarNeutral+.sapMPIBarRemaining::after,
+        .sapMPIDisplayOnly:not(.sapMPIBarDisabled) .sapMPIBarNeutral+.sapMPIBarRemaining::before,
+        .sapMPIBarNeutral+.sapMPIBarRemaining::before {
+            background: #664dfe;
+        }
+
+        .sapMPIBarRemaining::after,
+        .sapMPIBarRemaining::before {
+            background: #f4f4f4 !important;
+        }
+
+        .sapMPI .sapMPIBarRemaining {
+            height: 8px;
+            background: #f4f4f4 !important;
+        }
+    }
+
+    &.marginAmt {
+        .sapMPIDisplayOnly:not(.sapMPIBarDisabled) .sapMPIBarNeutral {
+            height: 8px;
+            margin: 0;
+            background-color: #0eca60;
+        }
+
+        .sapMPIDisplayOnly:not(.sapMPIBarDisabled) .sapMPIBarNeutral+.sapMPIBarRemaining::after,
+        .sapMPIBarNeutral+.sapMPIBarRemaining::after,
+        .sapMPIDisplayOnly:not(.sapMPIBarDisabled) .sapMPIBarNeutral+.sapMPIBarRemaining::before,
+        .sapMPIBarNeutral+.sapMPIBarRemaining::before {
+            background: #0eca60;
+        }
+
+        .sapMPIBarRemaining::after,
+        .sapMPIBarRemaining::before {
+            background: #f4f4f4 !important;
+        }
+
+        .sapMPI .sapMPIBarRemaining {
+            height: 8px;
+            background: #f4f4f4 !important;
+        }
+    }
+
+    &.marginRate {
+        .sapMPIDisplayOnly:not(.sapMPIBarDisabled) .sapMPIBarNeutral {
+            height: 8px;
+            margin: 0;
+            background-color: #f04d1d;
+        }
+
+        .sapMPIDisplayOnly:not(.sapMPIBarDisabled) .sapMPIBarNeutral+.sapMPIBarRemaining::after,
+        .sapMPIBarNeutral+.sapMPIBarRemaining::after,
+        .sapMPIDisplayOnly:not(.sapMPIBarDisabled) .sapMPIBarNeutral+.sapMPIBarRemaining::before,
+        .sapMPIBarNeutral+.sapMPIBarRemaining::before {
+            background: #f04d1d;
+        }
+
+        .sapMPIBarRemaining::after,
+        .sapMPIBarRemaining::before {
+            background: #f4f4f4 !important;
+        }
+
+        .sapMPI .sapMPIBarRemaining {
+            height: 8px;
+            background: #f4f4f4 !important;
+        }
+    }
+
+    &.orderAmt {
+        .sapMPIDisplayOnly:not(.sapMPIBarDisabled) .sapMPIBarNeutral {
+            height: 8px;
+            margin: 0;
+            background-color: #00c4ef;
+        }
+
+        .sapMPIDisplayOnly:not(.sapMPIBarDisabled) .sapMPIBarNeutral+.sapMPIBarRemaining::after,
+        .sapMPIBarNeutral+.sapMPIBarRemaining::after,
+        .sapMPIDisplayOnly:not(.sapMPIBarDisabled) .sapMPIBarNeutral+.sapMPIBarRemaining::before,
+        .sapMPIBarNeutral+.sapMPIBarRemaining::before {
+            background: #00c4ef;
+        }
+
+        .sapMPIBarRemaining::after,
+        .sapMPIBarRemaining::before {
+            background: #f4f4f4 !important;
+        }
+
+        .sapMPI .sapMPIBarRemaining {
+            height: 8px;
+            background: #f4f4f4 !important;
+        }
+    }
+}
+
+.custom-progress-indicator {
+    .sapMPIValue .sapMPIValueIcon {
+        display: none !important;
+
+    }
+
+    .sapMPIBarRemaining {
+        height: 0.625rem;
+        background: #f1f3f3;
+        border: none;
+    }
+
+    &.blue {
+        .sapMPIBar {
+            background-color: #2d99ff;
+            border-color: #2d99ff;
+            margin: 0rem;
+
+        }
+
+        .sapMPIBarRemaining::after {
+            background-color: transparent;
+
+        }
+
+
+    }
+
+    &.red {
+        .sapMPIBar {
+            background-color: #ff764c;
+            border-color: #ff764c;
+            margin: 0rem;
+
+        }
+
+        .sapMPIBarRemaining::after {
+            background-color: transparent;
+
+        }
+    }
+
+    &.green {
+        .sapMPIBar {
+            background-color: #52d789;
+            border-color: #52d789;
+            margin: 0rem;
+
+        }
+
+        .sapMPIBarRemaining::after {
+            background-color: transparent;
+
+        }
+    }
+
+    &.yellow {
+        .sapMPIBar {
+            background-color: #ffcc00;
+            border-color: #ffcc00;
+            margin: 0rem;
+
+        }
+
+        .sapMPIBarRemaining::after {
+            background-color: transparent;
+
+        }
+    }
+
+    .sapMPIBarPositive::before {
+        display: none !important
+    }
+
+}
+
+.custom-card-vbox {
+    background: none;
+}
+
+.custom-card-box {
+    border: 1px solid #999;
+    border-radius: 0.1rem;
+}
+
+.custom-card-box-padding {
+    padding: 0.35rem
+}
+
+.custom-card-box-one-line {
+    display: block;
+    text-align: start;
+
+    .sapMFlexItem {
+        display: inline;
+    }
+
+    .sapMText {
+        display: inline;
+    }
+}
+
+.custom-card-box-in-box {
+    &.blue {
+        .sapMHBox {
+            background: #13b4fa;
+        }
+
+        .sapMVBox {
+            background: #2798f7;
+            text-align: center;
+        }
+
+        .sapUiIcon::before {
+            color: #13b4fa;
+        }
+    }
+
+    &.red {
+        .sapMHBox {
+            background: #fe5578;
+        }
+
+        .sapMVBox {
+            background: #fd1111;
+            text-align: center;
+        }
+
+        .sapUiIcon::before {
+            color: #fd1111;
+        }
+    }
+
+}
+
+.custom-card-circle-box {
+    &.red {
+        border: 1.5px #c40f29 solid !important;
+        border-radius: 1rem;
+        background: #fff1f3;
+        justify-content: center;
+        height: 30px !important;
+        width: 70px !important;
+        padding : 2px !important;
+        .sapMText {
+            font-weight: 650 !important;
+            color: #c40f29;
+            text-align: center;
+            font-size: 11px !important;
+            line-height: 1.2; /* 줄 간격 조정 */
+            word-break: keep-all; /* 한글 단어 단위로 줄바꿈 */
+        }
+    }
+
+    &.blue {
+        border: 1.5px #2870f0 solid !important;
+        border-radius: 1rem;
+        background: #eff7ff;
+        justify-content: center;
+        height: 30px !important;
+        width: 70px !important;
+        padding : 2px !important;
+        .sapMText {
+            font-weight: 650 !important;
+            color: #2870f0;
+            text-align: center;
+            font-size: 11px !important;
+            line-height: 1.2; /* 줄 간격 조정 */
+            word-break: keep-all; /* 한글 단어 단위로 줄바꿈 */
+        }
+    }
+
+    &.gray {
+        border: 1px #999 solid !important;
+        border-radius: 1rem;
+        background: #f4f4f4;
+        justify-content: center;
+        width: 70px !important;
+
+        .sapMText {
+            font-weight: 500;
+            color: #999;
+            text-align: center;
+        }
+    }
+}
+
+.custom-card-text-box {
+    &.blue {
+        border: none solid !important;
+        border-radius: 0.1rem;
+        background: #97dcfa;
+        justify-content: center;
+
+        .sapMText {
+            font-weight: 500;
+            color: #1c94f7;
+            text-align: center;
+        }
+    }
+
+    &.gray {
+        border: none !important;
+        border-radius: 0.1rem;
+        background: #999;
+        justify-content: center;
+
+        .sapMText {
+            font-weight: 500;
+            color: #f4f4f4;
+            text-align: center;
+        }
+    }
+}
+
+.custom-micro-chart {
+    &.blue {
+        .sapSuiteRMCPathNeutral {
+            stroke: #2798f7;
+        }
+
+        .sapSuiteRMCInnerContainer .sapSuiteRMCInsideLabel {
+            color: #2798f7
+        }
+    }
+
+    &.red {
+        .sapSuiteRMCPathNeutral {
+            stroke: #f53232;
+        }
+
+        .sapSuiteRMCInnerContainer .sapSuiteRMCInsideLabel {
+            color: #f53232
+        }
+    }
+}
+
+.custom-card-with-table {
+    position: relative;
+}
+
+.custom-card-chart-in-table {
+    height: 100%;
+    width: 40%;
+    position: absolute;
+    top: 5.3rem;
+    left: 14rem;
+
+}
+
+.custom-positive-box {
+    background-color: rgba(29, 206, 69, 0.1) !important;
+    border-radius: 12px;
+    padding: 0.2rem 0.4rem 0.2rem 0.4rem;
+}
+
+.custom-negative-box {
+    background-color: rgba(250, 100, 70, 0.1) !important;
+    border-radius: 12px;
+    padding: 0.2rem 0.4rem 0.2rem 0.4rem;
+}
+
+.custom-positive-state {
+    color: #1Dce45 !important;
+
+    &.bold {
+        font-weight: bold !important;
+    }
+
+
+    &.size {
+        font-size: 1.9rem;
+    }
+
+}
+
+.custom-positive-state2 {
+    color: #26b26f !important;
+    font-size: 14px;
+}
+
+.custom-negative-state3 {
+    color: #Fa4646 !important;
+
+    &.bold {
+        font-weight: bold !important;
+    }
+
+    &.size {
+        font-size: 1.9rem;
+    }
+}
+
+.custom-negative-state {
+    color: #c40f29 !important;
+    font-size: 21px !important;
+    font-weight: 650 !important;
+    white-space: nowrap;
+
+    &.bold {
+        font-weight: bold !important;
+    }
+
+    &.size {
+        font-size: 1.5rem;
+    }
+
+    &.size2 {
+        font-size: 18px
+    }
+}
+
+/* 주간보고서-억단위 표시*/
+.custom-negative-state2 {
+    color: #2870f0 !important;
+    font-size: 21px !important;
+    font-weight: 650 !important;
+    white-space: nowrap;
+
+    &.bold {
+        font-weight: bold !important;
+    }
+
+    &.size {
+        font-size: 1.5rem;
+    }
+
+    &.size2 {
+        font-size: 18px
+    }
+}
+
+/* 주간보고서-전주대비 제목*/
+.custom-summary-title {
+    color: #2870f0 !important;
+    font-size: 21px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+/* 주간보고서-총 사업규모 제목*/
+.custom-total-title {
+    font-size: 21px !important;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+/* 주간보고서-AI Insight 제목*/
+.custom-aiinsight-title {
+    color: #2870f0 !important;
+    font-size: 18px !important;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.custom-blue-state {
+    color: #2799ff !important;
+
+    &.bold {
+        font-weight: bold !important;
+    }
+
+    &.size {
+        font-size: 1.9rem;
+    }
+
+    &.size2 {
+        font-size: 18px
+    }
+}
+
+.custom-size2 {
+    font-size: 18px;
+}
+
+.custom-size {
+    font-size: 13px;
+    color: #999999;
+}
+
+.custom-blue-state2 {
+    color: #3182f6 !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+}
+
+
+.custom-yellow-state {
+    color: #ff962a !important;
+
+    &.bold {
+        font-weight: bold !important;
+    }
+
+    &.size {
+        font-size: 1.9rem;
+    }
+}
+
+.custom-purple-state {
+    color: #9800b6 !important;
+
+    &.bold {
+        font-weight: bold !important;
+    }
+}
+
+.custom-pipeline-title {
+    margin-bottom: 1rem;
+}
+
+.custom-pipeline-state {
+    color: #333333;
+    font-weight: semiBold;
+    font-size: 18px;
+}
+
+.custom-donut-inner-title {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #666666
+}
+
+.custom-donut-right-text {
+    margin-bottom: 0.3rem;
+}
+
+.custom-card-sub-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.custom-donught-sub-title {
+    font-size: 18px !important;
+    font-weight: bold !important;
+}
+
+.custom-donught-sub-title2 {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #999999 !important;
+}
+
+.custom-card-content {
+    color: #333333 !important;
+    font-size: 1.125rem;
+    font-weight: bold;
+}
+
+.custom-card-icon {
+    height: "36px";
+    width: "36px";
+    border-radius: 10px;
+
+    &.blue {
+        background-color: #2d99ff1a;
+        color: #2d99ff;
+        size: 2rem;
+    }
+
+    &.green {
+        background-color: #53d7891a;
+        color: #53d789;
+        size: 2rem;
+    }
+
+    &.red {
+        background-color: #ff71351a;
+        color: #ff7135;
+        size: 2rem;
+    }
+
+    &.yellow {
+        background-color: #eec2251a;
+        color: #eec225;
+        size: 2rem;
+    }
+}
+
+.custom-card-divider {
+    height: 1px;
+    background-color: #f4f4f4;
+    margin: 0.5rem 0;
+    width: 100%;
+}
+
+
+/* 검색창 라벨/입력창 */
+.custom-search-field-box {
+    height: 2.3rem;
+
+    >.sapMFlexItem:last-child {
+        width: min(100%, 12.5rem);
+    }
+
+    .sapMLabel {
+        width: 5.375rem;
+        font-weight: 500 !important;
+        color: var(--custom_black1);
+        margin-right: 1.25rem;
+    }
+
+    .sapMInput {
+        width: 100% !important;
+        height: 2rem;
+
+        .sapMInputBaseContentWrapper {
+            height: inherit;
+
+            .sapMInputBaseIcon {
+                height: 100% !important;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+        }
+    }
+
+    .sapMSlt {
+        width: 100% !important;
+        box-shadow: none !important;
+        border: 1px solid #dddddd !important;
+        height: 2rem !important;
+        background-image: none !important;
+
+        .sapMSltArrow {
+            line-height: 2rem !important;
+        }
+    }
+
+    .sapMMultiComboBox {
+        height: 2rem !important;
+
+        .sapMInputBaseContentWrapper {
+            height: 2rem;
+
+            .sapMInputBaseIconContainer .sapMInputBaseIcon {
+                width: 2rem;
+                height: 2rem !important;
+                line-height: 2rem !important;
+            }
+        }
+    }
+
+    .sapMInputBaseHeightMargin {
+        height: 2rem;
+    }
+
+    .sapMInputBaseContentWrapper {
+        height: 100%;
+    }
+
+    &::before {
+        content: "■" !important;
+        color: #999999 !important;
+        margin-right: 10px !important;
+        font-size: 7px !important;
+        line-height: 1px !important;
+        position: relative !important;
+        bottom: 3px !important;
+    }
+}
+
+.custom-search-btn-container {
+    height: 2.2rem;
+    gap: 1.25rem;
+}
+
+.custom-search-container {
+    .sapUiFormResGridCont {
+        padding: 1.5rem 1.5rem;
+
+        >div:first-child {
+            margin-bottom: 1.5rem;
+        }
+        >div:last-child {
+            margin-bottom: 0;
+        }
+    }
+}
+
+.custom-dashboard-box {
+    border: 1px solid;
+    border-radius: 0.4rem;
+    padding: 0.5rem;
+
+    &.blue {
+        border-color: #2798f7;
+    }
+
+    &.gray {
+        border-color: #e0e0e0;
+    }
+
+    &.red {
+        border-color: #Fa4646;
+    }
+}
+
+.custom-dashboard-box2 {
+    border-radius: 0.5rem;
+    padding: 0.4rem;
+    background-color: #a2d5ffa8;
+
+    &.negative {
+        background-color: #f5323230;
+    }
+}
+
+.custom-dashboard-box3 {
+    border-radius: 0.5rem;
+    background-color: #a2d5ffa8;
+}
+
+/* 대쉬보드 카드 갈자 666666 */
+.custom-dashboard-card-text {
+    .sapMText {
+        color: #666666 !important;
+        font-size: 16px !important;
+    }
+}
+
+/* ai header */
+.custom-ai-report-card {
+    height: 280px;
+
+    .sapFCardHeader {
+        .sapFCardHeaderText {
+            display: block;
+
+            * {
+                display: inline;
+            }
+
+            .sapFCardHeaderTextSecondLine {
+                .sapMText {
+                    font-size: 1.25rem;
+                    color: #f53232;
+                    font-weight: 600;
+                }
+            }
+        }
+    }
+}
+
+/* custom-dashboard-card-header */
+.custom-dashboard-card-header {
+    height: auto;
+
+    .sapFCardHeader {
+        .sapFCardHeaderText {
+            display: flex;
+            justify-content: start;
+            flex-direction: row;
+
+            .sapFCardHeaderTextFirstLine {
+                display: inline-block;
+                width: auto;
+            }
+
+            .sapFCardHeaderTextSecondLine {
+                display: inline-block;
+                margin-left: 4px;
+
+                .sapMText {
+                    font-size: 15px;
+                    font-weight: 700;
+                }
+            }
+        }
+    }
+}
+
+/* ai header table*/
+.custom-ai-report-card-table {
+    height: auto;
+
+    .sapFCardHeader {
+        .sapFCardHeaderText {
+            display: block;
+
+            * {
+                display: inline;
+            }
+
+            .sapFCardHeaderTextSecondLine {
+                .sapMText {
+                    font-size: 1.25rem;
+                    color: #f53232;
+                    font-weight: 600;
+                }
+            }
+        }
+    }
+}
+
+/* ai report content box */
+.ai-report-box {
+    /* align-items: center; */
+
+    .sapMVBox {
+        background: #f8f8f8;
+        border-radius: 8px; /* 둥근 모서리 */
+        padding: 3px; /* 상하좌우 내부 여백 - 글자가 가장자리에서 떨어짐 */
+        padding-left: 8px;
+    }
+
+    .sapMFlexItem {
+        font-weight: 600;
+        font-size: 30px;
+
+        /* .sapMLIBContent{
+            height: 22px;
+        } */
+    }
+
+    .custom-ai-report-test-aiIcon {
+        bottom: 14px;
+    }
+}
+
+.ai-report-box2 {
+    background: #f8f8f8;
+    border-radius: 8px; /* 둥근 모서리 */
+    padding: 3px; /* 상하좌우 내부 여백 - 글자가 가장자리에서 떨어짐 */
+    padding-left: 8px;
+
+    .sapMFlexItem {
+        font-weight: 650 !important;
+        font-size: 18px !important;
+        padding: 3px 3px 3px 3px;
+        display: flex;
+        align-items: baseline;
+    }
+
+    .custom-ai-report-test-aiIcon2 {
+        position: relative;
+    }
+}
+
+
+.ai-report-card {
+    border-color: transparent !important;
+    padding: 0;
+}
+
+.no-scroll {
+    .sapMPage>section.sapMPageEnableScrolling {
+        overflow: visible !important;
+    }
+
+}
+
+
+
+/* ai report 컨테이너 */
+.custom-ai-report-container {
+    &.detail {
+
+        .custom-ai-report-title-wrapping-box,
+        .workPage {
+            background-color: #fff;
+        }
+    }
+
+    .workPage {
+        width: 1400px !important;
+        margin: auto;
+
+        .workPageRow {
+            margin-left: 0rem !important;
+            margin-right: 0rem !important;
+            padding-top: 0 !important;
+
+            .workPageRowSectionTitle {
+                padding: 0.5rem 0;
+                width: 100%;
+                /* text-align: center; */
+                display: flex;
+                align-items: center;
+
+                &::before,
+                &::after {
+                    content: "";
+                    display: block;
+                    flex: 1;
+                    height: 1px;
+                    width: 100%;
+                    background-color: #b8b8b8;
+                }
+
+                >span {
+                    color: #707070;
+                    font-weight: 500;
+                    padding: 0 1rem
+                }
+            }
+
+            .workPageRowInner {
+                .workPageColumn {
+                    padding-top: 0 !important;
+
+                    .sapFCard .sapFCardContent {
+                        padding: 0 !important;
+                    }
+
+                    .sapFCard {
+                        border: 1px solid #b8b8b8;
+                        font-size: 1.25rem !important;
+                        font-weight: 500 !important;
+                        color: #333 !important;
+                        border-radius: 0;
+
+                        .sapFCardHeader {
+                            &.hide {
+                                display: none;
+                            }
+
+                            border-radius:0;
+                            font-weight: 600 !important;
+                            height:2rem;
+                            padding: 0.5rem;
+                            justify-content: center;
+                            background-color: #eee;
+                            border-bottom: 1px solid #b8b8b8;
+
+                            .sapFCardHeaderMainPart {
+                                margin: 0 auto;
+                                /* important 제거 필요시 점검 */
+                                padding: 0;
+                                position: relative;
+
+                                .sapFCardHeaderText .sapFCardTitle {
+                                    font-size: 1.25rem !important;
+                                    font-weight: 700 !important;
+                                    color: #333 !important;
+                                }
+                            }
+                        }
+
+                        .sapFCardBaseContent {
+                            &.noPadding {
+                                .sapUiFormResGridCont {
+                                    padding: 0;
+
+                                    >div {
+                                        padding: 0;
+                                    }
+                                }
+                            }
+                        }
+
+                        .sapMPanelContent {
+                            padding: 0 0 1rem 0 !important;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* ai report 제목 칸 */
+.custom-ai-report-title-wrapping-box {
+    width: 1400px;
+    font-weight: 600;
+    margin: 0 auto;
+    padding-top: 3.125rem;
+}
+
+/* ai report 주제목 */
+.custom-ai-report-title-box {
+
+    justify-content: center;
+    position: relative;
+    /* border-top: solid; */
+    padding: 1rem;
+    border-bottom: solid 1px;
+
+    .sapMLabel {
+        font-weight: 600;
+    }
+
+    .sapMLabelMaxWidth {
+        color: #c40c28;
+        font-size: 3rem;
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        display: block;
+        height: 3px;
+        width: 92%;
+        background-color: black;
+    }
+
+    &::after {
+        content: url('../resource/image/sk.svg');
+        position: absolute;
+        right: 0;
+        top: -1.5rem;
+        display: block;
+        height: 4.5rem;
+        width: 4.5rem;
+        filter: grayscale(100%);
+
+    }
+
+}
+
+/* ai report 부제목 */
+.custom-ai-report-subtitle-box {
+    font-weight: 700;
+    font-size: 16px;
+
+    .sapMTextMaxWidth {
+        font-size: 1.5rem;
+    }
+}
+
+/* 디테일 타이틀/ 팝업 타이틀 */
+.custom-ai-header-subtitle {
+    font-size: 1.5625rem !important;
+    font-weight: bold !important;
+}
+
+.custom-ai-tokenizer {
+    .sapMTokenizerScrollContainer {
+        background-color: #fff;
+        margin-left: 2rem;
+        border: solid #e0e0e0 1px;
+        border-radius: 8px;
+
+        .sapMToken,
+        .sapMToken:hover,
+        .sapMToken.sapMTokenSelected,
+        .sapMToken.sapMTokenSelected:hover {
+            padding: 0 0.625rem;
+            margin: 0.188rem 0;
+            border: none !important;
+            background-color: #fff !important;
+
+            .sapMTokenText {
+                color: var(--custom_black1);
+                font-weight: 500;
+                font-size: 0.813rem;
+            }
+        }
+
+        .sapMToken:not(:first-child) {
+            &::before {
+                content: "";
+                display: block;
+                position: absolute;
+                width: 0.125rem;
+                height: 0.125rem;
+                left: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                background-color: #ddd;
+            }
+        }
+    }
+
+    /* background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0 0.5rem 0 0;
+    color:inherit; */
+}
+
+/* .custom-ai-tokenizer.sapMTokenizer.sapMTokenizerReadonly .sapMToken{
+    border: none;
+    font-size: 0.8125rem;
+} */
+/* AI 경영현황 팝업 */
+.custom-aireport {
+
+    max-height: 750px !important;
+    background-color: #f7f9fb;
+    padding: 0.875rem;
+    box-shadow: none;
+
+    .custom-aireport-main-content {
+        padding: 1rem 0;
+        gap: 1rem;
+    }
+
+    .sapMDialogSection,
+    .sapMTB {
+        background-color: #f7f9fb !important;
+    }
+
+    .sapFCard {
+        border: none !important;
+    }
+}
+
+.custom-aireport-header {
+    background-color: #ffffff !important;
+}
+
+.custom-ai-popup-header {
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--custom_black1);
+}
+
+.custom-aireport-content-box {
+    margin-top: 0.875rem;
+    border-radius: 10px;
+}
+
+.custom-aireport-panel {
+    background-color: #f7f9fb !important;
+    border: none;
+    border-radius: 20px;
+    padding: 1rem 1.5rem;
+    background-color: #ffffff !important;
+    overflow: hidden;
+
+    >.sapMPanelContent {
+        padding: 0;
+    }
+
+    .highlight-title {
+        padding-top: 0;
+        padding-right: 0.5rem;
+        border-bottom: none;
+        height: 3rem;
+
+        .sapMFlexItem:has(.sapMImg) {
+            display: flex;
+            align-items: center;
+        }
+
+        .sapMText {
+            font-size: 1.125rem;
+            font-weight: 700;
+        }
+
+    }
+
+    .table-title {
+        font-size: 1.125rem;
+        font-weight: 700;
+    }
+
+    sapMDialogSection,
+    .sapMTB {
+        background-color: #ffffff !important;
+    }
+
+    .sapUiLocalBusyIndicator {
+        .sapUiLocalBusyIndicatorAnimation {
+            width: 48px;
+            height: 48px;
+            display: block;
+            box-sizing: border-box;
+            position: relative;
+
+            &::after {
+                content: '';
+                box-sizing: border-box;
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                display: inline-block;
+                border-top: 3px solid #ff2244;
+                border-right: 3px solid transparent;
+                box-sizing: border-box;
+                animation: rotation 1s linear infinite;
+            }
+
+            >div {
+                display: none;
+            }
+        }
+    }
+
+    .highlight-loading {
+        box-sizing: border-box;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        margin-bottom: 1rem;
+        border-top: 3px solid #ff2244;
+        border-right: 3px solid transparent;
+        animation: rotation 1s linear infinite;
+    }
+}
+
+@keyframes animMarker {
+    0% {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    100% {
+        transform: rotate(45deg) translate(-5px, -5px);
+    }
+}
+
+@keyframes animShadow {
+    0% {
+        transform: scale(0.5);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.custom-aireport-card-panel,
+.custom-aireport-card-panel .sapFCard,
+.custom-aireport-card-panel .sapFCardContent,
+.custom-aireport-card-panel .sapFCardHeader,
+.custom-aireport-card-table {
+    .sapFCardContent {
+
+        background-color: #f7f9fb !important;
+        height: 100% !important;
+
+        .sapMPanel {
+            border-radius: 0 !important;
+        }
+
+        .sapFCardComponentContent {
+            height: 100% !important;
+
+            .sapUiComponentContainer {
+                height: 100% !important;
+
+                >* {
+                    height: 100% !important;
+
+                    >* {
+                        height: 100% !important;
+                    }
+                }
+            }
+        }
+
+        .sapMPanel {
+            height: 100% !important;
+
+            .sapMPanelContent {
+                height: 100% !important;
+
+                .sapUiView {
+                    height: 94% !important;
+                }
+            }
+        }
+    }
+}
+
+.image-box {
+    height: 26px;
+    width: 26px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 20px;
+
+    &.blue {
+        background-color: #Eaf5ff;
+    }
+
+    &.normal {
+        background-color: #ffffff;
+    }
+}
+
+
+.custom-aireport-popover {
+    .sapMPopoverArr::after {
+        background-color: #3b3b3d !important;
+        border-bottom-color: #3b3b3d !important;
+    }
+
+    .sapMPopoverCont {
+        padding: 0.75rem;
+        min-height: 50px;
+        background-color: #3b3b3d !important;
+    }
+}
+
+.custom-aireport-popover-content {
+    color: #ffffff !important;
+}
+
+/* ai report test */
+.custom-ai-report-test-container {
+    .sapFCard {
+        border-radius: 0;
+        box-shadow: none !important;
+    }
+
+    .ai-report-page {
+        background-color: #fff;
+        height: 100%;
+    }
+
+    .content-layout-2-1 {
+        >.sapMFlexItem {
+            &:nth-child(1) {
+                width: 66%;
+            }
+
+            &:nth-child(2) {
+                width: 33%;
+            }
+        }
+    }
+
+    .content-layout-1-2 {
+
+        >.sapMFlexItem,
+        >div {
+            &:nth-child(1) {
+                width: 33%;
+            }
+
+            &:nth-child(2) {
+                width: 66%;
+            }
+        }
+    }
+
+    .content-layout-1-1 {
+
+        >.sapMFlexItem,
+        >div {
+            &:nth-child(1) {
+                width: 50%;
+            }
+
+            &:nth-child(2) {
+                width: 50%;
+            }
+        }
+    }
+
+    .sapMCrslItem {
+        background-color: #fff;
+    }
+
+    .ai-report-page-header {
+        width: 100%;
+        width: 100%;
+        height: 70px;
+        padding: 1.25rem;
+
+        .sapMFlexItem:first-child {
+            .sapMText {
+                color: #ccc;
+                font-size: 12px;
+            }
+        }
+    }
+
+    .ai-report-page-footer {
+        width: 100%;
+        height: 40px;
+        /* padding: 1.25rem;
+        margin-top: auto; */
+        background-color: #fff;
+        position: absolute;
+        bottom: 0;
+
+        .sapMFlexItem:first-child {
+            position: static;
+
+            .sapMText {
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        .sapMImg {
+            height: 35px;
+            padding: 0 3px 0 0;
+        }
+
+        .sapMText {
+            line-height: 35px;
+        }
+    }
+}
+
+.custom-ai-report-test-title-box {
+    /* width:800px !important; */
+    justify-content: center;
+    position: relative;
+    height: 110px;
+    align-items: center;
+    /* border-top: solid; */
+    padding: 1.5rem;
+    border-bottom: 2px solid #ccc;
+
+    .sapMLabel {
+        font-weight: 600;
+        margin-top: 26px;
+    }
+
+    .sapMLabelMaxWidth {
+        color: #2870f0;
+        font-size: 2.2rem;
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 24px;
+        display: block;
+        height: 3px;
+        width: 100%;
+        background-color: black;
+    }
+
+    /*
+    &::after {
+        content: url('../resource/image/sk.svg');
+        position: absolute;
+        right: 6%;
+        top: 0;
+        display: block;
+        height: 4.5rem;
+        width: 4.5rem;
+        filter: grayscale(100%);
+
+    }
+    */
+
+}
+
+.custom-ai-report-test-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 8px 0;
+    position: relative;
+}
+
+.custom-ai-report-test-box::before {
+    content: "";
+    border-bottom: 1px solid #ccc;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 1px;
+}
+
+.custom-ai-report-test-text {
+    padding-inline: 11pt;
+    background-color: #fff !important;
+    font-weight: 650;
+    font-size: 15px;
+}
+
+.custom-ai-report-test-bau-box {
+    /* width:800px !important; */
+    justify-content: start;
+    position: relative;
+    height: 100px;
+    align-items: center;
+    /* border-top: solid; */
+    padding: 1rem;
+    bottom: 10px;
+
+    .sapMLabel {
+        font-weight: 600;
+        margin-top: 20px;
+    }
+
+    .sapMLabelMaxWidth {
+        color: #c40c28;
+        font-size: 2rem;
+    }
+
+    .sapMText {
+        font-weight: 600;
+        font-size: 1rem;
+    }
+
+    .sapMFlexBoxBGTransparent {
+        color: #c40c28;
+        font-size: 38px;
+        margin: 5px
+    }
+}
+
+.custom-ai-report-test-bau-text {
+    color: #c40f29;
+}
+
+.custom-ai-report-test-delivery-title-board-container {
+    .title-board {
+        background-color: #c40f29;
+        height: 420px;
+
+        .logo-wrapper {
+            height: 180px;
+            margin-bottom: 29px;
+
+            .logo {
+                width: 150px;
+                filter: brightness(0) invert(1);
+            }
+        }
+
+        .borad-title {
+            gap: 13px;
+            padding: 1.5rem;
+
+            .sapMTitle {
+                color: #fff;
+                font-size: 20px;
+            }
+
+            .sapMText {
+                color: #fff;
+                font-size: 1rem;
+            }
+        }
+
+        .board-footer {
+            height: 60px;
+            background-color: #f1b7c1;
+
+            .sapMText {
+                color: black;
+                text-decoration: underline;
+            }
+
+            .sapMLnk {
+                color: black;
+                text-decoration: underline;
+            }
+
+            .sapMLnk:focus {
+                color: black;
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+.custom-ai-report-test-delivery-title-text-container {
+    .title-text {
+        padding: 32px 0;
+        position: relative;
+
+        &::before {
+            content: "";
+            border-top: 2px solid black;
+            position: absolute;
+            top: 0;
+            width: 95%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .sapMTitle {
+            font-size: 50px;
+            color: #c40f29;
+            font-weight: 700;
+        }
+    }
+}
+
+.custom-ai-report-test-delivery-content1-container {
+    padding: 1.25rem;
+
+    &::before {
+        content: "";
+        border-top: 2px solid #dfdfdf;
+        position: absolute;
+        top: 0;
+        width: 95%;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .sapMTitle {
+        font-size: 20px;
+        font-weight: 600;
+        ;
+    }
+
+    .sapMText {
+        font-size: 1rem;
+    }
+}
+
+.custom-ai-report-test-delivery-content2-container {
+    padding: 1.25rem;
+
+    &::before {
+        content: "";
+        border-top: 1px solid #dfdfdf;
+        position: absolute;
+        top: 0;
+        width: 95%;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .sapMText {
+        font-size: 1rem;
+    }
+}
+
+.custom-ai-report-test-delivery-content1_2-container {
+    background-color: #f8f8f8;
+    height: 500px;
+    padding: 1.25rem;
+
+    .title {
+        padding-bottom: 1.25rem;
+
+        .sapMTitle {
+            font-size: 20px;
+            font-weight: 650;
+        }
+    }
+
+    .table-wrapper {
+        position: relative;
+        background-color: inherit;
+
+        .table-header,
+        .table-content {
+
+            >.sapMFlexItem:nth-child(1),
+            >.sapMFlexItem:nth-child(3) {
+                width: 35%;
+            }
+
+            >.sapMFlexItem:nth-child(2) {
+                width: 30%;
+            }
+        }
+
+        .table-content {
+            border-bottom: 1px solid #ccc;
+            padding: 0.25rem 0;
+
+            &:last-child {
+                border-bottom: none;
+            }
+
+            .sapMText {
+                font-size: 18px;
+                font-weight: 500;
+            }
+
+            .sapTntInfoLabel {
+                box-sizing: content-box;
+                background-color: transparent;
+
+                .sapTntInfoLabelInner {
+                    width: 100%;
+
+                    .sapTntInfoLabelText {
+                        font-size: 18px;
+                        display: block;
+                        text-align: end;
+                        width: 100%;
+                    }
+                }
+
+                &.backgroundColor1 {
+                    .sapTntInfoLabelText {
+                        color: var(--custom_black1);
+                    }
+                }
+
+                &.backgroundColor2 {
+                    .sapTntInfoLabelText {
+                        color: #9E9E9E;
+                    }
+                }
+
+                &.backgroundColor8 {
+                    .sapTntInfoLabelText {
+                        color: #095f95;
+                    }
+
+                }
+            }
+        }
+    }
+}
+
+.custom-ai-report-test-delivery-content1_1-container {
+    padding: 1.25rem;
+
+    .sapMTitle {
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .sapMText {
+        font-size: 14px;
+    }
+
+    .custom-ai-report-summary-box {
+        height: 166px;
+        width: 498px;
+
+        .smry-box {
+            background-color: #eee;
+            border-radius: 5px;
+            padding: 1.25rem;
+            line-height: 2;
+        }
+    }
+
+    /* 원본:18px -> 수정:23px */
+    .custom-ai-report-review-header {
+        font-size: 23px;
+        font-weight: 600;
+        padding-bottom: 10px;
+    }
+
+    /* 원본:14px -> 수정:18px,  */
+    .custom-ai-report-review-content {
+        font-size: 18px;
+        letter-spacing: 0;
+        line-height: 1.5;
+        max-width: 100ch;
+        max-height: calc(1.5rem*31);
+        white-space: pre-wrap;
+    }
+
+    .review-positive {
+        font-size: 1rem;
+        color: blue;
+        position: relative;
+        padding-left: 1rem;
+    }
+
+    .review-negative {
+        font-size: 1rem;
+        color: red;
+        position: relative;
+        padding-left: 1rem;
+    }
+
+    .review-positive::before,
+    .review-negative::before {
+        content: "\25CF";
+        position: absolute;
+        font-size: 0.5rem;
+        left: 0;
+        top: 0.5rem;
+        color: var(--custom_black1);
+    }
+}
+
+.custom-ai-report-test-delivery-content1_3-container {
+    padding: 1.25rem;
+    border: 1px solid #ccc;
+    overflow: hidden;
+
+    .sapMTitle {
+        font-size: 20px;
+        font-weight: 700;
+        padding-bottom: 2rem;
+    }
+}
+
+.custom-ai-report-test-delivery-content2_1-container {
+    padding: 1.25rem;
+
+    .sapMTitle {
+        font-size: 20px;
+        font-weight: 700;
+        padding-bottom: 2rem;
+    }
+}
+
+/* ai report css 정리본 ============== */
+.custom-ai-report-test-card-container {
+    padding: 1.25rem;
+    overflow: hidden;
+
+    &.border-gray {
+        border: 2px solid #f8f8f8;
+    }
+
+    .sapMTitle {
+        font-size: 20px;
+        font-weight: 650;
+
+        &.bottom-spacing {
+            padding-bottom: 2rem;
+        }
+    }
+
+    .title-wrapper {
+        font-size: 20px !important;
+
+        &.inner-spacing {
+            padding: 1.25rem;
+
+            .sapMText {
+                font-size: 18px !important;
+            }
+        }
+
+        .title-wrapper-text {
+            font-size: 18px !important;
+            /* .sapMText에 맞춤 */
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+
+    }
+
+    .back-gray {
+        background-color: #f8f8f8;
+    }
+
+    .border-rounding {
+        border-radius: 5px;
+    }
+}
+
+/* ai report css 정리본 ============== */
+
+/* .custom-ai-report-test-delivery-content5-container {
+    padding: 1.25rem;
+    .sapMTitle {
+        font-size: 20px;
+        font-weight: 700;
+        padding-bottom: 2rem;
+    }
+    .table-content {
+        .sapMText {
+            width: 100%;
+        }
+    }
+} */
+.custom-ai-report-test-delivery-content3_1-container {
+    background-color: #eee;
+    height: 500px;
+    padding: 1.25rem;
+
+    .title {
+        padding-bottom: 1.25rem;
+
+        .sapMTitle {
+            font-size: 20px;
+            font-weight: 700;
+        }
+    }
+
+    .table-wrapper {
+        position: relative;
+        background-color: inherit;
+
+        .table-header,
+        .table-subheader,
+        .table-content {
+
+            >.sapMFlexItem:nth-child(1),
+            >.sapMFlexItem:nth-child(3) {
+                width: 35%;
+            }
+
+            >.sapMFlexItem:nth-child(2) {
+                width: 30%;
+            }
+        }
+
+        .table-subheader {
+            .sapMText {
+                font-size: 18px;
+                font-weight: 600;
+            }
+        }
+
+        .table-content {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #ccc;
+
+            .sapMText {
+                font-size: 18px;
+                font-weight: 500;
+            }
+
+            &:last-child {
+                border-bottom: none;
+            }
+
+            .sapTntInfoLabel {
+                box-sizing: content-box;
+                background-color: transparent;
+
+                .sapTntInfoLabelInner {
+                    width: 100%;
+
+                    .sapTntInfoLabelText {
+                        font-size: 18px;
+                        display: block;
+                        text-align: end;
+                        width: 100%;
+                    }
+                }
+
+                &.backgroundColor1 {
+                    .sapTntInfoLabelText {
+                        color: var(--custom_black1);
+                    }
+                }
+
+                &.backgroundColor2 {
+                    .sapTntInfoLabelText {
+                        color: #c40f29;
+                    }
+                }
+
+                &.backgroundColor8 {
+                    .sapTntInfoLabelText {
+                        color: #095f95;
+                    }
+
+                }
+            }
+
+        }
+    }
+}
+
+.custom-ai-report-test-delivery-content3_2-container {
+    padding: 1.25rem;
+
+    .title-wrapper {
+        .sapMTitle {
+            font-size: 20px;
+            font-weight: 700;
+        }
+    }
+
+    .sapMTitle {
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .sapMText {
+        font-size: 14px;
+    }
+
+    .custom-ai-report-summary-box {
+        width: 498px;
+
+        .smry-box {
+            background-color: #eee;
+            border-radius: 5px;
+            padding: 1.25rem;
+            line-height: 2;
+        }
+    }
+
+    /* 원본:18px -> 수정:23px */
+    .custom-ai-report-review-header {
+        font-size: 23px;
+        font-weight: 600;
+        padding-bottom: 10px;
+    }
+
+    /* 원본:14px -> 수정:18px,  */
+    .custom-ai-report-review-content {
+        font-size: 18px;
+        letter-spacing: 0;
+        line-height: 1.5;
+        max-width: 100ch;
+        max-height: calc(1.5rem*31);
+        white-space: pre-wrap;
+    }
+}
+
+.custom-ai-report-test-header-box {
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f8f8;
+    border-bottom: 2px solid #ccc;
+    font-weight: 650;
+    font-size: 15px;
+
+    .sapMText {
+        line-height: 1;
+    }
+}
+
+.custom-ai-report-test-card-box1,
+.custom-ai-report-test-card-box2 {
+    border: 2px solid #ccc;
+    margin-bottom: 5px;
+}
+
+.custom-ai-report-test-card-box1 {
+    border-right: unset;
+}
+
+.custom-ai-report-carousel {
+    background: url('../resource/image/sk.svg') center no-repeat;
+    background-position: bottom 20px right 10px;
+    background-size: 70px;
+}
+
+.custom-ai-report-test-footer {
+    position: relative;
+    margin-top: 2px;
+    align-items: end;
+
+    .sapMImg {
+        width: 90px;
+        height: 35px;
+    }
+
+    .custom-ai-report-img-footer {
+        margin-top: auto;
+        margin-left: auto;
+    }
+}
+
+.custom-table-ai-container {
+    .sapMIBar {
+        border: none;
+
+        .sapFAvatar {
+            background-color: transparent;
+            font-weight: 600;
+        }
+
+        .sapMBtn {
+
+            .sapMBtnText,
+            .sapMBtnIcon {
+                color: #212121;
+            }
+        }
+
+        .sapMText {
+            color: #212121;
+            line-height: 1.625rem;
+        }
+    }
+
+    .sapUiTableFirstColumnCell,
+    .sapUiTableCellInner {
+        padding: 0 0.5rem !important;
+    }
+
+    .sapUiTableCCnt {
+        border-bottom: none;
+    }
+
+    .sapUiTableCellLastFixed {
+        border-right: 0.0625rem solid #e0e0e0;
+    }
+
+    /* TableMerge 수정 250701 */
+    /* Perfom Cell Merge with Alt Color */
+    .mergedCell {
+        display: none !important;
+    }
+
+    .sapUiTableCell:has(.sapMText.mergedContainer),
+    .sapUiTableCell:has(.sapTntInfoLabel.mergedContainer) {
+        border-bottom-color: transparent;
+    }
+
+    .altColor {
+        background: #ffffff;
+    }
+}
+
+
+.custom-ai-report-test-card-content {
+    display: flex;
+
+    .sapMText {
+        font-size: 0.8rem !important;
+        font-weight: 600 !important;
+    }
+
+    .sapUiFormResGrid>div {
+        padding: 0;
+    }
+
+    .custom-card-box-one-line {
+        align-items: center;
+    }
+
+    /* .sapMFlexBox .sapMFlexItem{
+        display: flex;
+        align-items: center;
+    } */
+}
+
+.custom-ai-report-box {
+    height: 2.3rem;
+
+    >.sapMFlexItem:last-child {
+        width: min(100%, 12.5rem);
+    }
+
+    .sapMSlt {
+        width: 100% !important;
+        min-width: 300px;
+        box-shadow: none !important;
+        border: 1px solid #dddddd !important;
+        height: 2rem !important;
+        background-image: none !important;
+
+        .sapMSltArrow {
+            line-height: 2rem !important;
+        }
+    }
+
+    .sapMInputBaseHeightMargin {
+        height: 2rem;
+    }
+
+    .sapMInputBaseContentWrapper {
+        height: 100%;
+    }
+}
+
+/* 리스트 검색창 */
+.custom-mg-sc .sapMSFF {
+    height: 2rem !important;
+
+    & .sapMSFB {
+        align-content: center !important;
+    }
+}
+
+/* 헤더 백버튼 */
+.back-icon {
+    background-color: transparent !important;
+    border-radius: 50% !important;
+    border: 1px solid #e0e0e0 !important;
+}
+
+/* footer */
+.custom-mg-footer {
+    box-shadow: none !important;
+    background: transparent !important;
+    height: 45px !important;
+    display: flex;
+    align-items: baseline;
+    margin: 0 !important;
+}
+
+/* 대쉬보드 생성 다이얼로그 툴바 */
+.custom-mg-dialog-toolbar {
+    height: 80px !important;
+    padding-bottom: 20px !important;
+    padding-top: 15px !important;
+    border-bottom: 1px solid #212121 !important;
+
+    .sapMText {
+        color: #2b1fd8 !important;
+        font-size: 1rem !important;
+    }
+}
+
+/* account 관리 input */
+.custom-mg-input  {
+    height: 32px !important;
+    .sapMInputBaseContentWrapper {
+        height: 32px !important;
+        border: 1px solid #dddddd !important;
+        box-shadow: none !important;
+    }
+
+    valueHelp Icon 위치 변경
+    .sapMInputBaseIconContainer {
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    &.sapMInputBaseIcon {
+        height: auto !important;
+    }
+}
+
+/* account 관리 select */
+.custom-mg-select {
+    box-shadow: none !important;
+    border: 1px solid #dddddd !important;
+    height: 32px !important;
+    background-image: none !important;
+
+    .sapMSltArrow {
+        line-height: 32px !important;
+    }
+}
+
+/*pl2 Splitter 조직 input*/
+.custom-pl2-org-Btn * {
+    border: none !important;
+    box-shadow: none !important;
+    background: none !important;
+}
+
+/*validation 테두리 삭제*/
+.custom-pl2-org-Btn {
+    .sapMInputBaseContentWrapper {
+        border: none !important;
+
+        >* {
+            border: none !important;
+            box-shadow: none !important;
+        }
+    }
+
+    .sapMInputBaseContentWrapper::before {
+        border: none !important;
+
+        >* {
+            border: none !important;
+            box-shadow: none !important;
+        }
+    }
+}
+
+/* pl content 영역 헤더 높이 보정 */
+.custom-page-content-top {
+    >section {
+        top: 9.5rem !important;
+    }
+}
+
+.custom-page-content-top-detail {
+    >section {
+        top: 10.5rem !important;
+    }
+}
+
+/*코드관리*/
+.custom-code-overflowtoolbar {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* 체크박스 css */
+.custom-checkBox {
+    .sapMCbBg.sapMCbMarkChecked::before {
+        content: '\e03f' !important;
+        font-size: 1rem !important;
+        color: #0064D9 !important;
+        background-color: #fff !important;
+    }
+}
+
+/* FAQ 리치텍스트 height 이중 스크롤 방지*/
+.tox.tox-silver-sink.tox-tinymce-aux {
+    height: 0px !important;
+}
+
+/* FAQ 미리보기 링크 css */
+.sapMLnk.custom-faq-noFocus:not(.sapMLnkDsbl):focus {
+    color: inherit !important;
+    background-color: inherit !important;
+}
+
+/* Table HighLights Custom*/
+/* Error : 수정 Information : 신규 */
+.highlight-custom .sapUiTableRowHighlight.sapUiTableRowHighlightError {
+    background-color: orange !important
+}
+
+.highlight-custom .sapUiTableRowHighlight.sapUiTableRowHighlightInformation {
+    background-color: greenyellow !important
+}
+
+.highlight-custom .sapUiTableRowHighlight.sapUiTableRowHighlightWarning {
+    background-color: red !important
+}
+
+/* 멀티 콤보박스 내부 내용 보이게 하기 */
+.custom-multi-combo-box {
+    .sapMToken {
+        display:inline-block;
+    }
+    .sapMMultiComboBox.sapMMultiComboBoxHasToken .sapMTokenizer {
+        display: none;
+    }
+
+    .sapMTokenizer.sapMTokenizerReadonly .sapMTokenizerIndicator,
+    .sapMTokenizer .sapMTokenizerIndicator {
+        display: none !important;
+    }
+}
+
+/* 하단 버튼용 정렬 관련 align-items: flex-start */
+.align-items-start {
+    align-items: flex-start !important;    
+    padding-right: 1.5rem;
+    border-radius: 15px;
+}
+
+/* aiReport create 화살표용 */
+.slide-arrow{    
+    position: fixed;
+    top: 60%;
+    transform: translateY(-50%);
+
+
+    &.left{
+        left:1%;
+    }
+
+    &.right{
+        right:1%;
+    }
+
+    .sapMBtnInner {
+    border:none;
+    background:none;
+    }
+}
+
+.slide-arrow:active{
+    outline: none;
+    border: none;
+}
+
+/* detailChart box용 */
+
+.DetailChart-Header-Box-1stText{
+    font-size: 18px !important;
+    color: #333333  !important;
+    font-weight: bold;
+}
+.DetailChart-Header-Box-2ndText{
+    font-size: 13px !important;
+    color: #666666  !important;    
+}
+.DetailChart-Header-Box-3rdText-1{
+    font-size: 26px !important;
+    font-weight: bold;    
+}
+.DetailChart-Header-Box-3rdText-2{
+    font-size: 16px !important;
+    font-weight: bold;    
+}
+.DetailChart-Header-Box-4thText-1{
+    font-size: 13px !important;
+    color: #999999  !important;
+    font-weight: 500;    
+}
+
+.DetailChart-Header-Box-4thText-2{
+    font-size: 13px !important;    
+    font-weight: bold; 
+    align-items: center;
+    .sapMText{
+        color: #999999  !important;
+    }
+
+    &.up{
+        .sapMText{
+            color: #03bf2d  !important;
+        }
+
+        .sapUiIcon{
+            color: #03bf2d  !important;
+        }
+    }
+
+    &.down{
+        .sapMText{
+            color: #FA4646  !important;
+        }        
+        .sapUiIcon{
+            color: #FA4646  !important;
+        }
+    }
+}
+
+.DetailChart-OverflowToolbar{
+    padding-top: 1rem !important;
+    padding-right: 1rem !important;
+    padding-bottom: 0.5rem !important;
+    
+}
+
+.DetailChart-Header-Box{
+    border: 2px solid transparent;
+    border-radius: 1rem;
+    padding: 0.725rem 1rem;
+    background-color: #f7f9fb;
+    height: 120px!important;
+
+    .sapMText{
+        color: #333333;
+    }
+
+    .sapMBtn{
+        border: transparent;
+        background-color: #EEEEEE;
+        border-radius: 13px;
+        width: 60px !important;
+        height: 20px !important;
+        line-height: 20px !important;
+    }
+
+    
+
+    .sapMBtnContent{
+        font-size: 12px!important;
+        line-height: 1rem !important;
+    }
+
+    .sapMBtnInner{
+        border: transparent;
+        background-color: transparent;
+        color: #333333;
+        height: 100% !important;
+        
+    }
+    .sapMBtnHoverable{
+        background-color: transparent !important;
+    }
+
+    /* .sapMBtn:hover,
+    .sapMBtn:focus,
+    .sapMBtn:active,
+    .sapMBtnInner:hover,
+    .sapMBtnContent:hover{        
+        background-color:  #EEEEEE!important;
+        box-shadow: none;
+        border-color : #EEEEEE !important;
+        color: #6b7684 !important;
+        cursor: default !important;
+
+    } */
+
+    /* .sapMBtnInner:hover{
+        border: transparent;
+        background-color: transparent;
+        color: #6b7684;
+
+    }   */
+    
+
+    &.select{
+        background-color: transparent;
+
+        &.lead{
+        border: 2px solid #6db8ff;
+            .sapMBtn{     
+                background-color: #d8f1ff;  
+     
+            }
+
+            .sapMBtnContent{
+                color: #2589f4 !important;
+            }
+
+             .sapMText{
+                color: #2589ff
+            }
+        }
+
+        &.contracted{
+            border: 2px solid #52d789;
+            .sapMBtn{     
+                background-color: #efffd8;     
+            }
+
+            .sapMBtnContent{
+                color: #12b532 !important;
+            }
+
+             .sapMText{
+                color: #12b532
+            }
+        }
+
+        &.lost{
+            border: 2px solid #ff5656;
+            .sapMBtn{     
+                background-color: #ffebf4;     
+            }
+
+             .sapMBtnContent{
+                color: #ff5656 !important;
+            }
+
+             .sapMText{
+                color: #ff5656 ;
+            }
+
+        }
+
+        &.deselected{
+            border: 2px solid #ff7e56;
+            .sapMBtn{     
+                background-color: #fff2e0;  
+            }
+
+            .sapMBtnContent{
+                color: #ff8e6c !important;
+            }
+
+             .sapMText{
+                color: #ff6c40 ;
+            }
+
+        }
+    }
+   
+}
+.DetailChart-Detail-Box{
+    border : 2px solid #eeeeee;
+    border-radius: 15px;
+    padding: 0.725rem;    
+    
+
+    &.middle{
+        height: 430px !important;
+    }
+    .sapMPanelContent{
+        padding: 0 !important
+    }
+}
+
+.DetailChart-Header-Box:hover{    
+    cursor: pointer;
+    background-color: transparent;
+
+    &.lead{
+        border: 2px solid #6db8ff;
+    }
+
+    &.contracted{
+        border: 2px solid #52d789;
+    }
+
+    &.lost{
+        border: 2px solid #ff5656;
+
+    }
+
+    &.deselected{
+        border: 2px solid #ff7e56;
+
+    }
+    
+}
+
+.DetailChart-Header-Box-select{    
+    cursor: pointer;
+
+    &.lead{
+        border: 2px solid #6db8ff;
+    }
+
+    &.contracted{
+        border: 2px solid #52d789;
+    }
+
+    &.lost{
+        border: 2px solid #ff5656;
+
+    }
+
+    &.deselected{
+        border: 2px solid #ff7e56;
+
+    }
+    
+}
+
+.text-color{
+    font-weight: bold;
+
+        &.semi{
+            font-weight: 600 !important;
+        }
+        &.blue{
+        color:#2970f0;
+        }
+
+        &.red{
+            color:#ff5656;
+        }
+
+        &.green{
+            color:#12b532;
+        }
+
+        &.orange{
+            color:#ff7e56;
+        }
+
+        &.gray{
+            color:#999999;
+            font-size: 11px;
+        }
+
+    
+}
+
+.text-background-color{
+    line-height: 1.2;
+    padding: 2px 7px;
+    display: inline-block;
+    border-radius: 1px;
+    position: relative;
+    z-index: 0;
+    &::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 65%;
+        display: block;
+        bottom:0;
+        left:0;
+        z-index: -1
+    }
+
+    &.yellow::after {
+        background-color: #fff9ca !important
+        /* linear-gradient(to bottom, white 0%, white 35%, #fff9ca 35%, #fff9ca 100%); */
+    }
+    &.green::after {
+        background-color: #e4ffdd !important
+        /* background: 
+        linear-gradient(to bottom, white 0%, white 35%, #e4ffdd 35%, #e4ffdd 100%); */
+    }
+    &.red::after {
+        background-color: #ffe1de !important
+        /* background: 
+        linear-gradient(to bottom, white 0%, white 35%, #ffe1de 35%, #ffe1de 100%); */
+    }
+    &.blue::after {
+        background-color: #def6ff !important
+        /* background: 
+        linear-gradient(to bottom, white 0%, white 35%, #def6ff 35%, #def6ff 100%); */
+    }
+    &.purple::after {
+        background-color: #f8e3ff !important
+        /* background: 
+        linear-gradient(to bottom, white 0%, white 35%, #f8e3ff 35%, #f8e3ff 100%); */
+    }
+    &.pink::after {
+        background-color: #f8e3ff !important
+        /* background: 
+        linear-gradient(to bottom, white 0%, white 35%, #f8e3ff 35%, #f8e3ff 100%); */
+    }
+    &.darkBlue::after {
+        background-color: #e8ecff !important
+        /* background: 
+        linear-gradient(to bottom, white 0%, white 35%, #e8ecff 35%, #e8ecff 100%); */
+    }
+    &.darkYellow::after {
+        background-color: #ffe6ca !important
+        /* background: 
+        linear-gradient(to bottom, white 0%, white 35%, #ffe6ca 35%, #ffe6ca 100%); */
+    }
+    &.lightGreen::after {
+        background-color: #e4ffdd !important
+        /* background: 
+        linear-gradient(to bottom, white 0%, white 35%, #e4ffdd 35%, #e4ffdd 100%); */
+    }
+}
+.DetailChart-titleBox{
+    padding-left: 1rem;
+    margin-bottom: 7px;
+}
+.DetailChart-title{
+    &.main{
+        font-size: 18px;
+        font-weight: bold;
+        color:#333333;
+    }
+
+    &.sub{
+        font-size: 14px;
+        font-weight: 400;
+        color:#666666;
+    }
+}
+
+.DetailChart-rowColor{
+
+    &.blue{
+         background-color: #f9fdff !important;  
+    
+        .sapUiTableCell {
+            background-color: #f9fdff !important; 
+        }
+
+        .sapUiTableCell:first-child{
+            background-color: #f9fdff !important;
+        }
+    }
+
+    &.green{
+        background-color: #f8fffb !important;  
+    
+        .sapUiTableCell {
+            background-color: #f8fffb !important; 
+        }
+
+        .sapUiTableCell:first-child{
+            background-color: #f8fffb !important;
+        }
+    }
+
+    &.red{
+        background-color: #fffafc !important;  
+        .sapUiTableCell:first-child{
+            background-color: #fffafc !important;
+        }
+    
+        /* .sapUiTableCell:nth-child(n+2) {
+            background-color: #fffafc !important; 
+            background-image: url(../resource/image/pattern_nodata.png);
+            background-repeat: repeat;
+            .sapMText {
+                color: transparent !important;
+            }
+        }
+
+        .sapUiTableCell:first-child{
+            background-color: #fffafc !important;
+            
+
+        } */
+    }
+    &.orange{
+        background-color: #fffbf6 !important;  
+        .sapUiTableCell:first-child{
+            background-color: #fffbf6 !important;
+        }
+    
+        /* .sapUiTableCell:nth-child(n+2) {
+            background-color: #fffbf6 !important; 
+            background-image: url(../resource/image/pattern_nodata.png);
+            background-repeat: repeat;
+            .sapMText {
+                color: transparent !important;
+            }
+        }
+
+        .sapUiTableCell:first-child{
+            background-color: #fffbf6 !important;
+            
+        } */
+    }
+    
+    
+}
+
+
+.DetailChart-Button{
+
+    border: transparent;
+    background: transparent;
+    font-size: 13px;
+    color : #b0b8c1;
+
+    .sapMBtnInner{
+        border: transparent;
+        background: transparent
+    }
+
+    &.select{
+        background: #f1f1f1;
+        color: #333333;
+        font-weight: 400;
+        border-radius: 100px;
+    }
+
+    .sapMBtnHoverable{
+        background-color: transparent !important;
+    }
+}
+
+.custom-pl-detail-table2 {
+    
+
+    .sapUiTableTr{
+        height: 28.5px !important;
+    }
+    
+    .sapUiTableTr > td:first-child{
+        background-color: #f4f4f4;
+        font-size: 0.813rem;
+        font-weight: 600;
+        
+    }
+
+    .sapUiTableCCnt{
+        min-height:0px !important;
+    }
+    
+    .sapUiTableColHdrCnt {
+        border-top: 1px solid var(--custom_black2);        
+        border-bottom: 1px solid var(--custom_black2);
+        background-color: white;
+
+        .sapMLabel{
+            font-size: 0.813rem;
+            font-weight: 600;
+        }
+        
+    }    
+
+    &.line {
+        .sapUiTableColHdrTr{
+            height: 28.5px !important;;
+            line-height : 28.5px !important;
+        }
+
+        .sapUiTableHeaderDataCell {
+            padding: 0 !important
+        }
+
+        .sapUiTableColHdrCnt {
+            min-height: 0 !important;
+
+            .sapUiTableCell:not(:last-child) {            
+                border-right : none !important;
+                &::before {
+                    content: "";
+                    height: 50%;
+                    border: 1px solid #dfe0e4;
+                    right: 0;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    position: absolute;
+                }
+            }
+        }
+    }
+
+    .sapUiTableHeaderCell:hover{
+        background-color: inherit !important;
+        cursor: default !important;
+    }
+
+    &.noline{
+        .sapUiTableCell{
+            border-right: none !important;
+                      
+        }  
+
+        .sapUiTableTr > td:nth-child(1){
+            padding-right: 20px !important
+        }
+
+        .sapUiTableTr > td:nth-child(2){
+            padding-left: 20px !important;  
+            padding-right: 20px !important
+        }
+
+        .sapUiTableTr > td:nth-child(4){
+            padding-left: 20px !important;  
+            padding-right: 20px !important
+        }
+    }
+
+    
+}
+
+.sapUiSizeCompact .sapMSltPicker-CTX .sapMSelectList .sapMSelectListRow .sapMSelectListFirstCell, .sapUiSizeCompact .sapMSltPicker-CTX .sapMSelectList .sapMSelectListRow {
+    justify-content: space-between;
+    .sapMSelectListCell{
+        width:auto !important;
+        height: auto;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        display: block;
+        box-sizing: border-box;
+        &:last-child {
+            text-align: end;
+        }
+    }
+} 
+/* 모든 메뉴 내비게이션 커스터마이즈 */
+.allMenu-menuBox{
+    width: calc(100vw/5) !important;
+    padding-left : 2.5rem;
+    padding-right : 2.5rem;
+    padding-top : 0.5rem;
+    padding-bottom : 1.5rem;
+    
+    
+}
+.allMenu-titleBox{
+    height: 80px !important;
+    border-bottom : 1px solid #dddddd;
+    justify-content: center;
+    margin-bottom : 20px !important;
+
+    .sapMLabel{
+        font-weight: bold;
+        font-size: 25px;
+    }
+}
+.allMenu-submenuBox{
+    height: 50px !important;
+    justify-content: center;    
+
+    .sapMLnk{
+        margin-left: 10px;
+        font-size: 18px;
+        font-weight: 500;
+        color: #212121;
+        text-decoration: none !important;
+    }
+
+    .sapMLnk:hover,
+    .sapMLnk:focus{
+        color: #444444 !important;
+        text-decoration: none !important;
+        cursor: pointer !important;
+    }
+
+    &.select{
+        background-color: #f7f9fb !important;
+        border-radius: 10px !important;
+        .sapMLnk{
+            color:#2970F0 !important
+        }
+        .sapMLnkText{
+        font-weight: bold !important;
+        }
+
+        .sapMLnk:hover{
+            color: #2970F0 !important;
+            text-decoration: none !important;
+            cursor: pointer;
+        }
+    }
+}
+
+.allMenu-submenuBox:hover{
+    background-color: #f7f9fb !important;
+    border-radius: 10px !important;
+    cursor: pointer !important
+}
+
+
+
+/* 사이드내비게이션 커스터마이즈 */
+.sideMenu-select{
+    background-color: #f7f9fb !important;
+    border-radius: 10px !important;
+
+    &.sapMTreeItemBaseChildren {
+       .sapMLnk{
+        margin-left: 1rem !important;
+        }
+
+        .sapMLnkText{
+            font-size: 14px !important;
+        }
+    }
+
+    .sapMLnk{
+        color: #2970F0 !important;
+    }
+
+    .sapMLnkText{
+        font-weight: bold !important;
+    }
+
+    .sapMLnk:hover,
+    .sapMLnk:focus{
+        color: #2970F0 !important;
+        text-decoration: none !important;
+        cursor: pointer;
+    }
+}
+
+.sideMenu-customize{
+    width: 270px !important;
+    .sapMTreeItemBaseExpander {    
+        display: none !important;
+    }    
+
+    .sapMLnk{
+        text-decoration: none !important; 
+    }
+
+    .sapMTreeItemBase{
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+        padding-top: 0px !important;
+        padding-bottom: 0px !important;
+    }
+
+    .sapMTreeItemBaseChildren{
+        .sapMLnk{
+        color: #444444 ;
+        margin-left: 1rem;
+        }
+        .sapMLnkText{
+            font-size: 14px !important;
+            font-weight: 400 !important;
+        }
+
+        .sapMLnk:hover{
+            color: #444444 ;
+            text-decoration: none !important;
+            cursor: pointer;
+        }
+    }
+
+    .sapMLnk:hover{
+        color: inherit !important;
+        text-decoration: none !important;
+        cursor: pointer;
+    }
+
+    .sapUiSizeCompact .sapMTreeItemBase:hover{
+        background-color: #f7f9fb !important;
+        border-radius: 10px !important;
+    }
+    .sapMLIBHoverable:hover {
+        background-color: #f7f9fb !important;
+        border-radius: 10px !important;
+    }
+}
+
+.icon-right{
+    margin-left: auto;
+}
+
+.custom-memo-searchField{
+    background-color: #f7f9fb;
+    height: 40px;
+}
+
+
+.custom-memo-list{
+    border: none;
+}
+
+.custom-memo-card{
+    padding: 16px;
+    margin: 8px 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    border-radius:  10px;
+    height: 120px;
+}
+
+.custom-memo-title{
+    font-size: 15px;
+    font-weight: bold;
+    color: #333;
+    line-height: 2;
+}
+
+.custom-memo-content{
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #333;
+    flex-grow: 1;
+}
+
+/*프로젝트 마스터관리 page 배경*/
+.custom-project-page{
+    background: #ffffff !important;
+}
+
+/* .custom-memo-button1{
+    background-color: #F4F4F4 !important;
+    border-radius : 5px;
+    height: 40px;
+    width: 190px;
+}
+.custom-memo-button2{
+    color: #FFFFFF !important;
+    background-color: #333333 !important;
+    border-radius : 5px;
+    height: 40px;
+    width: 190px;
+} */
+
+/* 권한관리에서 입력하지 않을 경우에 배경과 선 지우기 */
+.custom-datapicker{
+    .sapMInputBaseReadonlyWrapper{
+        border : none !important;
+    }
+    .sapMInputBaseInner{
+        background: white !important;
+    }
+
+    &.error{
+        .sapMInputBaseInner{
+        background: transparent !important;
+        }   
+    }
+    
+}
+
+.custom-no-data{
+    .sapUiTableRow {
+        .sapUiTableCell:has([data-value="hide"]) {
+            opacity: 0.6;
+            background-image: url(../resource/image/pattern_nodata.png);
+            background-repeat: repeat;
+
+            
+            .sapMText,
+            .sapTntInfoLabel,
+            .sapUiIcon {
+                display:none;
+                color: transparent !important                
+            }
+
+            .sapMCbBg{
+                background-color: transparent !important;
+                border: transparent !important;
+            }
+        }
+    }
+}
+
+.customObjectStatusLarge {
+    flex : 1 1 0%;
+    .sapMObjStatusText{
+        font-size: 45px !important;
+        padding: 10px !important;
+        color: #fa4646 !important
+    }
+
+    .sapMObjStatusWrapper{
+        height: 35px !important;
+        width: 100%;
+        justify-content: center;
+        border : none !important;
+        background-color : inherit !important
+    }
+}
+.custom-projectmap-popover {
+    .sapMPopoverCont {
+        padding: 0.75rem;
+        min-height: 50px;
+    }
+}
+
+.custom-projectmap-popover-button{
+    margin-top: auto;
+    gap: 0.5rem;
+}
+
+.word-break-all{
+    word-break: keep-all !important;
+}
+
+.fragmentSearchBoxPadding{
+    padding-bottom: 0rem !important;
+}
+
+.custom-height-auto{
+    height:  36px !important;
+
+    .sapUiTableRowSelectionCell{
+        height: 36px !important;  
+    }
+
+    &.two{
+        height: 3.5rem !important;    
+        .sapUiTableCellInner{
+            max-height: 4rem !important;
+        }  
+
+        .sapUiTableRowSelectionCell{
+            height: 3.5rem !important;  
+        }
+    }
+
+}
+
+.custom-wg-project-no{
+    
+    &.blue{
+        color: #0064D9 !important;
+    }
+
+    &.green{
+        color: #03bf2d !important;
+    }
+}
+
+/* 메인 문의하기 팝업 */
+.custom-inquiry-dialog{
+    .sapMDialogFooter{
+        height: 5rem !important;
+    }
+    .custom-inquiry-page {
+        height: 100% !important;
+        .sapMScrollContScroll {
+            height: 100% !important;
+        }
+    }
+}
+.custom-inquiry-search-box{
+ border-radius: 5px;
+ background-color: #EbF7FF;
+ padding: 5px 6px 5px 20px;
+ display: flex;
+ align-items: center;
+
+   
+    .custom-inquiry-search-box-input{
+        .sapMInputBaseContentWrapper{
+            &:before{
+                 background-color: #EbF7FF !important;
+                 border-color: unset !important;
+            }
+            &:hover{
+                background-color: red !important;
+                border-color: unset !important;
+                box-shadow : unset !important;
+                background : unset !important;
+            }
+            &:active{
+                background-color: #EbF7FF !important;
+                border-color: unset !important;
+            }
+            &:focus-visible{
+                outline: none !important;
+            }
+        }
+    }
+    .sapMFocus.sapMInputBase .sapMInputBaseContentWrapper:not(.sapMInputBaseDisabledWrapper)::before{
+        border: none !important;   
+    }
+
+    .custom-inquiry-search-box-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+        width: 110px;
+        background: #fff;
+        border-radius: 5px;
+            .sapMBtnInner{
+                color: #2970F0 !important;
+                font-weight: 500;
+                border: none;
+                align-content: center;
+            }
+        .sapMBtnContent{
+            line-height: 1.8rem;
+        }
+       .sapMBtnInner:hover{
+            color: #2970F0 !important;
+        }
+    }
+
+    .sapMInputBaseContentWrapper:not(.sapMInputBaseReadonlyWrapper):not(.sapMInputBaseContentWrapperState){
+        box-shadow: unset;
+     }
+
+    .sapUiIcon::before{
+        color: #2970f0;
+        font-size: 20px;
+    }
+    .sapMInputBaseContentWrapper{
+        background: unset;
+        background-color:unset;
+        border: unset;
+    }
+    .sapMInputBaseInner[placeholder]{
+        color: #60A1FF !important;
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        z-index: 2 !important
+    }
+}
+
+.custom-inquiry-mg-title{
+    font-weight : bold;
+}
+
+.custom-inquiry-depth-btn {
+    /* min-width: 7.5rem; */
+    height: 2.5rem !important;
+    padding: 0 !important;
+
+    .sapMBtnInner {
+        padding: 0 1.563rem !important;
+        align-items: center;
+        height: inherit;
+        color: var(--custom_black1) !important;
+        /* font-size: 1rem; */
+        font-weight: 500;
+        background-color: #f4f4f4 !important;
+        border-color: #f4f4f4 !important;
+        border-radius: 0.313rem;
+        &.sapMToggleBtnPressed {
+            color: var(--custom_black9) !important;
+            font-weight: 700;
+            background-color: var(--custom_black1) !important;
+            border: var(--custom_black1);
+            border-radius: 0.313rem;
+        }
+    }
+    &.custom-mg {
+        height: 2rem !important;
+        .sapMBtnInner {
+            padding: 0 1rem !important;
+        }
+    }
+}
+.custom-inquiry-btn-default{
+   .sapMBtnInner{
+            height: 40px !important;
+            width: 120px !important;
+            background: #ffffff !important;
+            color: #333333 !important;
+            bottom: 12px !important;
+            border-color: #dddddd !important;
+            .sapMBtnContent{
+                align-content: center;
+            }
+            &:hover{
+                background: #ffffff !important;
+                border-color: #dddddd !important;
+                color: #333333 !important;
+            }
+        }
+}
+.custom-inquiry-btn-ghost{
+    .sapMBtnInner{
+            height: 40px;
+            width: 120px;
+            background: #2970F0;
+            color: #FFFFFF;
+            bottom: 12px;
+            .sapMBtnContent{
+                align-content: center;
+            }
+            &:hover{
+                background: #2970F0 !important;
+                border-color: #FFFFFF !important;
+                color: #FFFFFF !important;
+            }
+        }
+}
+
+.custom-inquiry-footer{
+    border: none !important;
+    height: 3.5rem !important;
+}
+
+.custom-inquiry-link:focus{
+    color: #212121 !important;
+}
+
+.custom-inquiry-upload-table{
+    border: none !important;
+   
+    .sapUiTableCCnt{
+        height: 85px;
+        padding-bottom : 40px !important
+    }
+    .sapUiTableCtrlScroll{
+        border-spacing : 0 4px !important;
+        border-radius: 5px;
+    }
+    .sapUiTableCellFirst{
+        border-left: 1px solid #dddd !important;
+        border-top-left-radius: 5px;
+        border-bottom-left-radius: 5px;
+    }
+    .sapUiTableCellLast{
+        border-right: 1px solid #dddd !important;
+        border-top-right-radius: 5px;
+        border-bottom-right-radius: 5px;
+    }
+    .sapUiTableCell{
+        border-bottom: 1px solid #ddd !important;
+        border-top: 1px solid #ddd !important;
+        border-right: none;
+       
+    }
+    .sapUiTableCellDummy{
+        border : unset;
+    }
+    .sapUiTableCCnt{
+        border-bottom: none !important
+    }
+    .sapMBtnInner {
+        border: none !important;
+    }
+        border-collapse: separate !important;
+     
+        .sapUiTableCtrlEmpty{
+            display: none !important;
+        }
+}
+
+.custom-inquiry-toolbar{
+    height: 55px !important;
+    padding-top: 15px !important;
+    border-bottom: 1px solid #212121 !important;
+}
+.custom-inquiry-panel{
+    position: relative;
+    .sapMPanelWrappingDiv .sapUiIcon{
+        left: 95% !important;
+        &:before{
+            content : '\e058' !important;
+            font-family: "SAP-icons";
+            color : #212121 !important;
+            line-height: 1rem !important;
+        }
+    
+    }
+    .sapMText {
+        font-weight: 600;
+        color: #2970f0;;
+    }
+    .sapMPanelHdr:before{
+        content: 'Q';
+        display: flex;
+        position: absolute;
+        left: 15px;
+        font-weight: 600;
+    }
+    .sapMPanelHdr{
+        font-weight: 400;
+    }
+    .sapMPanelWrappingDiv{
+        border-radius: 0px !important;
+       
+    }
+    .sapMPanelContent {
+        background: #f7f9fb;
+        border-radius: 10px;
+        margin-top : 5px;
+    }
+
+    .sapMPanelContent {
+    p{
+        margin-left: 21px !important;
+        color : #2970f0;
+    }
+
+    }
+        .sapMTitle {
+        margin-left: 21px !important;
+        color: #2970F0;
+        font-weight: 500;
+        
+        }
+    }
+
+.custom-inquiry-table{
+    .custom-iquiry-table-date{
+         color: #888888;
+    }
+    .sapUiTableCtrlScr{
+        border-top: 1px solid !important;
+    }
+    .sapUiTableCCnt{
+        height: 100% !important;
+    }
+    .sapUiTableLastRow{
+        .sapUiTableCell {
+            border-bottom: none !important;
+        }
+    }
+    .sapUiTableCell {
+        border-top: none;
+        border-right: none;
+        border-bottom: 1px solid #dddddd;
+    }
+    .sapUiTableCellDummy{
+        border: none !important
+    }
+    .custom-iquiry-table-text{
+        color: #3182F6;
+    }
+    .sapMScrollContScroll{
+        height: 470px;
+    }
+    .sapUiTableRow{
+        height: 70px !important;
+    }
+    /* .sapUiTableCCnt{
+        height: auto !important;
+    } */
+    .custom-inquiry-table-status-wait{
+        border: 1px solid #dddddd;
+        border-radius: 5px;
+        width: 75px;
+        height: 25px;
+        color: #AAAAAA;
+    }
+    .custom-inquiry-table-status-com{
+        border: 1px solid #2d99ff;
+        border-radius: 5px;
+        width: 75px;
+        height: 25px;
+        color: #3182f6;
+    }
+}
+    
+
+
+/* ==================== 기타(조정이 필요한 부분) ==================== */
+/* .sapMCrslControlsBorder-Solid {
+    border: none !important;
+} */

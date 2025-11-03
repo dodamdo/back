@@ -1,0 +1,291 @@
+<mvc:View controllerName="bix.master.faq.controller.InquiryDetail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:unified="sap.ui.unified"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    xmlns:richtexteditor="sap.ui.richtexteditor"
+    xmlns:mdc="sap.ui.mdc"
+    xmlns:upload="sap.m.upload"
+    xmlns:plugin="sap.m.plugins"
+    xmlns:dnd="sap.ui.core.dnd" busyIndicatorDelay="0" width="100%" height="100%"
+    displayBlock="true">
+    <Page class="sapUiContentPadding " showFooter="true" showHeader="false">
+        <content>
+            <form:SimpleForm id='inquiryHeaderSimpleForm' editable="true" layout="ColumnLayout"
+                class="custom-search-container">
+                <form:content>
+                    <OverflowToolbar height="50px">
+                        <HBox width="100%" height="100%" fitContainer="true" alignItems="Center">
+                            <core:Icon src="sap-icon://undo" press=".onBack" width="36px"
+                                height="36px" class="back-icon" />
+                            <Title text="유저 문의" class="custom-mg-title sapUiSmallMarginBegin" />
+                            <VBox width="100%" height="100%" fitContainer="true" renderType="Bare"
+                                justifyContent="Center">
+                                <OverflowToolbar style="Clear" width="100%"
+                                    class="sapUiTinyMarginBegin">
+                                    <Text text="{cm>createdBy}" tooltip="{cm>createdBy}" />
+                                    <ToolbarSeparator />
+                                    <Text text="{cm>createdAt}" tooltip="{cm>createdAt}" />
+                                    <ToolbarSeparator />
+                                    <Text text="{cm>category/name}" />
+                                    <ToolbarSeparator />
+                                    <Text text="{cm>status/name}" />
+                                    <ToolbarSeparator />
+                                </OverflowToolbar>
+                            </VBox>
+                        </HBox>
+                    </OverflowToolbar>
+                </form:content>
+            </form:SimpleForm>
+            <FlexBox width="100%" height="calc(100% - 12vh)" class="sapUiSmallMarginTop">
+                <FlexBox width="80%" height="100%" class="sapUiSmallMarginEnd">
+                    <Panel expanded="true" width="100%" height="100%" class="sapUiContentPadding">
+                        <VBox fitContainer="true" width="100%" height="100%"
+                            items="{path : 'answerTreeModel>/', templateShareable : false}">
+                            <items>
+                                <form:SimpleForm editable="true" layout="GridLayout"
+                                    class="custom-simpleForm custom-inquiry-simpleForm">
+                                    <form:content>
+                                        <VBox height="100%" width="100%" renderType="Bare"
+                                            fitContainer="true">
+                                            <VBox width="100%" height="100%" fitContainer="true"
+                                                renderType="Bare" justifyContent="Center">
+                                                <OverflowToolbar style="Clear" width="100%"
+                                                    height="40px">
+                                                    <Text text="{answerTreeModel>category/name}"
+                                                        class="custom-inquiry-simpleForm-text"
+                                                        visible="true" />
+                                                    <Text
+                                                        text="{path : 'answerTreeModel>createdAt', formatter : '.onDateFormat'}"
+                                                        tooltip="{answerTreeModel>createdAt}" />
+                                                    <ToolbarSpacer />
+                                                    <Text text="{answerTreeModel>status/name}"
+                                                        visible="{= !${answerTreeModel>Answer} &amp;&amp; %{answerTreeModel>status/name} === '답변 대기'}"
+                                                        class="custom-inquiry-simpleForm-status-wait"
+                                                        textAlign="Center" />
+                                                    <Text text="{answerTreeModel>status/name}"
+                                                        visible="{= %{answerTreeModel>status/name} === '답변 완료' ? true : false }"
+                                                        class="custom-inquiry-simpleForm-status-com"
+                                                        textAlign="Center" />
+                                                </OverflowToolbar>
+                                                <Title text="{answerTreeModel>title}"
+                                                    tooltip="{answerTreeModel>title}"
+                                                    level="Auto"
+                                                    class="custom-mg-title sapUiSmallMarginBegin" />
+                                            </VBox>
+                                            <HBox
+                                                items="{path: 'answerTreeModel>files', templateShareable : false}"
+                                                class="sapUiSmallMarginBegin">
+                                                <items>
+                                                    <Link icon="sap-icon://attachment"
+                                                        text="{answerTreeModel>name}"
+                                                        subtle="true" class="custom-inquiry-link"
+                                                        press="onDownloadFile" />
+                                                </items>
+                                                <layoutData>
+                                                    <layout:GridData span="XL12 L12 M12 S12" />
+                                                </layoutData>
+                                            </HBox>
+                                            <VBox
+                                                class="sapUiContentPadding sapUiSmallMarginEnd">
+                                                <core:HTML content="{answerTreeModel>description}"
+                                                    preferDOM="false" sanitizeContent="false"
+                                                    id="detailHtml"
+                                                />
+                                                <layoutData>
+                                                    <layout:GridData span="XL12 L12 M12 S12" />
+                                                </layoutData>
+                                            </VBox>
+                                            <OverflowToolbar />
+                                        </VBox>
+                                    </form:content>
+                                </form:SimpleForm>
+                            </items>
+                        </VBox>
+                    </Panel>
+                </FlexBox>
+                <FlexBox width="100%" height="100%">
+                    <Panel expanded="true" width="100%" height="100%" class="sapUiContentPadding">
+                        <form:SimpleForm id="answerSimpleForm" layout="ResponsiveGridLayout"
+                            editable="true" class="custom-simpleForm sapUiNoContentPadding">
+                            <form:content>
+                                <OverflowToolbar height="30px">
+                                    <HBox width="100%" height="100%" fitContainer="true"
+                                        alignItems="Center">
+                                        <Title text="답변 하기" class="custom-mg-title" />
+                                    </HBox>
+                                </OverflowToolbar>
+                                <Text text="제목" class="custom-mg-tx">
+                                    <layoutData>
+                                        <layout:GridData span="XL2 L2 M2 S12" />
+                                    </layoutData>
+                                </Text>
+                                <mdc:Field width="100%"
+                                    editMode="{= ${uiModel>/edit} ? 'Display' : 'Editable'}">
+                                    <mdc:contentEdit>
+                                        <Input value="{cm>title}" valueLiveUpdate="true" />
+                                    </mdc:contentEdit>
+                                    <mdc:contentDisplay>
+                                        <Text text="{cm>title}" />
+                                    </mdc:contentDisplay>
+                                    <mdc:layoutData>
+                                        <layout:GridData span="XL10 L10 M10 S12" />
+                                    </mdc:layoutData>
+                                </mdc:Field>
+                                <Text text="내용" class="custom-mg-tx">
+                                    <layoutData>
+                                        <layout:GridData span="XL2 L2 M2 S12" linebreakM="true" />
+                                    </layoutData>
+                                </Text>
+                                <VBox width="100%" height="100%" justifyContent="End"
+                                    fitContainer="true">
+                                    <ScrollContainer visible="{uiModel>/edit}"
+                                        height="calc(100vh - 40rem)" horizontal="true"
+                                        vertical="true">
+                                        <core:HTML id="answerContent" content="{cm>description}"
+                                            preferDOM="false" sanitizeContent="false" />
+                                    </ScrollContainer>
+                                    <richtexteditor:RichTextEditor id="answerRichTextEditor"
+                                        visible="{= !${uiModel>/edit}}"
+                                        height="calc(100vh - 40rem)" value="{cm>description}"
+                                        editorType="TinyMCE6" sanitizeValue="false"
+                                        beforeEditorInit=".onBeforeEditorInit"
+                                        readyRecurring=".onEditorReady" busyIndicatorDelay="0"
+                                        showGroupFont="false" showGroupTextAlign="true"
+                                        showGroupStructure="true" showGroupUndo="true"
+                                        showGroupLink="true" />
+                                    <layoutData>
+                                        <layout:GridData span="XL10 L10 M10 S12" />
+                                    </layoutData>
+                                </VBox>
+                                <Text text="첨부파일" class="custom-mg-tx"
+                                    visible="{path:'files',targetType:'any',formatter:'.isFileVisible'}">
+                                    <layoutData>
+                                        <layout:GridData span="XL2 L2 M2 S12" linebreak="true" />
+                                    </layoutData>
+                                </Text>
+                                <HBox width="100%" height="100%">
+                                    <table:Table rows="{cm>files}" id="answerUploadSetTable"
+                                        visible="{path:'files',targetType:'any',formatter:'.isFileVisible'}"
+                                        selectionMode="MultiToggle" width="100%">
+                                        <table:extension>
+                                            <OverflowToolbar width="100%" height="3rem"
+                                                style="Clear">
+                                                <Title text="{='첨부파일 ('+${uiModel>/fileCount}+')'} " />
+                                                <ToolbarSpacer />
+                                                <upload:ActionsPlaceholder
+                                                    id="uploadAnswerButton"
+                                                    visible="{=!${uiModel>/edit}}"
+                                                    placeholderFor="UploadButtonPlaceholder" />
+                                                <Button text="다운로드" visible="{uiModel>/edit}"
+                                                    enabled="false" press="onDownloadFiles" />
+                                                <Button text="삭제" visible="{=!${uiModel>/edit}}"
+                                                    enabled="false" press="onDeleteFiles" />
+                                            </OverflowToolbar>
+                                        </table:extension>
+                                        <table:dependents>
+                                            <plugin:UploadSetwithTable multiple="true"
+                                                beforeUploadStarts="onBeforeUploadStarts"
+                                                uploadCompleted="onUploadCompleted"
+                                                onActivated="onPluginActivated"
+                                                actions="uploadButton">
+                                                <upload:UploadItemConfiguration fileNamePath="name"
+                                                    mediaTypePath="type" urlPath="url"
+                                                    fileSizePath="size" />
+                                            </plugin:UploadSetwithTable>
+                                        </table:dependents>
+                                        <table:dragDropConfig>
+                                            <dnd:DragDropInfo enabled="false" />
+                                        </table:dragDropConfig>
+                                        <table:rowMode>
+                                            <rowmodes:Fixed rowCount="3" rowContentHeight="64" />
+                                        </table:rowMode>
+                                        <table:columns>
+                                            <table:Column width="5rem">
+                                                <Label text="썸네일" textAlign="Center" width="100%" />
+                                                <table:template>
+                                                    <HBox justifyContent="Center">
+                                                        <Image
+                                                            src="{parts: ['cm>ID','cm>url'],formatter: '.formatFilePath'}"
+                                                            visible="{path: 'cm>type',targetType : 'any',formatter: '.formatImageVisible' }"
+                                                            class="sapMUSTItemImage sapMUSTItemIcon backgroundTransparent"
+                                                            height="3rem" />
+                                                        <core:Icon
+                                                            src="{parts: ['cm>type', 'cm>name'],formatter: '.formatFileIconSrc'}"
+                                                            visible="{path: 'cm>type',targetType : 'any',formatter: '.formatIconVisible'}"
+                                                            class="sapMUSTItemImage sapMUSTItemIcon"
+                                                            size="3rem" />
+                                                    </HBox>
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column width="auto">
+                                                <Label text="파일명" textAlign="Center" width="100%" />
+                                                <table:template>
+                                                    <Link text="{cm>name}" press="openPreview"
+                                                        class="custom-faq-noFocus" />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column width="30%">
+                                                <Label text="파일 유형" textAlign="Center" width="100%" />
+                                                <table:template>
+                                                    <Text text="{cm>type}" wrapping="false"
+                                                        tooltip="{type}" />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column width="15%">
+                                                <Label text="파일 크기" textAlign="Center" width="100%" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{path: 'cm>size', formatter: '.formatFileSize'}"
+                                                        textAlign="Center" />
+                                                </table:template>
+                                            </table:Column>
+                                        </table:columns>
+                                    </table:Table>
+                                    <layoutData>
+                                        <layout:GridData span="XL10 L10 M10 S12" />
+                                    </layoutData>
+                                </HBox>
+                            </form:content>
+                        </form:SimpleForm>
+                    </Panel>
+                </FlexBox>
+            </FlexBox>
+        </content>
+        <footer>
+            <OverflowToolbar class="custom-mg-footer" style="Clear">
+                <ToolbarSpacer />
+                <Button type="Accept" class="custom-mg-btn" icon="sap-icon://edit" text="수정"
+                    tooltip="수정" visible="{uiModel>/edit}" press=".onFooterButton($event,'edit')">
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+                <Button type="Accept" class="custom-mg-btn" icon="sap-icon://save" text="저장"
+                    tooltip="저장" enabled="{= ${uiModel>/save} &amp;&amp; !${uiModel>/hasError}}"
+                    visible="{=!${uiModel>/edit}}" press=".onFooterButton($event,'save')">
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+                <Button class="custom-mg-btn" icon="sap-icon://cancel" text="취소" tooltip="취소"
+                    visible="{=!${uiModel>/edit}}" press=".onFooterButton($event,'cancel')">
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+                <Button type="Accept" class="custom-mg-btn" icon="sap-icon://delete" text="삭제"
+                    tooltip="삭제" visible="{=!${uiModel>/edit}}"
+                    press=".onFooterButton($event,'delete')">
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

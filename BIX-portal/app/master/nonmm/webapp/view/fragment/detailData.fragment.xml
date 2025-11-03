@@ -1,0 +1,265 @@
+
+<core:FragmentDefinition 
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:tnt="sap.tnt"
+    width="100%"
+	height="100%"
+	busyIndicatorDelay="0">
+
+    <Dialog id="detailDataDialog" class="sapUiContentPadding" draggable="true" resizable="false" showHeader="false" busyIndicatorDelay="0"
+        contentWidth="auto" contentHeight="auto">
+        <content>
+            <FlexBox width="100%" height="100%" direction="Column" fitContainer="true" >
+                <OverflowToolbar width="100%" height="3rem" style="Standard" class="custom-dialog-toolbar" >
+                    <Title text="{='Non-MM Detail Data(총 ' + (${detailDataTableModel>/} ? ${detailDataTableModel>/}.length : 0) + ' 개)'}" class="custom-header-subtitle" />
+                    <ToolbarSpacer/>
+                    <Button id="closeButton" icon="sap-icon://decline" class="custom-button-color" />
+                </OverflowToolbar>
+                <table:Table
+                    id="nonMMDataTable"
+                    rows="{path:'nonMMDataTableModel>/'}"
+                    class="custom-table-container custom-table-header custom-table-body custom-pl-detail-table custom-uiTable-selection custom-inherit-height sapUiSmallMarginBottom"
+                    busyIndicatorDelay="0"
+                    selectionMode="None"
+                    noData=" "
+                >
+                    <table:rowMode>
+                        <rowmodes:Fixed rowCount="1" />
+                    </table:rowMode>
+
+                    <table:Column hAlign="Center">
+                        <Label text="목표" wrapping="true"/>
+                        <table:template>
+                            <Text emptyIndicatorMode="On"
+                                text="{
+                                    parts: [
+                                        {value:'target' },
+                                        {path: 'nonMMDataTableModel>target', targetType: 'any' },
+                                        {value:''},
+                                        {value:'target'}
+                                    ],
+                                    formatter: '.onFormatPerformance'
+                                }" 
+                                tooltip="{parts: [
+                                    {value:'targetTooltip'},
+                                    {path: 'nonMMDataTableModel>target', targetType: 'any' },
+                                    {value:''},
+                                    {value:'targetTooltip'}
+                                ],
+                                formatter: '.onFormatPerformance'}"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="Center">
+                        <Label text="실적 당월누계" wrapping="true"/>
+                        <table:template>
+                            <Text emptyIndicatorMode="On"
+                                text="{
+                                    parts: [
+                                        {value:''},
+                                        {path: 'nonMMDataTableModel>actualCurrAmt', targetType: 'any' }
+                                    ],
+                                    formatter: '.onFormatPerformance'
+                                }" 
+                                tooltip="{parts: [
+                                        {value:'tooltip'},
+                                        {path: 'nonMMDataTableModel>actualCurrAmt', targetType: 'any' },
+                                        {value:''},
+                                        {value:'tooltip'}
+                                    ],
+                                    formatter: '.onFormatPerformance'
+                                }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="Center">
+                        <Label text="실적 전년동기" wrapping="true"/>
+                        <table:template>
+                            <Text emptyIndicatorMode="On"
+                                text="{
+                                    parts: [
+                                        {value:''},
+                                        {path: 'nonMMDataTableModel>actualLastAmt', targetType: 'any' }
+                                    ],
+                                    formatter: '.onFormatPerformance'
+                                }" 
+                                tooltip="{parts: [
+                                        {value:'tooltip'},
+                                        {path: 'nonMMDataTableModel>actualLastAmt', targetType: 'any' },
+                                        {value:''},
+                                        {value:'tooltip'}
+                                    ],
+                                    formatter: '.onFormatPerformance'
+                                }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="Center">
+                        <Label text="실적 GAP" wrapping="true"/>
+                        <table:template>
+                            <tnt:InfoLabel 
+                                text="{
+                                    parts: [
+                                        {value: 'infoLabel'},
+                                        {path: 'nonMMDataTableModel>actualCurrAmt', targetType: 'any' },
+                                        {path: 'nonMMDataTableModel>actualLastAmt', targetType: 'any' },
+                                        {value: 'infoLabel'}
+                                    ],
+                                    formatter: '.onFormatPerformance'
+                                }" 
+                                tooltip="{parts: [
+                                        {value:'tooltip'},
+                                        {path: 'nonMMDataTableModel>actualCurrAmt', targetType: 'any' },
+                                        {path: 'nonMMDataTableModel>actualLastAmt', targetType: 'any' },
+                                        {value:'tooltip'}
+                                    ],
+                                    formatter: '.onFormatPerformance'
+                                }"
+                                colorScheme="{
+                                    parts: [
+                                        {path: 'nonMMDataTableModel>actualCurrAmt', targetType: 'any' },
+                                        {path: 'nonMMDataTableModel>actualLastAmt', targetType: 'any' },
+                                        {value: ''}
+                                    ],
+                                    formatter: '.onFormatInfoLabel'}"
+                                icon="{
+                                    parts: [
+                                        {path: 'nonMMDataTableModel>actualCurrAmt', targetType: 'any' },
+                                        {path: 'nonMMDataTableModel>actualLastAmt', targetType: 'any' },
+                                        {value: 'icon'}
+                                    ],
+                                    formatter: '.onFormatInfoLabel'}"
+                                width="100%"
+                                class="custom-pl-cell-color"
+                            />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="Center">
+                        <Label text="진척도 당월누계" wrapping="true"/>
+                        <table:template>
+                            <Text emptyIndicatorMode="On"
+                                text="{
+                                    parts: [
+                                        {value:'percent'},
+                                        {path: 'nonMMDataTableModel>actualCurrRate', targetType: 'any' },
+                                        {value:''},
+                                        {value:''}
+                                    ],
+                                    formatter: '.onFormatPerformance'
+                                }"
+                                tooltip="{
+                                    parts: [
+                                        {value:'percent'},
+                                        {path: 'nonMMDataTableModel>actualCurrRate', targetType: 'any' },
+                                        {value:''},
+                                        {value:'tooltip'}
+                                    ],
+                                    formatter: '.onFormatPerformance'
+                                }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="Center">
+                        <Label text="진척도 전년동기" wrapping="true"/>
+                        <table:template>
+                            <Text emptyIndicatorMode="On"
+                                text="{
+                                    parts: [
+                                        {value:'percent'},
+                                        {path: 'nonMMDataTableModel>actualLastRate', targetType: 'any' },
+                                        {value:''},
+                                        {value:''}
+                                    ],
+                                    formatter: '.onFormatPerformance'
+                                }"
+                                tooltip="{
+                                    parts: [
+                                        {value:'percent'},
+                                        {path: 'nonMMDataTableModel>actualLastRate', targetType: 'any' },
+                                        {value:''},
+                                        {value:'tooltip'}
+                                    ],
+                                    formatter: '.onFormatPerformance'
+                                }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="Center">
+                        <Label text="진척도 GAP" wrapping="true"/>
+                        <table:template>
+                            <tnt:InfoLabel 
+                                text="{
+                                    parts: [
+                                        {value:'percent'},
+                                        {path: 'nonMMDataTableModel>actualCurrRate', targetType: 'any' },
+                                        {path: 'nonMMDataTableModel>actualLastRate', targetType: 'any' },
+                                        {value: 'infoLabel'}
+                                    ],
+                                    formatter: '.onFormatPerformance'
+                                }" 
+                                tooltip="{parts: [
+                                        {value:'percent'},
+                                        {path: 'nonMMDataTableModel>actualCurrRate', targetType: 'any' },
+                                        {path: 'nonMMDataTableModel>actualLastRate', targetType: 'any' },
+                                        {value:'tooltip'}
+                                    ],
+                                    formatter: '.onFormatPerformance'
+                                }"
+                                colorScheme="{
+                                    parts: [
+                                        {path: 'nonMMDataTableModel>actualCurrRate', targetType: 'any' },
+                                        {path: 'nonMMDataTableModel>actualLastRate', targetType: 'any' },
+                                        {value: ''}
+                                    ],
+                                    formatter: '.onFormatInfoLabel'}"
+                                icon="{
+                                    parts: [
+                                        {path: 'nonMMDataTableModel>actualCurrRate', targetType: 'any' },
+                                        {path: 'nonMMDataTableModel>actualLastRate', targetType: 'any' },
+                                        {value: 'icon'}
+                                    ],
+                                    formatter: '.onFormatInfoLabel'}"
+                                width="100%"
+                                class="custom-pl-cell-color"
+                            />
+                        </table:template>
+                    </table:Column>
+                </table:Table>
+                <table:Table
+                    id="table"
+                    rows="{path:'detailDataTableModel>/'}"
+                    class="custom-table-container custom-table-header custom-table-body custom-pl-detail-table custom-uiTable-selection custom-inherit-height"
+                    busyIndicatorDelay="0"
+                    selectionMode="None"
+                    noData=" "
+                >
+                </table:Table>
+            </FlexBox>
+
+            <FlexBox width="100%" direction="Row" fitContainer="true" justifyContent="End" class="sapUiSmallMarginTop">
+                <Button id="saveButton" press=".onSaveFragment" width="auto" type="Emphasized" text="등록" class="custom-button-color custom-button-size sapUiTinyMarginBegin" />
+                <Button id="cancelButton" width="auto" type="Ghost" text="취소" class="custom-button-color custom-button-size sapUiTinyMarginBegin" />
+            </FlexBox>        
+        </content>
+    </Dialog>
+</core:FragmentDefinition>

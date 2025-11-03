@@ -1,0 +1,71 @@
+<mvc:View controllerName="bix.card.report.newRegist.card"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form" 
+    height="100%" 
+    width="100%" 
+    displayBlock="true">
+    <form:SimpleForm id="cardContent" class="custom-back-white">
+        <form:content>
+            <VBox>
+                <VBox class="custom-card-box-padding ">
+                    <HBox visible="{=!!${Model>/first}}" wrap="Wrap" class="sapUiTinyMarginBottom">
+                        <HBox>
+                            <VBox justifyContent="Center">
+                                <core:Icon src="sap-icon://circle-task-2" size="0.5rem" />
+                            </VBox>
+                            <HBox class="custom-card-box-one-line sapUiTinyMarginBegin" wrap="Wrap" renderType="Bare" alignContent="Center">
+                                <Text emptyIndicatorMode="On" text="{Model>/first/BIZ_OPP_NM} " />
+                                <Text emptyIndicatorMode="On" text="({path: 'Model>/first/TOTAL_TARGET_AMT', formatter: '._formatTotal'}억)" class="custom-negative-state2" />
+                            </HBox>
+                        </HBox>
+                    </HBox>
+
+                    <HBox visible="{=!!${Model>/second}}" wrap="Wrap" class="sapUiTinyMarginBottom">
+                        <HBox>
+                            <VBox justifyContent="Center">
+                                <core:Icon src="sap-icon://circle-task-2" size="0.5rem" />
+                            </VBox>
+                            <HBox class="custom-card-box-one-line sapUiTinyMarginBegin" wrap="Wrap" renderType="Bare" alignContent="Center">
+                                <Text emptyIndicatorMode="On" text="{Model>/second/BIZ_OPP_NM} " />
+                                <Text emptyIndicatorMode="On" text="({path: 'Model>/second/TOTAL_TARGET_AMT', formatter: '._formatTotal'}억)" class="custom-negative-state2" />
+                            </HBox>
+                        </HBox>
+                    </HBox>
+
+                    <HBox visible="{=!!${Model>/third}}" wrap="Wrap" class="sapUiTinyMarginBottom">
+                        <HBox>
+                            <VBox justifyContent="Center">
+                                <core:Icon src="sap-icon://circle-task-2" size="0.5rem" />
+                            </VBox>
+                            <HBox class="custom-card-box-one-line sapUiTinyMarginBegin" wrap="Wrap" renderType="Bare" alignContent="Center">
+                                <Text emptyIndicatorMode="On" text="{Model>/third/BIZ_OPP_NM} " />
+                                <Text emptyIndicatorMode="On" text="({path: 'Model>/third/TOTAL_TARGET_AMT', formatter: '._formatTotal'}억)" class="custom-negative-state2" />
+                            </HBox>
+                        </HBox>
+                    </HBox>
+
+                    <HBox visible="{=!!${Model>/forth}}" wrap="Wrap" class="sapUiTinyMarginBottom">
+                        <HBox>
+                            <VBox justifyContent="Center">
+                                <core:Icon src="sap-icon://circle-task-2" size="0.5rem" />
+                            </VBox>
+                            <HBox class="custom-card-box-one-line sapUiTinyMarginBegin" wrap="Wrap" renderType="Bare" alignContent="Center">
+                                <Text emptyIndicatorMode="On" text="{Model>/forth/BIZ_OPP_NM} " />
+                                <Text emptyIndicatorMode="On" text="({path: 'Model>/forth/TOTAL_TARGET_AMT', formatter: '._formatTotal'}억)" class="custom-negative-state2" />
+                            </HBox>
+                        </HBox>
+                    </HBox>
+
+                    <HBox visible="{=!!${Model>/etcName}}">
+                        <HBox>
+                            <Text emptyIndicatorMode="On" text="기타 : {Model>/etcName} 등 {Model>/etcCount}건" />
+                            <Text emptyIndicatorMode="On" text="({path: 'Model>/etcAmount', formatter: '._formatTotal'}억)" class="sapUiTinyMarginBegin" />
+                        </HBox>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </form:content>
+    </form:SimpleForm>
+</mvc:View>

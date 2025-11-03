@@ -1,0 +1,186 @@
+<mvc:View controllerName="bix.sga.labor.controller.BrForecast"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:core="sap.ui.core"
+    xmlns:mdc="sap.ui.mdc" busyIndicatorDelay="0" displayBlock="true" width="100%" height="100%">
+    <table:Table
+        id="table"
+        selectionMode="Single"
+        selectionBehavior="RowOnly"
+        firstVisibleRowChanged="onRowsUpdated"
+        class="custom-mg-uiTable custom-selection-uiTable custom-table-rounding-border" 
+        busyIndicatorDelay="0"
+        rows="{path:'brTableModel>/'}"     
+        cellClick=".onBillingRateDetailDialogOpen">     
+        <table:rowMode>
+            <rowmodes:Auto />
+        </table:rowMode>
+
+        <table:columns>
+            <table:Column  hAlign="Center" width="12rem" autoResizable="true" class="custom-colspan2" visible="{tableVisibleModel>/div}">
+                <table:multiLabels>
+                    <Label text="부문" wrapping="true"/>
+                    <Label  text=""/>
+                </table:multiLabels>
+                <table:template>
+                    <Text emptyIndicatorMode='On'  text="{brTableModel>div_name}" wrapping="false" width="100%" textAlign="Center"/>
+                </table:template>
+                <table:customData>
+                    <core:CustomData key="mergeKey" value="div_name" />
+                </table:customData>
+            </table:Column>
+
+            <table:Column hAlign="Center" width="12rem" autoResizable="true" visible="{tableVisibleModel>/hdqt}">
+                <table:multiLabels>
+                    <Label text="본부" wrapping="true"/>
+                    <Label text=""/>
+                </table:multiLabels>
+                <table:template>
+                    <Text emptyIndicatorMode='On'   text="{brTableModel>hdqt_name}" wrapping="false" width="100%" textAlign="Center"/>
+                </table:template>
+                <table:customData>
+                    <core:CustomData key="mergeKey" value="hdqt_name" />
+                </table:customData>
+            </table:Column>
+
+            <table:Column  hAlign="Center" width="12rem" autoResizable="true" visible="{tableVisibleModel>/team}"> 
+                <table:multiLabels>
+                    <Label  text="조직" wrapping="true"/>
+                    <Label text=""/>
+                </table:multiLabels>
+                <table:template>
+                    <Text emptyIndicatorMode='On'   text="{brTableModel>team_name}" wrapping="false" width="100%" textAlign="Center"/>
+                </table:template>
+                <table:customData>
+                    <core:CustomData key="mergeKey" value="team_name" />
+                </table:customData>
+            </table:Column>
+
+            <table:Column  hAlign="Center" width="10rem" autoResizable="true">
+                <table:multiLabels>
+                    <Label  text="팀별 BR실적 (목표)" wrapping="true"/>
+                    <Label  text=""/>
+                </table:multiLabels>
+                <table:template>
+                    <Text emptyIndicatorMode='On'  
+                        text="{
+                            parts:[
+                                {path:'brTableModel>target', targetType: 'any'},
+                                {value:''},
+                                {value:'percent_goal'},
+                                {value:''}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                        tooltip="{
+                            parts:[
+                                {path:'brTableModel>target', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'},{value:''}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                        wrapping="false"
+                        width="100%"
+                        textAlign="End"
+                        
+                    />
+                </table:template>
+            </table:Column>
+
+            <table:Column  hAlign="Center" width="8rem" autoResizable="true" headerSpan="3">
+                <table:multiLabels>
+                    <Label text="팀별 BR 추정" wrapping="true"/>
+                    <Label  text="전체BR 추정"/>
+                </table:multiLabels>
+                <table:template>
+                    <Text emptyIndicatorMode='On'   
+                    text="{
+                                parts:[
+                                    {path:'brTableModel>forecast_value', targetType: 'any'},
+                                    {value:''},
+                                    {value:'percent'},{value:''}
+                                ],
+                                formatter: '.onFormatValue'
+                            }"
+                            tooltip="{
+                                parts:[
+                                    {path:'brTableModel>forecast_value', targetType: 'any'},
+                                    {value:''},
+                                    {value:'tooltip'},{value:''}
+                                ],
+                                formatter: '.onFormatValue'                                
+                            }"
+                            wrapping="false"
+                            width="100%"
+                            textAlign="End"
+                            />
+                </table:template>
+            </table:Column>
+
+            <table:Column  hAlign="Center" width="8rem" autoResizable="true" headerSpan="3">
+                <table:multiLabels>
+                    <Label  text="팀별 BR 추정" wrapping="true"/>
+                    <Label  text="확보 추정"/>
+                </table:multiLabels>
+                <table:template>
+                    <Text emptyIndicatorMode='On'  
+                    text="{
+                                parts:[
+                                    {path:'brTableModel>secured_value', targetType: 'any'},
+                                    {value:''},
+                                    {value:'percent'},{value:''}
+                                ],
+                                formatter: '.onFormatValue'
+                            }"
+                            tooltip="{
+                                parts:[
+                                    {path:'brTableModel>secured_value', targetType: 'any'},
+                                    {value:''},
+                                    {value:'tooltip'},{value:''}
+                                ],
+                                formatter: '.onFormatValue'                                
+                            }"
+                            wrapping="false"
+                            width="100%"
+                            textAlign="End"
+                            
+                        />
+
+                </table:template>
+            </table:Column>
+
+            <table:Column hAlign="Center" width="8rem" autoResizable="true" headerSpan="3">
+                <table:multiLabels>
+                    <Label text="팀별 BR 추정" wrapping="true"/>
+                    <Label text="미확보 추정"/>
+                </table:multiLabels>
+                <table:template>
+                    <Text emptyIndicatorMode='On'    text="{
+                                parts:[
+                                    {path:'brTableModel>not_secured_value', targetType: 'any'},
+                                    {value:''},
+                                    {value:'percent'},{value:''}
+                                ],
+                                formatter: '.onFormatValue'
+                            }"
+                            tooltip="{
+                                parts:[
+                                    {path:'brTableModel>not_secured_value', targetType: 'any'},
+                                    {value:''},
+                                    {value:'tooltip'},{value:''}
+                                ],
+                                formatter: '.onFormatValue'                                
+                            }"
+                            wrapping="false"
+                            width="100%"
+                            textAlign="End"
+                            
+                        />
+                </table:template>
+            </table:Column>                   
+        </table:columns>            
+    </table:Table>
+</mvc:View>

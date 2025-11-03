@@ -1,0 +1,144 @@
+<core:FragmentDefinition 
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+	busyIndicatorDelay="0"
+>
+    <Dialog id="registerMap" class="sapUiContentPadding" contentWidth="80%" >
+		<customHeader>
+			<OverflowToolbar>
+				<content>
+					<Title text="프로젝트 수기 관리" />
+					<ToolbarSpacer/>
+					<Button press=".onRegisterButton($event,'Close')" icon="sap-icon://decline" class="custom-button-color" />
+				</content>
+			</OverflowToolbar>
+		</customHeader>
+        <content>
+			<form:SimpleForm
+                editable="true"
+                class="custom-search-container"
+                visible="{=!${uiModel>/edit}}"
+            >
+                <form:content>
+                    <HBox
+                        class="custom-search-field-box"
+                        alignItems="Center"
+                    >
+                        <Label
+                            width="100%"
+                            text="프로젝트 번호"
+                            labelFor="projectNo"
+                        />
+                        <Input
+                            width="100%"
+                            value="{searchRegisterModel>/prj_no}"
+                        />
+                        <layoutData>
+                            <layout:GridData span="XL3 L3 M3 S12" />
+                        </layoutData>
+                    </HBox>
+                    <HBox
+                        class="custom-search-field-box"
+                        alignItems="Center"
+                    >
+                        <Label
+                            width="100%"
+                            text="프로젝트 명"
+                            labelFor="projectName"
+                        />
+                        <Input
+                            width="100%"
+                            value="{searchRegisterModel>/prj_nm}"
+                        />
+                        <layoutData>
+                            <layout:GridData span="XL3 L3 M3 S12" />
+                        </layoutData>
+                    </HBox>
+                    <HBox
+                        class="custom-search-field-box"
+                        alignItems="Center"
+                    >
+                        <Label
+                            width="100%"
+                            text="인터페이스 출처"
+                            labelFor="orgInput"
+                            tooltip="인터페이스 출처"
+                        />
+                        <Select width="100%" selectedKey="{searchRegisterModel>/if_source}" 
+                            forceSelection="false"
+                            items="{
+                                path: 'codeModel>/', 
+                                filters: [
+                                    { path: 'category', operator: 'EQ', value1: 'if_source' }
+                                ],
+                                templateShareable: true
+                            }" class="custom-mg-select">
+                            <core:Item key="{codeModel>value}" text="{codeModel>name}" />
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M2 S12" />
+                            </layoutData>
+                        </Select>
+                        <layoutData>
+                            <layout:GridData span="XL3 L3 M3 S12" />
+                        </layoutData>
+                    </HBox>
+
+                    <HBox
+                        width="100%"
+                        justifyContent="End"
+                        class="custom-search-btn-container"
+                    >
+                        <Button
+                            text="초기화"
+                            press=".onSearchRegister($event, 'refresh')"
+                            class="custom-mg-small-btn"
+                            icon="sap-icon://refresh"
+                        />
+                        <Button
+                            text="검색"
+                            type="Accept"
+                            press=".onSearchRegister($event, 'search')"
+                            class="custom-mg-small-btn"
+                            icon="sap-icon://search"
+                        />
+                        <layoutData>
+                            <layout:GridData span="XL3 L3 M3 S12" />
+                        </layoutData>
+                    </HBox>
+                </form:content>
+            </form:SimpleForm>
+			<VBox>
+				<table:Table
+					id="registerTable"
+					selectionMode="None"
+                    class="custom-mg-uiTable custom-table-rounding-border"
+                    showNoData="true"
+                    busyIndicatorDelay="0">
+
+					<table:columns>
+                        <table:Column headerSpan="1" width="100%">
+                            <table:template>
+                                <Text width="100%" wrapping="false" textAlign="Center"  />
+                            </table:template>
+                        </table:Column>
+					</table:columns>
+                </table:Table>
+			</VBox>
+        </content>
+
+		<FlexBox class="sapUiTinyMarginTop" width="100%" direction="Row" fitContainer="true" justifyContent="End">
+            <Button type="Emphasized" text="수정"
+                visible="{=${uiModel>/edit}}" 
+                class="custom-button-color custom-button-size sapUiTinyMarginBegin"
+                press=".onRegisterButton($event,'Edit')"/>
+            <Button type="Emphasized" text="등록" 
+                visible="{=!${uiModel>/edit}}"
+                class="custom-button-color custom-button-size sapUiTinyMarginBegin" 
+                press=".onRegisterButton($event,'Save')"/>
+            <Button type="Ghost" text="취소" class="custom-button-color custom-button-size sapUiTinyMarginBegin" press=".onRegisterButton($event,'Close')"/>
+        </FlexBox>
+    </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,264 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "bix.main",
+    "type": "application",
+    "i18n": {
+      "bundleUrl": "../../bix/portal/i18n/i18n.properties",
+      "supportedLocales": [
+        "ko",
+        "en"
+      ],
+      "fallbackLocale": "ko"
+    },
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.16.4",
+      "toolsId": "8605b675-2491-4897-b003-046776b1f2cb"
+    },
+    "dataSources": {
+      "plService": {
+        "uri": "../../../odata/v4/pl_api/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      },
+      "cmService": {
+        "uri": "../../../odata/v4/cm/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      },
+      "v2CmService": {
+        "uri": "../../../odata/v2/cm/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "2.0"
+        }
+      },
+      "sgaService": {
+				"uri": "../../../odata/v4/sga-api/",
+				"type": "OData",
+				"settings": {
+				"odataVersion": "4.0"
+				}
+			},
+      "publishService": {
+        "uri": "../../odata/v4/publish/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      },
+      "ifService": {
+        "uri": "../../odata/v4/interface/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      },
+      "widgetService": {
+        "uri": "../../odata/v4/widget/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.135",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.tnt": {},
+        "sap.ui.table": {},
+        "sap.uxap": {},
+        "sap.ui.layout": {},
+        "sap.ui.integration": {
+          "lazy": false
+        },
+        "sap.ui.unified": {
+          "lazy": false
+        },
+        "sap.ui.mdc": {
+          "lazy": false
+        }
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleUrl": "../../bix/portal/i18n/i18n.properties",
+          "supportedLocales": [
+            "ko",
+            "en"
+          ],
+          "fallbackLocale": "ko"
+        }
+      },
+      "pl": {
+        "dataSource": "plService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "cm": {
+        "dataSource": "cmService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "v2Cm": {
+        "dataSource": "v2CmService",
+        "preload": true,
+        "settings": {
+          "useBatch": true,
+          "withCredentials": true,
+          "defaultCountMode": "Inline"
+        }
+      },
+      "sga": {
+				"dataSource": "sgaService",
+				"preload": true,
+				"settings": {
+				"operationMode": "Server",
+				"autoExpandSelect": true,
+				"earlyRequests": true
+				}
+			},
+      "publish": {
+        "dataSource": "publishService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "if": {
+        "dataSource": "ifService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "widget": {
+        "dataSource": "widgetService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "componentUsages": {
+      "bix.common.dashboard": {
+        "name": "bix.common.dashboard",
+        "lazy": true
+      },
+      "bix.pl.overview": {
+        "name": "bix.pl.overview",
+        "lazy": true
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+        "controlId": "fcl",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "bix.main.view",
+        "bypassed": {
+          "target": "notFound"
+        },
+        "async": true
+      },
+      "routes": [],
+      "targets": {
+        "TargetPl": {
+          "type": "Component",
+          "usage": "bix.pl.overview",
+          "title": "PL",
+          "id": "Pl",
+          "controlAggregation": "midColumnPages",
+          "containerOptions": {
+            "propagateModel": true
+          }
+        },
+        "TargetDashboard": {
+          "type": "Component",
+          "usage": "bix.common.dashboard",
+          "title": "Home",
+          "id": "Home",
+          "controlAggregation": "midColumnPages",
+          "containerOptions": {
+            "propagateModel": true
+          }
+        },
+        "notFound": {
+          "id": "notFound",
+          "name": "NotFound",
+          "transition": "show",
+          "controlAggregation": "midColumnPages"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "bix.main.view.App",
+      "type": "XML",
+      "id": "App"
+    }
+  }
+}

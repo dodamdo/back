@@ -1,0 +1,116 @@
+<mvc:View controllerName="bix.master.project.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    busyIndicatorDelay="0" displayBlock="true" width="100%" height="100%">
+    <Page class="sapUiContentPadding" showFooter="true" showHeader="false" enableScrolling="false">
+        <content>
+            <form:SimpleForm editable="true" class="custom-search-container">
+                <form:content>
+                    <HBox gap="50px">
+                        <Title text="{= ${visibleModel>/tableTitle}} 관리" class="custom-mg-title">
+                        </Title>
+                        <HeaderContainer id="toggleContainer" showDividers="false" width="100%"
+                            class="depth-container">
+                            <ToggleButton press="onTogglePress" class="custom-depth-btn custom-mg"
+                                text="프로젝트 도메인" />
+                            <ToggleButton press="onTogglePress" class="custom-depth-btn custom-mg"
+                                text="Account" />
+                            <ToggleButton press="onTogglePress" class="custom-depth-btn custom-mg"
+                                text="프로젝트 조직" />
+                        </HeaderContainer>
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M12 S12" />
+                        </layoutData>
+                    </HBox>
+
+                    <HBox class="custom-search-field-box sapUiTinyMarginTop" alignItems="Center"
+                        visible="{= !!${visibleModel>/labels/label1}}">
+                        <Label text="{= ${visibleModel>/labels/label1}}" />
+                        <Input value="{searchModel>/label1}" name="{searchModel>/label1}"
+                            showClearIcon="true" showValueHelp="false"
+                           />
+                        <layoutData>
+                            <layout:GridData span="{= ${visibleModel>/grid/label1}}" />
+                        </layoutData>
+                    </HBox>
+                    <HBox class="custom-search-field-box sapUiTinyMarginTop" alignItems="Center"
+                        visible="{= !!${visibleModel>/labels/label2}}">
+                        <Label text="{= ${visibleModel>/labels/label2}}" />
+                        <Input width="100%" value="{searchModel>/label2}" />
+                        <layoutData>
+                            <layout:GridData span="{= ${visibleModel>/grid/label2}}"
+                                visibleL="{= !!${visibleModel>/labels/label2}}"
+                                visibleXL="{= !!${visibleModel>/labels/label2}}" />
+                        </layoutData>
+                    </HBox>
+
+                    <HBox class="custom-search-field-box sapUiTinyMarginTop" alignItems="Center"
+                        visible="{= !!${visibleModel>/labels/label3}}">
+                        <Label text="{= ${visibleModel>/labels/label3}}" width="100%" />
+                        <Select width="100%" selectedKey="{searchModel>/label3}"
+                            visible="{= !!${visibleModel>/labels/label3}}"
+                            forceSelection="false"
+                            items="{
+                               path:'cm>/GetCodeItemView(category=\'if_source\')/Set', 
+                                templateShareable: true
+                            }"
+                            class="custom-mg-select">
+                            <core:Item key="{cm>value}" text="{cm>name}" />
+                        </Select>
+                        <layoutData>
+                            <layout:GridData span="{= ${visibleModel>/grid/label3}}" />
+                        </layoutData>
+                    </HBox>
+
+                    <HBox class="custom-search-field-box sapUiTinyMarginTop" alignItems="Center"
+                        visible="{= !!${visibleModel>/labels/label4}}">
+                        <Label text="{= ${visibleModel>/labels/label4}}" />
+                        <Input width="100%" value="{searchModel>/label4}" name="{searchModel>/orgId}" showSuggestion="true" 
+                            startSuggestion="0" showClearIcon="true" change=".onOrgSingleChange"
+                            suggestionItems="{ 
+                            path: 'cm>/get_available_org_list()', 
+                            sorter: { path: 'org_name' }, 
+                            parameters: { $select: 'org_id,org_name' },
+                            length: 2000
+                        }">
+                            <suggestionItems>
+                                <core:Item key="{cm>org_id}" text="{cm>org_name}" />
+                            </suggestionItems>
+                        </Input>
+                        <layoutData>
+                            <layout:GridData span="{= ${visibleModel>/grid/label4}}" />
+                        </layoutData>
+                    </HBox>
+
+
+                    <HBox width="100%" justifyContent="End"
+                        class="custom-search-btn-container sapUiTinyMarginTop">
+                        <Button text="초기화" press=".onSearch($event, 'refresh')"
+                            class="custom-mg-small-btn" icon="sap-icon://refresh" />
+                        <Button text="검색" type="Accept" id="searchButton"
+                            press=".onSearch($event, 'search')" class="custom-mg-small-btn"
+                            icon="sap-icon://search" />
+                        <layoutData>
+                            <layout:GridData span="{= ${visibleModel>/grid/search}}" />
+                        </layoutData>
+                    </HBox>
+                </form:content>
+            </form:SimpleForm>
+            <Panel id="selectPanel" busyIndicatorDelay="0" width="100%"
+                height="{= ${visibleModel>/table} === 'ProjectOrg' ? 'calc(100% - 15rem)' : 'calc(100% - 12rem)'}"
+                class="sapUiSmallMarginTop">
+                <mvc:XMLView id="ProjectDomain" viewName="bix.master.project.view.ProjectDomain"
+                    async="true" width="100%" height="100%"
+                    visible="{= ${visibleModel>/table} === 'ProjectDomain'}" />
+                <mvc:XMLView id="Account" viewName="bix.master.project.view.Account" async="true"
+                    width="100%" height="100%" visible="{= ${visibleModel>/table} === 'Account'}" />
+                <mvc:XMLView id="ProjectOrg" viewName="bix.master.project.view.ProjectOrg"
+                    async="true" width="100%" height="calc(100% - 11rem)"
+                    visible="{= ${visibleModel>/table} === 'ProjectOrg'}" />
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>

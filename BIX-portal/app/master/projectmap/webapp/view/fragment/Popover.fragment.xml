@@ -1,0 +1,29 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Popover 
+        id="MemoPopover"
+        class="sapUiResponsivePadding--header custom-projectmap-popover"
+        contentHeight="180px"
+        contentWidth="400px"
+        placement="Bottom"
+        showHeader="false">
+        <VBox
+            justifyContent="Center"
+            alignItems="Center" >            
+            <TextArea id="popoverDescription"
+                width="350px"
+                height="100px"
+                class="custom-projectmap-popover-content" 
+                value="{popoverModel>/memo}" />
+
+            <HBox class="custom-projectmap-popover-button" width="100%" justifyContent="End" alignItems="Center">
+                <Button class="custom-mg-btn" icon="sap-icon://edit" text="수정" tooltip="수정" press=".onPopoverButton($event,'edit')">
+                </Button>
+
+                <Button class="custom-mg-btn" icon="sap-icon://cancel" text="취소" tooltip="취소" press=".onPopoverButton($event,'cancel')" >
+                </Button>
+            </HBox>
+        </VBox>
+    </Popover>
+</core:FragmentDefinition>

@@ -1,0 +1,393 @@
+<mvc:View controllerName="bix.ai.component.controller.AI"
+    displayBlock="true" height="100%"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:tnt="sap.tnt"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"   
+    xmlns:w="sap.ui.integration.widgets" 
+    xmlns="sap.m">
+    <f:DynamicPage showFooter="true" class="sapUiContentPadding custom-ai-page"> 
+        <f:content>
+            <Panel height="100%" class="chat-panel-container">
+                <content>
+                    <form:SimpleForm visible="{ui>/initPage}">
+                        <form:content>
+                            <VBox class="custom-ai-section-margin-l">
+                                <HBox justifyContent="SpaceBetween" alignItems="Center">
+                                    <Text text="언제, 어디서나 든든한" class="custom-text-medium custom-text-size13"/>
+                                    <Button icon="sap-icon://decline" press="onChatBotExit" class="chat-close-button"/>
+                                </HBox>
+                                <Text text="AI 스페셜리스트" class="custom-ai-title"/>
+                                <layoutData>
+                                    <layout:GridData span="XL12 L12 M12 S12"/>
+                                </layoutData>
+                            </VBox>
+                            <VBox class="custom-ai-section-margin-m">
+                                <HBox class="custom-ai-section-title custom-ai-section-margin-s">
+                                    <HBox width="1.375rem" justifyContent="Center">
+                                        <Image src="./resource/icon/ai_icon07.png"/>
+                                    </HBox>
+                                    <Text text="스페셜 리스트" />
+                                </HBox>
+                                <Text text="경영정보 분석과 의사결정을 지원하는 AI 전문가입니다." class="custom-text-size13"/>
+                                <layoutData>
+                                    <layout:GridData span="XL12 L12 M12 S12"/>
+                                </layoutData>
+                            </VBox>
+
+                            <Carousel
+                                height="13rem"
+                                showPageIndicator="false"
+                                class="custom-ai-tile-carousel">
+                                <form:SimpleForm class="custom-ai-tile-container">
+                                    <form:layoutData>
+                                        <layout:GridData span="XL12 L12 M12 S12"/>
+                                    </form:layoutData>
+                                    <form:content>
+                                        <VBox>
+                                            <GenericTile id="initTile" header="질의형" fieldGroupIds="aiTile" class="tile-blue" press="onAiTilePress">
+                                                <TileContent>
+                                                    <HBox justifyContent="SpaceBetween">
+                                                        <tnt:InfoLabel text="전문가" colorScheme="6"/>
+                                                        <Image src="./resource/icon/ai_icon10.png"/>
+                                                    </HBox>
+                                                </TileContent>
+                                            </GenericTile>
+                                            <GenericTile header="보고서" fieldGroupIds="aiTile" class="tile-navy" press="onAiTilePress">
+                                                <TileContent>
+                                                    <HBox justifyContent="SpaceBetween">
+                                                        <tnt:InfoLabel text="전문가" colorScheme="2"/>
+                                                        <Image src="./resource/icon/ai_icon11.png"/>
+                                                    </HBox>
+                                                </TileContent>
+                                            </GenericTile>
+                                            <layoutData>
+                                                <layout:GridData span="XL4 L4 M4 S4"/>
+                                            </layoutData>
+                                        </VBox>
+                                        <VBox>
+                                            <GenericTile header="즉답형" fieldGroupIds="aiTile" class="tile-green" press="onAiTilePress">
+                                                <TileContent>
+                                                    <HBox justifyContent="SpaceBetween">
+                                                        <tnt:InfoLabel text="전문가" colorScheme="8"/>
+                                                        <Image src="./resource/icon/ai_icon02.png"/>
+                                                    </HBox>
+                                                </TileContent>
+                                            </GenericTile>
+                                            <!--GenericTile header="시각화" fieldGroupIds="aiTile" class="tile-red" press="onAiTilePress" state="Disabled">
+                                                <TileContent>
+                                                    <HBox justifyContent="SpaceBetween">
+                                                        <tnt:InfoLabel text="준비중" colorScheme="2"/>
+                                                        <Image src="./resource/icon/ai_icon03.png"/>
+                                                    </HBox>
+                                                </TileContent>
+                                            </GenericTile-->
+                                            <layoutData>
+                                                <layout:GridData span="XL4 L4 M4 S4"/>
+                                            </layoutData>
+                                        </VBox>
+                                        <VBox>
+                                            <GenericTile header="네비게이터" fieldGroupIds="aiTile" class="tile-pink" press="onAiTilePress">
+                                                <TileContent>
+                                                    <HBox justifyContent="SpaceBetween">
+                                                        <tnt:InfoLabel text="전문가" colorScheme="3"/>
+                                                        <Image src="./resource/icon/ai_icon04.png"/>
+                                                    </HBox>
+                                                </TileContent>
+                                            </GenericTile>
+                                            <!--GenericTile header="사용안내" fieldGroupIds="aiTile" class="tile-purple" press="onAiTilePress" state="Disabled">
+                                                <TileContent>
+                                                    <HBox justifyContent="SpaceBetween">
+                                                        <tnt:InfoLabel text="준비중" colorScheme="6"/>
+                                                        <Image src="./resource/icon/ai_icon06.png"/>
+                                                    </HBox>
+                                                </TileContent>
+                                            </GenericTile-->
+                                            <layoutData>
+                                                <layout:GridData span="XL4 L4 M4 S4"/>
+                                            </layoutData>
+                                        </VBox>
+                                    </form:content>
+                                </form:SimpleForm>
+                                <!--form:SimpleForm class="custom-ai-tile-container">
+                                    <form:layoutData>
+                                        <layout:GridData span="XL12 L12 M12 S12"/>
+                                    </form:layoutData>
+                                    <form:content>
+                                        <VBox height="12.875rem" gap="0.5rem">
+                                            <GenericTile header="현황분석" fieldGroupIds="aiTile" class="tile-yellow" press="onAiTilePress">
+                                                <TileContent>
+                                                    <HBox justifyContent="SpaceBetween">
+                                                        <tnt:InfoLabel text="전문가" colorScheme="1"/>
+                                                        <Image src="./resource/icon/ai_icon05.png"/>
+                                                    </HBox>
+                                                </TileContent>
+                                            </GenericTile>
+                                            <layoutData>
+                                                <layout:GridData span="XL4 L4 M4 S4"/>
+                                            </layoutData>
+                                        </VBox>
+                                    </form:content>
+                                </form:SimpleForm-->
+                            </Carousel>
+
+                            <!--VBox>
+                                <HBox class="custom-ai-section-title custom-ai-section-margin-m">
+                                    <HBox width="1.375rem" justifyContent="Center">
+                                        <Image src="./resource/icon/ai_icon08.png"/>
+                                    </HBox>
+                                    <Text text="{= ${ui>/tileSelectTitle} + '은 이렇게 사용해요'}" class="custom-ai-section-title"/>
+                                </HBox>
+                                    <swiper>
+                                <Carousel 
+                                    class="custom-ai-carousel-container">
+                                    <Panel>
+                                        <Text text="Digital Innovation본부 Account별 매출 실적은?" width="100%" textAlign="Center" class="custom-text-size14 custom-text-medium"/>
+                                        <w:Card manifest="../bix/card/plGrid1/manifest.json" width="100%" height="100%" overflow="ShowMore"/>
+                                    </Panel>
+                                    <Panel>
+                                        <HBox gap="10px">
+                                            <tnt:InfoLabel text="질의형" />
+                                            <Text text="요즘 이 질문을 많이해요" class="custom-text-size14 custom-text-medium"/>
+                                        </HBox>
+                                        <VBox gap="10px">
+                                            <Button width="100%" text="Digital Innovation본부 Account별 매출 실적은?" iconFirst="false" icon="sap-icon://navigation-right-arrow" class="custom-text-size13 custom-text-medium"/>
+                                            <Button width="100%" text="PMO본부 Account별 매출 실적은?" iconFirst="false" icon="sap-icon://navigation-right-arrow" class="custom-text-size13 custom-text-medium"/>
+                                            <Button width="100%" text="ICT 사업본부 Account별 매출 실적은?" iconFirst="false" icon="sap-icon://navigation-right-arrow" class="custom-text-size13 custom-text-medium"/>
+                                        </VBox>
+                                    </Panel>
+                                </Carousel>
+                                <layoutData>
+                                    <layout:GridData span="XL12 L12 M12 S12"/>
+                                </layoutData>
+                            </VBox-->
+                        </form:content>
+                    </form:SimpleForm>
+                    
+                    <!-- 개선된 채팅 메시지 영역 (세로 크기 최대화) -->
+                    <VBox visible="{= !${chat>/showWelcome}}" class="chat-main-container">
+                        <!-- 채팅 헤더 -->
+                        <HBox class="chat-header">
+                            <HBox alignItems="Center" class="chat-header-content">
+                                <core:Icon src="sap-icon://ai" size="1.5rem" color="red" class="chat-header-icon"/>
+                                <Title text="AI 스페셜리스트" class="chat-header-title"/>
+                            </HBox>
+                            <HBox class="chat-header-action">
+                                <!--Button 
+                                    icon="sap-icon://add"
+                                    press="onChatStart"
+                                    class="chat-new-button"
+                                    text="새 대화"
+                                    tooltip="새 대화"/-->
+                                <Button 
+                                    icon="sap-icon://decline"
+                                    press="onToggleChat"
+                                    class="chat-close-button"
+                                    tooltip="대화창 닫기"/>
+                            </HBox>
+                        </HBox>
+                        
+                        <!-- 채팅 메시지 스크롤 영역 (높이 최대화) -->
+                        <ScrollContainer 
+                            id="chatContainer"
+                            height="calc(100vh - 280px)"
+                            vertical="true" 
+                            class="chat-messages-container">
+                            <VBox class="chat-messages-wrapper">
+                                <!-- 메시지 리스트 -->
+                                <List items="{chat>/messages}" showSeparators="None" class="chat-message-list">
+                                    <CustomListItem class="chat-message-item">
+                                        <VBox width="100%">
+                                            <!-- 사용자 메시지 -->
+                                            <HBox visible="{= ${chat>type} === 'user'}" 
+                                                  justifyContent="Start" 
+                                                  class="user-message-row">
+                                                <VBox class="user-message-bubble">
+                                                    <Text text="{chat>content}" class="user-message-text"/>
+                                                    <Text text="{chat>displayTime}" class="message-time user-time"/>
+                                                </VBox>
+                                            </HBox>
+                                            
+                                            <!-- AI 메시지 -->
+                                            <HBox visible="{= ${chat>type} === 'ai'}" 
+                                                class="ai-message-row">
+                                                <HBox class="ai-message-wrapper">
+                                                    <!-- AI 메시지 내용 -->
+                                                    <VBox class="ai-message-content">
+                                                        <!-- 선택된 에이전트 표시 (이름 매핑 적용) -->
+                                                        <HBox visible="{chat>hasAgent}" class="ai-agent-badge-container">
+                                                            <HBox class="{path: 'chat>selectedAgent', formatter: '.formatAgentBadgeClass'}" alignItems="Center">
+                                                                <Image src="{path: 'chat>selectedAgent', formatter: '.formatAgentIcon'}" 
+                                                                        class="ai-agent-badge-icon"/>
+                                                                <Text text="{path: 'chat>selectedAgent', formatter: '.formatAgentName'}" 
+                                                                    class="ai-agent-badge-text"/>
+                                                                <Text text="{chat>displayTime}" class="message-time ai-time"/>
+                                                            </HBox>
+                                                        </HBox>
+                                                        
+                                                        <!-- 메시지 버블 -->
+                                                        <VBox class="ai-message-bubble">
+                                                            <!-- 메인 텍스트 응답 -->
+                                                            <core:HTML content="{chat>content}" class="ai-message-text"/>
+                                                            
+                                                            <!-- *** 여기에 네비게이션 링크 섹션 추가 *** -->
+                                                            <VBox visible="{chat>hasNavigation}" class="ai-navigation-section">
+                                                                <!-- 0개 메뉴: 메인 화면으로 안내 -->
+                                                                <VBox visible="{= ${chat>navigationData/type} === 'no_menu'}" 
+                                                                    class="navigation-no-menu">
+                                                                    <Text class="navigation-text navigation-message"/>
+                                                                    <Button text="🏠 메인 화면으로 이동" 
+                                                                            press="onMainNavigationPress" 
+                                                                            type="Emphasized"
+                                                                            class="navigation-button-main"/>
+                                                                </VBox>
+
+                                                                <!-- 2개 이상 메뉴: 선택 가능한 링크들 -->
+                                                                <VBox visible="{= ${chat>navigationData/type} === 'multiple_menus'}" 
+                                                                    class="navigation-multiple-menus">
+                                                                    <Text class="navigation-title navigation-message"/>
+                                                                    <VBox class="navigation-buttons-container">
+                                                                        <List items="{chat>navigationData/menus}" 
+                                                                            mode="None" 
+                                                                            showSeparators="None"
+                                                                            class="navigation-menu-list">
+                                                                            <CustomListItem class="navigation-menu-item">
+                                                                                <Button text="{= '🔗 ' + ${chat>name}}"
+                                                                                        press="onMenuNavigationPress" 
+                                                                                        type="Transparent"
+                                                                                        width="100%"
+                                                                                        class="navigation-button-menu"/>
+                                                                            </CustomListItem>
+                                                                        </List>
+                                                                    </VBox>
+                                                                </VBox>
+                                                            </VBox>
+
+                                                            <!-- 보고선 에이전트 영역 -->
+                                                            <VBox visible="{chat>hasReport}" class="ai-report-section">
+                                                                <!-- 보고서 찾기 실패: 월마감 보고서로 안내 -->
+                                                                <VBox visible="{= ${chat>reportData/type} === 'no_report'}" 
+                                                                    class="no-report">
+                                                                    <!--Button text="📊 월마감 전사 보고서 보기" 
+                                                                            press="onDefaultReportPress" 
+                                                                            type="Emphasized"
+                                                                            class="report-button-main"/-->
+                                                                </VBox>
+
+                                                                <!-- 2개 이상 보고서: 선택 가능한 링크들 -->
+                                                                <VBox visible="{= ${chat>reportData/type} === 'multiple_reports'}" 
+                                                                    class="multiple-reports">
+                                                                    <VBox class="report-buttons-container">
+                                                                        <List items="{chat>reportData/reports}" 
+                                                                            mode="None" 
+                                                                            showSeparators="None"
+                                                                            class="navigation-menu-list">
+                                                                            <CustomListItem class="navigation-menu-item">
+                                                                                <Button text="{= '📊 ' + ${chat>name}}" 
+                                                                                        press="onReportOpenPress" 
+                                                                                        type="Transparent"
+                                                                                        width="100%"
+                                                                                        class="report-button"/>
+                                                                            </CustomListItem>
+                                                                        </List>
+                                                                    </VBox>
+                                                                </VBox>
+
+                                                                <!-- 보고서 처리 오류 -->
+                                                                <VBox visible="{= ${chat>reportData/type} === 'error'}" 
+                                                                    class="no-report">
+                                                                    <Text text="{chat>reportData/message}" class="report-text report-message"/>
+                                                                </VBox>
+                                                            </VBox>
+                                                            
+                                                            <!-- 기존 테이블 데이터 -->
+                                                            <Table visible="{chat>hasTableData}" 
+                                                                items="{chat>tableData}" 
+                                                                class="ai-data-table">
+                                                                <columns>
+                                                                    <Column width="35%"><Text text="부서명" class="table-header"/></Column>
+                                                                    <Column width="25%"><Text text="유형" class="table-header"/></Column>
+                                                                    <Column width="40%"><Text text="금액" class="table-header"/></Column>
+                                                                </columns>
+                                                                <items>
+                                                                    <ColumnListItem class="table-row">
+                                                                        <Text text="{chat>div_name}" class="table-cell"/>
+                                                                        <Text text="{chat>type}" class="table-cell"/>
+                                                                        <Text text="{path: 'chat>total_data', formatter: '.formatNumber'}" class="table-cell table-number"/>
+                                                                    </ColumnListItem>
+                                                                </items>
+                                                            </Table>
+                                                            
+                                                            <!-- <Text text="{chat>displayTime}" class="message-time ai-time"/> -->
+                                                        </VBox>
+                                                    </VBox>
+                                                </HBox>
+                                            </HBox>
+                                        </VBox>
+                                    </CustomListItem>
+                                </List>
+                                
+                                <!-- 로딩 표시 -->
+                                <HBox visible="{chat>/isLoading}" class="ai-message-row">
+                                    <HBox class="ai-message-wrapper">
+                                        <!-- AI 아바타 (로딩 중일 때는 기본 로봇 아이콘) -->
+                                        <VBox class="ai-avatar-container">
+                                            <core:Icon src="sap-icon://robot" 
+                                                     size="2rem" 
+                                                     color="white" 
+                                                     class="ai-avatar-icon loading-avatar"/>
+                                        </VBox>
+                                        
+                                        <!-- 로딩 메시지 -->
+                                        <VBox class="ai-message-content">
+                                            <VBox class="ai-message-bubble loading-bubble">
+                                                <HBox alignItems="Center" class="loading-content">
+                                                    <BusyIndicator size="1.2rem" class="loading-spinner"/>
+                                                    <Text text="응답을 생성하고 있습니다..." class="loading-text"/>
+                                                </HBox>
+                                            </VBox>
+                                        </VBox>
+                                    </HBox>
+                                </HBox>
+                            </VBox>
+                        </ScrollContainer>
+                    </VBox>
+                </content>            
+            </Panel>
+        </f:content>
+        <f:footer>
+            <Toolbar class="custom-ai-toolbar">
+                <ToolbarSpacer />
+                    <!-- SearchField에서 버튼 숨기기 -->
+                    <SearchField 
+                        id="SearchFieldId"
+                        placeholder="궁금한 사항을 입력해 주세요"
+                        class="custom-ai-searchField"
+                        showSearchButton="false"
+                        search="onSearch"
+                        enabled="{= !${chat>/isLoading}}">
+                    </SearchField>
+                    <!-- 전송 버튼 -->
+                    <Button 
+                        icon="sap-icon://paper-plane"
+                        press="onSearch"
+                        visible="{= !${chat>/isLoading}}"
+                        enabled="{= !${chat>/isLoading}}"
+                        type="Transparent"
+                        class="custom-send-button"
+                        tooltip="전송"/>
+                    <!-- 중지 버튼 -->
+                    <Button 
+                        icon="sap-icon://stop"
+                        press="onStopChat" 
+                        visible="{chat>/isLoading}" 
+                        type="Transparent"
+                        class="custom-stop-button"
+                        tooltip="대화 중지"/>
+                <ToolbarSpacer /> 
+            </Toolbar>
+        </f:footer>
+    </f:DynamicPage>
+</mvc:View>

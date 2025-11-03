@@ -1,0 +1,1284 @@
+<mvc:View controllerName="bix.card.planPipelineOrgDetailTable.controller.org"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    width="100%"
+    height="100%"
+    displayBlock="true"
+    busyIndicatorDelay="0"
+>
+    <VBox
+        width="100%"
+    >
+        <OverflowToolbar
+            style="Clear"
+            height="4rem"
+        >
+            
+            <!-- <Title id="tempMessage" text="※ Deal Stage 데이터가 없어 Total을 제외한 필드는 값이 맞지 않을 수 있습니다." />                     -->
+            <ToolbarSpacer />
+            <HBox
+                class="custom-select-box"
+                width="30%"
+                justifyContent="End"
+            >
+                <Select
+                    id="detailSelect"
+                    change=".onUiChange"
+                    width="30%"
+                    selectedKey="{orgModel>/id}"
+                    items="{path: 'selectModel>/'}"
+                >
+                    <items>
+                        <core:ListItem
+                            key="{selectModel>id}"
+                            text="{selectModel>name}"
+                        />
+                    </items>
+                </Select>
+            </HBox>
+        </OverflowToolbar>
+        <VBox
+            id="pipeDetailBox1"
+            busyIndicatorDelay="0"
+            height="100%"
+            class="custom-vbox-wrap-table"
+        >
+            <table:Table
+                id="pipeDetailTable1"
+                rows="{path:'oDealTableModel>/'}"
+                selectionBehavior="RowOnly" 
+                selectionMode="Single" 
+                firstVisibleRowChanged="_setTableMerge"
+                rowsUpdated=".onRowsUpdated"
+                class="custom-table-container custom-table-header custom-table-body custom-pl-detail-table custom-uiTable-selection custom-inherit-height"
+                busyIndicatorDelay="0"
+                fixedColumnCount="2"
+                noData=" "
+            >
+                <table:rowMode>
+                    <rowmodes:Fixed rowCount="3" />
+                </table:rowMode>
+
+                <table:layoutData>
+                    <FlexItemData growFactor="1" />
+                </table:layoutData>
+
+                <table:extension>
+                    <OverflowToolbar width="100%" height="3rem" style="Clear" >
+                        <VBox width="30%" class="custom-table-extension-box-add" >
+                            <Text text="Deal Stage 별" width="100%" textAlign="Center"/>
+                        </VBox>
+                    </OverflowToolbar>
+                </table:extension>
+
+                <table:columns>
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="10rem"
+                    >
+                        <Label
+                            text="조직"
+                            wrapping="true"
+                        />
+
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{oDealTableModel>name}"
+                                tooltip="{oDealTableModel>name}"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="Begin"
+                            />
+                        </table:template>
+                        <table:customData>
+                            <core:CustomData key="mergeKey" value="name" />
+                        </table:customData>
+                    </table:Column>
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                    >
+                        <Label
+                            text="구분"
+                            wrapping="true"
+                        />
+
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{oDealTableModel>type}"
+                                tooltip="{oDealTableModel>type}"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="Center"
+                                class="custom-text-regular"
+                            />
+                        </table:template>
+                    </table:Column>
+                    <!-- <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                    >
+                        <table:multiLabels>
+                            <Label
+                                text="Total"
+                                wrapping="true"
+                            />
+                            <Label />
+                        </table:multiLabels>
+
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oDealTableModel>total_data', targetType: 'any'},
+                                {path:'oDealTableModel>type', targetType: 'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oDealTableModel>total_data', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column> -->
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                        headerSpan="6"
+                    >
+                        <table:multiLabels>
+                            <Label text="미확보" />
+                            <Label
+                                text="Total"
+                                wrapping="true"
+                            />
+                        </table:multiLabels>
+
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oDealTableModel>total_data', targetType: 'any'},
+                                {path:'oDealTableModel>type', targetType: 'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oDealTableModel>total_data', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                    >
+                        <table:multiLabels>
+                            <Label text="미확보" />
+                            <Label
+                                text="Lead"
+                                wrapping="true"
+                            />
+                        </table:multiLabels>
+
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oDealTableModel>lead_data', targetType: 'any'},
+                                {path:'oDealTableModel>type', targetType: 'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oDealTableModel>lead_data', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                    >
+                        <table:multiLabels>
+                            <Label text="미확보" />
+                            <Label
+                                text="Identified"
+                                wrapping="true"
+                            />
+                        </table:multiLabels>
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oDealTableModel>identified_data', targetType: 'any'},
+                                {path:'oDealTableModel>type', targetType: 'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oDealTableModel>identified_data', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                    >
+                        <table:multiLabels>
+                            <Label text="미확보" />
+                            <Label
+                                text="Validated"
+                                wrapping="true"
+                            />
+                        </table:multiLabels>
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oDealTableModel>validated_data', targetType: 'any'},
+                                {path:'oDealTableModel>type', targetType: 'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oDealTableModel>validated_data', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                    >
+                        <table:multiLabels>
+                            <Label text="미확보" />
+                            <Label
+                                text="Qualified"
+                                wrapping="true"
+                            />
+                        </table:multiLabels>
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oDealTableModel>qualified_data', targetType: 'any'},
+                                {path:'oDealTableModel>type', targetType: 'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oDealTableModel>qualified_data', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                    >
+                        <table:multiLabels>
+                            <Label text="미확보" />
+                            <Label
+                                text="Negotiated"
+                                wrapping="true"
+                            />
+                        </table:multiLabels>
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oDealTableModel>negotiated_data', targetType: 'any'},
+                                {path:'oDealTableModel>type', targetType: 'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oDealTableModel>negotiated_data', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:Table>
+        </VBox>
+        <VBox
+            fitContainer="true"
+            id="pipeDetailBox2"
+            busyIndicatorDelay="0"
+            height="100%"
+
+
+            class="custom-vbox-wrap-table"
+        >
+            <table:Table
+                id="pipeDetailTable2"
+                rows="{path:'oMonthTableModel>/'}"
+                selectionBehavior="RowOnly" 
+                firstVisibleRowChanged="_setTableMerge"
+                rowsUpdated=".onRowsUpdated"
+                class="custom-table-container custom-table-header custom-table-body custom-pl-detail-table custom-uiTable-selection custom-inherit-height"
+                selectionMode="Single" 
+                busyIndicatorDelay="0"
+                fixedColumnCount="2"
+                noData=" "
+            >
+            <table:extension>
+                    <OverflowToolbar width="100%" height="3rem" style="Clear" >
+                        <VBox width="30%" class="custom-table-extension-box-add" >
+                            <Text text="월별" width="100%" textAlign="Center"/>
+                        </VBox>
+                    </OverflowToolbar>
+                </table:extension>
+
+                <table:rowMode>
+                    <rowmodes:Fixed rowCount="3" />
+                </table:rowMode>
+            
+                <table:layoutData>
+                    <FlexItemData growFactor="1" />
+                </table:layoutData>
+
+                <table:columns>
+                    <table:Column
+                        hAlign="Center"
+                        headerSpan="1"
+                        autoResizable="true"
+                        width="10rem"
+                    >
+                        <Label
+                            text="조직"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{oMonthTableModel>name}"
+                                tooltip="{oMonthTableModel>name}"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="Begin"
+                            />
+                        </table:template>
+                        <table:customData>
+                            <core:CustomData key="mergeKey" value="name" />
+                        </table:customData>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                    >
+                        <Label
+                            text="구분"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{oMonthTableModel>type}"
+                                tooltip="{oMonthTableModel>type}"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="Center"
+                                class="custom-text-regular"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                    >
+                        <Label
+                            text="Total"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oMonthTableModel>total_data', targetType: 'any'},
+                                {path:'oMonthTableModel>type', targetType: 'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oMonthTableModel>total_data', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                        visible="{oColumnsVisibleModel>/m_01_data}"
+                    >
+                        <Label
+                            text="1월"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oMonthTableModel>m_01_data', targetType: 'any'},
+                                {path:'oMonthTableModel>type', targetType: 'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oMonthTableModel>m_01_data', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                        visible="{oColumnsVisibleModel>/m_02_data}"
+                    >
+                        <Label
+                            text="2월"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oMonthTableModel>m_02_data', targetType: 'any'},
+                                {path:'oMonthTableModel>type', targetType: 'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oMonthTableModel>m_02_data', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                        visible="{oColumnsVisibleModel>/m_03_data}"
+                    >
+                        <Label
+                            text="3월"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oMonthTableModel>m_03_data', targetType: 'any'},
+                                {path:'oMonthTableModel>type', targetType: 'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oMonthTableModel>m_03_data', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                        visible="{=${oColumnsVisibleModel>/m_04_data}}"
+                    >
+                        <Label
+                            text="4월"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oMonthTableModel>m_04_data', targetType: 'any'},
+                                {path:'oMonthTableModel>type', targetType: 'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oMonthTableModel>m_04_data', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                        visible="{oColumnsVisibleModel>/m_05_data}"
+                    >
+                        <Label
+                            text="5월"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oMonthTableModel>m_05_data', targetType: 'any'},
+                                {path:'oMonthTableModel>type', targetType: 'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oMonthTableModel>m_05_data', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                        visible="{oColumnsVisibleModel>/m_06_data}"
+                    >
+                        <Label
+                            text="6월"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oMonthTableModel>m_06_data', targetType: 'any'},
+                                {path:'oMonthTableModel>type', targetType: 'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oMonthTableModel>m_06_data', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                        visible="{oColumnsVisibleModel>/m_07_data}"
+                    >
+                        <Label
+                            text="7월"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oMonthTableModel>m_07_data', targetType: 'any'},
+                                {path:'oMonthTableModel>type', targetType: 'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oMonthTableModel>m_07_data', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                        visible="{oColumnsVisibleModel>/m_08_data}"
+                    >
+                        <Label
+                            text="8월"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oMonthTableModel>m_08_data', targetType: 'any'},
+                                {path:'oMonthTableModel>type', targetType: 'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oMonthTableModel>m_08_data', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                        visible="{oColumnsVisibleModel>/m_09_data}"
+                    >
+                        <Label
+                            text="9월"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oMonthTableModel>m_09_data', targetType: 'any'},
+                                {path:'oMonthTableModel>type', targetType: 'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oMonthTableModel>m_09_data', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                        visible="{oColumnsVisibleModel>/m_10_data}"
+                    >
+                        <Label
+                            text="10월"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oMonthTableModel>m_10_data', targetType: 'any'},
+                                {path:'oMonthTableModel>type', targetType: 'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oMonthTableModel>m_10_data', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                        visible="{oColumnsVisibleModel>/m_11_data}"
+                    >
+                        <Label
+                            text="11월"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oMonthTableModel>m_11_data', targetType: 'any'},
+                                {path:'oMonthTableModel>type', targetType: 'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oMonthTableModel>m_11_data', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                        visible="{oColumnsVisibleModel>/m_12_data}"
+                    >
+                        <Label
+                            text="12월"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oMonthTableModel>m_12_data', targetType: 'any'},
+                                {path:'oMonthTableModel>type', targetType: 'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oMonthTableModel>m_12_data', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:Table>
+        </VBox>
+        <VBox
+            fitContainer="true"
+            id="pipeDetailBox3"
+            busyIndicatorDelay="0"
+            class="custom-vbox-wrap-table"
+            height="100%"
+        >
+            <table:Table
+                id="pipeDetailTable3"
+                rows="{path:'oRodrTableModel>/'}"
+                selectionMode="Single" 
+                selectionBehavior="RowOnly" 
+                firstVisibleRowChanged="_setTableMerge"
+                rowsUpdated=".onRowsUpdated"
+                class="custom-table-container custom-table-header custom-table-body custom-pl-detail-table custom-uiTable-selection custom-inherit-height"
+                busyIndicatorDelay="0"
+                fixedColumnCount="2"
+                noData=" "
+            >
+                
+            
+                <table:layoutData>
+                    <FlexItemData growFactor="1" />
+                </table:layoutData>
+                
+                <table:extension>
+                    <OverflowToolbar width="100%" height="3rem" style="Clear" >
+                        <VBox width="30%" class="custom-table-extension-box-add" >
+                            <Text text="수주 금액 기준" width="100%" textAlign="Center"/>
+                        </VBox>
+                    </OverflowToolbar>
+                </table:extension>
+
+                <table:rowMode>
+                    <rowmodes:Fixed rowCount="3" />
+                </table:rowMode>
+
+                <table:columns>
+                    <table:Column
+                        hAlign="Center"
+                        headerSpan="1"
+                        autoResizable="true"
+                        width="10rem"
+                    >
+                        <Label
+                            text="조직"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{oRodrTableModel>name}"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="Begin"
+                            />
+                        </table:template>
+                        <table:customData>
+                            <core:CustomData key="mergeKey" value="name" />
+                        </table:customData>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                    >
+                        <Label
+                            text="구분"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{oRodrTableModel>type}"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="Center"
+                                class="custom-text-regular"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                    >
+                        <Label
+                            text="Total"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oRodrTableModel>total_data', targetType: 'any'},
+                                {path:'oRodrTableModel>type', targetType:'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oRodrTableModel>total_data', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                    >
+                        <Label
+                            text="100억 이상"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oRodrTableModel>more10bil', targetType: 'any'},
+                                {path:'oRodrTableModel>type', targetType:'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oRodrTableModel>more10bil', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                    >
+                        <Label
+                            text="50억~100억"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oRodrTableModel>5bil_10bil', targetType: 'any'},
+                                {path:'oRodrTableModel>type', targetType:'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oRodrTableModel>5bil_10bil', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                    >
+                        <Label
+                            text="30억~50억"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oRodrTableModel>3bil_5bil', targetType: 'any'},
+                                {path:'oRodrTableModel>type', targetType:'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oRodrTableModel>3bil_5bil', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                    >
+                        <Label
+                            text="10억~30억"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oRodrTableModel>1bil_3bil', targetType: 'any'},
+                                {path:'oRodrTableModel>type', targetType:'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oRodrTableModel>1bil_3bil', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                    >
+                        <Label
+                            text="5억~10억"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oRodrTableModel>500mil_1bil', targetType: 'any'},
+                                {path:'oRodrTableModel>type', targetType:'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oRodrTableModel>500mil_1bil', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                    >
+                        <Label
+                            text="1억~5억"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oRodrTableModel>100mil_500mil', targetType: 'any'},
+                                {path:'oRodrTableModel>type', targetType:'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oRodrTableModel>100mil_500mil', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column
+                        hAlign="Center"
+                        autoResizable="true"
+                        width="7rem"
+                    >
+                        <Label
+                            text="1억 미만"
+                            wrapping="true"
+                        />
+                        <table:template>
+                            <Text
+                                emptyIndicatorMode="On"
+                                text="{
+                            parts:[
+                                {path:'oRodrTableModel>less100mil', targetType: 'any'},
+                                {path:'oRodrTableModel>type', targetType:'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                                tooltip="{
+                            parts:[
+                                {path:'oRodrTableModel>less100mil', targetType: 'any'},
+                                {value:''},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                                wrapping="false"
+                                width="100%"
+                                textAlign="End"
+                            />
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:Table>
+        </VBox>
+    </VBox>
+</mvc:View>

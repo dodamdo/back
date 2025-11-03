@@ -1,0 +1,228 @@
+<mvc:View controllerName="bix.master.subsidiary.controller.Labor"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:unified="sap.ui.unified"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout" displayBlock="true"
+    xmlns:f="sap.f" busyIndicatorDelay="0" width="100%" height="100%">
+    <Page class="custom-page-backcolor" showFooter="true" showHeader="false">
+        <content>
+            <form:SimpleForm editable="true" class="custom-search-container">
+                <form:content>
+                    <HBox class="custom-search-field-box sapUiSmallMarginTop" alignItems="Center">
+                        <Label text="기준년월" />
+                        <DatePicker id="datePicker" displayFormat="yyyy.MM" fieldGroupIds="Search,Required" change="onDateChange" />
+                        <layoutData>
+                            <layout:GridData span="XL4 L4 M4 S12" />
+                        </layoutData>
+                    </HBox>
+                    <HBox width="100%" justifyContent="End" class="custom-search-btn-container">
+                        <Button text="초기화" class="custom-mg-small-btn" icon="sap-icon://reset" press=".onExecuteNewBatch"/>
+                        <Button id="SearchButton" text="검색" type="Accept" press=".onSearch" class="custom-mg-small-btn" icon="sap-icon://search"/>
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M12 S12" />
+                        </layoutData>
+                    </HBox>
+                </form:content>
+            </form:SimpleForm>
+            <Panel width="100%" height="calc(100% - 12rem)" class="custom-noPadding">
+                <table:Table id="laborTable" class="custom-table-container custom-mg-table-header custom-table-rounding-border" selectionMode="None" fixedColumnCount="1" busyIndicatorDelay="0">
+                    <table:rowMode>
+                        <rowmodes:Auto />
+                    </table:rowMode>
+                    <table:extension>
+                        <OverflowToolbar height="5rem">
+                            <Title id="laborTitle" text="{= ${$count} ? '총 ' + ${$count} + ' 개' : '총 0개'}" class="custom-text-medium"/>
+                            <ToolbarSpacer />
+                            <Button text="인건비 반영" class="custom-mg-small-btn" enabled="false"/>
+                            <Button icon="sap-icon://download" text="양식 다운로드" press="onExcelTemplateDownload" class="custom-mg-small-btn"/>
+                            <unified:FileUploader sameFilenameAllowed="true" fileType="XLSX,xlsx" buttonOnly="true" class="custom-uploader-btn" icon="sap-icon://upload" iconFirst="true" change=".onExcelUpload" buttonText="엑셀 업로드"/>
+                        </OverflowToolbar>
+                    </table:extension>
+
+                    <table:columns>
+                        <table:Column hAlign="Center" width="4rem" autoResizable="true">
+                            <table:multiLabels>
+                                <Label text="년도" wrapping="true"/>
+                                <Label text=""/>
+                            </table:multiLabels>
+                            <table:template>
+                                <Text text="{year}" wrapping="false" width="100%" textAlign="Center" />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width="4rem" autoResizable="true">
+                            <table:multiLabels>
+                                <Label text="월" wrapping="true"/>
+                                <Label text=""/>
+                            </table:multiLabels>
+                            <table:template>
+                                <Text text="{month}" wrapping="false" width="100%" textAlign="Center" />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width="100%" autoResizable="true">
+                            <table:multiLabels>
+                                <Label text="조직코드" wrapping="true"/>
+                                <Label text=""/>
+                            </table:multiLabels>
+                            <table:template>
+                                <Text text="{ccorg_cd}" wrapping="false" width="100%" textAlign="Center" />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width="100%" autoResizable="true">
+                            <table:multiLabels>
+                                <Label text="계정코드" wrapping="true"/>
+                                <Label text=""/>
+                            </table:multiLabels>
+                            <table:template>
+                                <Text text="{gl_account}" wrapping="false" width="100%" textAlign="Center" />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width="100%" autoResizable="true">
+                            <table:multiLabels>
+                                <Label text="중계정코드" wrapping="true"/>
+                                <Label text=""/>
+                            </table:multiLabels>
+                            <table:template>
+                                <Text text="{commitment_item}" wrapping="false" width="100%" textAlign="Center" />
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width="100%" autoResizable="true" headerSpan="12">
+                            <table:multiLabels>
+                                <Label text="인건비" wrapping="true"/>
+                                <Label text="1월"/>
+                            </table:multiLabels>
+                            <table:template>
+                                <VBox alignItems="End">
+                                    <Text text="{labor_m1_amt}" wrapping="false" width="100%" textAlign="Center" />
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width="100%" autoResizable="true" headerSpan="12">
+                            <table:multiLabels>
+                                <Label text="인건비" wrapping="true"/>
+                                <Label text="2월"/>
+                            </table:multiLabels>
+                            <table:template>
+                                <VBox alignItems="End">
+                                    <Text text="{labor_m2_amt}" wrapping="false" width="100%" textAlign="Center" />
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width="100%" autoResizable="true" headerSpan="12">
+                            <table:multiLabels>
+                                <Label text="인건비" wrapping="true"/>
+                                <Label text="3월"/>
+                            </table:multiLabels>
+                            <table:template>
+                                <VBox alignItems="End">
+                                    <Text text="{labor_m3_amt}" wrapping="false" width="100%" textAlign="Center" />
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width="100%" autoResizable="true" headerSpan="12">
+                            <table:multiLabels>
+                                <Label text="인건비" wrapping="true"/>
+                                <Label text="4월"/>
+                            </table:multiLabels>
+                            <table:template>
+                                <VBox alignItems="End">
+                                    <Text text="{labor_m4_amt}" wrapping="false" width="100%" textAlign="Center" />
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width="100%" autoResizable="true" headerSpan="12">
+                            <table:multiLabels>
+                                <Label text="인건비" wrapping="true"/>
+                                <Label text="5월"/>
+                            </table:multiLabels>
+                            <table:template>
+                                <VBox alignItems="End">
+                                    <Text text="{labor_m5_amt}" wrapping="false" width="100%" textAlign="Center" />
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width="100%" autoResizable="true" headerSpan="12">
+                            <table:multiLabels>
+                                <Label text="인건비" wrapping="true"/>
+                                <Label text="6월"/>
+                            </table:multiLabels>
+                            <table:template>
+                                <VBox alignItems="End">
+                                    <Text text="{labor_m6_amt}" wrapping="false" width="100%" textAlign="Center" />
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width="100%" autoResizable="true" headerSpan="12">
+                            <table:multiLabels>
+                                <Label text="인건비" wrapping="true"/>
+                                <Label text="7월"/>
+                            </table:multiLabels>
+                            <table:template>
+                                <VBox alignItems="End">
+                                    <Text text="{labor_m7_amt}" wrapping="false" width="100%" textAlign="Center" />
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width="100%" autoResizable="true" headerSpan="12">
+                            <table:multiLabels>
+                                <Label text="인건비" wrapping="true"/>
+                                <Label text="8월"/>
+                            </table:multiLabels>
+                            <table:template>
+                                <VBox alignItems="End">
+                                    <Text text="{labor_m8_amt}" wrapping="false" width="100%" textAlign="Center" />
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width="100%" autoResizable="true" headerSpan="12">
+                            <table:multiLabels>
+                                <Label text="인건비" wrapping="true"/>
+                                <Label text="9월"/>
+                            </table:multiLabels>
+                            <table:template>
+                                <VBox alignItems="End">
+                                    <Text text="{labor_m9_amt}" wrapping="false" width="100%" textAlign="Center" />
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width="100%" autoResizable="true" headerSpan="12">
+                            <table:multiLabels>
+                                <Label text="인건비" wrapping="true"/>
+                                <Label text="10월"/>
+                            </table:multiLabels>
+                            <table:template>
+                                <VBox alignItems="End">
+                                    <Text text="{labor_m10_amt}" wrapping="false" width="100%" textAlign="Center" />
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width="100%" autoResizable="true" headerSpan="12">
+                            <table:multiLabels>
+                                <Label text="인건비" wrapping="true"/>
+                                <Label text="11월"/>
+                            </table:multiLabels>
+                            <table:template>
+                                <VBox alignItems="End">
+                                    <Text text="{labor_m11_amt}" wrapping="false" width="100%" textAlign="Center" />
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+                        <table:Column hAlign="Center" width="100%" autoResizable="true" headerSpan="12">
+                            <table:multiLabels>
+                                <Label text="인건비" wrapping="true"/>
+                                <Label text="12월"/>
+                            </table:multiLabels>
+                            <table:template>
+                                <VBox alignItems="End">
+                                    <Text text="{labor_m12_amt}" wrapping="false" width="100%" textAlign="Center" />
+                                </VBox>
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+                </table:Table>
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,179 @@
+<mvc:View controllerName="bix.ai.text2sql.controller.Text2SQL"
+    displayBlock="true" height="100%"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+    <f:DynamicPage showFooter="true" class="sapUiContentPadding custom-text2sql-page"> 
+        <f:content>
+            <Panel height="100%" class="text2sql-panel-container">
+                <content>
+                    <!-- 간소한 헤더 영역 -->
+                    <VBox class="text2sql-header-simple">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center" class="text2sql-title-bar">
+                            <VBox>
+                                <Text text="Text2SQL 비교 테스트" class="text2sql-simple-title"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <!-- 질문 입력 영역 -->
+                    <Panel headerText="질문 입력" class="text2sql-input-panel">
+                        <VBox class="text2sql-input-container">
+                            <TextArea 
+                                id="questionInput"
+                                placeholder="자연어 질문을 입력하세요"
+                                value="{text2sql>/question}"
+                                rows="2"
+                                width="100%"
+                                class="text2sql-textarea"/>
+                            
+                            <HBox justifyContent="Center" class="text2sql-button-container">
+                                <Button 
+                                    text="Agent A" 
+                                    press="onExecuteAgentA"
+                                    type="Default" 
+                                    enabled="{= ${text2sql>/question} !== '' &amp;&amp; !${text2sql>/loadingA} &amp;&amp; !${text2sql>/loadingB}}"
+                                    class="text2sql-simple-button"/>
+                                
+                                <Button 
+                                    text="Agent B" 
+                                    press="onExecuteAgentB"
+                                    type="Default" 
+                                    enabled="{= ${text2sql>/question} !== '' &amp;&amp; !${text2sql>/loadingA} &amp;&amp; !${text2sql>/loadingB}}"
+                                    class="text2sql-simple-button"/>
+                                
+                                <Button 
+                                    text="둘 다 실행" 
+                                    press="onExecuteBoth"
+                                    type="Emphasized" 
+                                    enabled="{= ${text2sql>/question} !== '' &amp;&amp; !${text2sql>/loadingA} &amp;&amp; !${text2sql>/loadingB}}"
+                                    class="text2sql-simple-button"/>
+                            </HBox>
+                        </VBox>
+                    </Panel>
+
+                    <!-- 결과 비교 영역 -->
+                    <HBox class="text2sql-results-container">
+                        <!-- 에이전트 A 결과 -->
+                        <VBox width="50%" class="text2sql-result-panel">
+                            <Panel headerText="Agent A" class="text2sql-simple-panel">
+                                <VBox class="text2sql-result-content">
+                                    <!-- 로딩 표시 -->
+                                    <VBox visible="{text2sql>/loadingA}" alignItems="Center" class="text2sql-loading">
+                                        <BusyIndicator size="1.5rem"/>
+                                        <Text text="처리 중..." class="text2sql-loading-text"/>
+                                    </VBox>
+                                    
+                                    <!-- 결과 내용 -->
+                                    <VBox visible="{= !${text2sql>/loadingA} &amp;&amp; ${text2sql>/resultA} !== null}" class="text2sql-result-display">
+                                        <!-- 처리 시간 -->
+                                        <Text text="처리시간: {text2sql>/formattedTimeA}" class="text2sql-processing-time"/>
+                                        
+                                        <!-- SQL 결과 -->
+                                        <VBox visible="{= !${text2sql>/resultA/hasError}}" class="text2sql-success-section">
+                                            <Text text="생성된 SQL:" class="text2sql-section-title"/>
+                                            <Panel class="text2sql-simple-code-panel">
+                                                <core:HTML content="{text2sql>/formattedSqlA}" class="text2sql-code"/>
+                                            </Panel>
+                                        
+
+                                            <!-- Summary 결과 추가 -->
+                                            <VBox visible="{= !!${text2sql>/formattedSummaryA}}" class="text2sql-summary-section">
+                                                <Text text="실행 결과 요약:" class="text2sql-section-title"/>
+                                                <Panel class="text2sql-simple-summary-panel">
+                                                    <core:HTML content="{text2sql>/formattedSummaryA}" class="text2sql-summary"/>
+                                                </Panel>
+                                            </VBox>
+
+                                            <Panel headerText="쿼리 결과" visible="{text2sql>/showTableA}" class="sapUiSmallMarginTop">
+                                                <content>
+                                                    <core:HTML content="{path: 'text2sql>/tableDataA', formatter: '.formatTableHTML'}" />
+                                                </content>
+                                            </Panel>
+                                        </VBox>
+                                        
+                                        <!-- 오류 메시지 -->
+                                        <MessageStrip 
+                                            visible="{text2sql>/resultA/hasError}"
+                                            text="{text2sql>/resultA/errorMessage}" 
+                                            type="Error" 
+                                            class="text2sql-error-message"/>
+                                    </VBox>
+                                    
+                                    <!-- 초기 상태 -->
+                                    <VBox visible="{= !${text2sql>/loadingA} &amp;&amp; ${text2sql>/resultA} === null}" alignItems="Center" class="text2sql-empty-state">
+                                        <core:Icon src="sap-icon://simulate" size="2rem" color="#999"/>
+                                        <Text text="대기 중" class="text2sql-empty-text"/>
+                                    </VBox>
+                                </VBox>
+                            </Panel>
+                        </VBox>
+
+                        <!-- 에이전트 B 결과 -->
+                        <VBox width="50%" class="text2sql-result-panel">
+                            <Panel headerText="Agent B" class="text2sql-simple-panel">
+                                <VBox class="text2sql-result-content">
+                                    <!-- 로딩 표시 -->
+                                    <VBox visible="{text2sql>/loadingB}" alignItems="Center" class="text2sql-loading">
+                                        <BusyIndicator size="1.5rem"/>
+                                        <Text text="처리 중..." class="text2sql-loading-text"/>
+                                    </VBox>
+                                    
+                                    <!-- 결과 내용 -->
+                                    <VBox visible="{= !${text2sql>/loadingB} &amp;&amp; ${text2sql>/resultB} !== null}" class="text2sql-result-display">
+                                        <!-- 처리 시간 -->
+                                        <Text text="처리시간: {text2sql>/formattedTimeB}" class="text2sql-processing-time"/>
+                                        
+                                        <!-- SQL 결과 -->
+                                        <VBox visible="{= !${text2sql>/resultB/hasError}}" class="text2sql-success-section">
+                                            <Text text="생성된 SQL:" class="text2sql-section-title"/>
+                                            <Panel class="text2sql-simple-code-panel">
+                                                <core:HTML content="{text2sql>/formattedSqlB}" class="text2sql-code"/>
+                                            </Panel>
+
+                                            <!-- Summary 결과 추가 -->
+                                            <VBox visible="{= !!${text2sql>/formattedSummaryB}}" class="text2sql-summary-section">
+                                                <Text text="실행 결과 요약:" class="text2sql-section-title"/>
+                                                <Panel class="text2sql-simple-summary-panel">
+                                                    <core:HTML content="{text2sql>/formattedSummaryB}" class="text2sql-summary"/>
+                                                </Panel>
+                                            </VBox>
+
+                                            <Panel headerText="쿼리 결과" visible="{text2sql>/showTableB}" class="sapUiSmallMarginTop">
+                                                <content>
+                                                    <core:HTML content="{path: 'text2sql>/tableDataB', formatter: '.formatTableHTML'}" />
+                                                </content>
+                                            </Panel>
+                                        </VBox>
+                                        
+                                        <!-- 오류 메시지 -->
+                                        <MessageStrip 
+                                            visible="{text2sql>/resultB/hasError}"
+                                            text="{text2sql>/resultB/errorMessage}" 
+                                            type="Error" 
+                                            class="text2sql-error-message"/>
+                                    </VBox>
+                                    
+                                    <!-- 초기 상태 -->
+                                    <VBox visible="{= !${text2sql>/loadingB} &amp;&amp; ${text2sql>/resultB} === null}" alignItems="Center" class="text2sql-empty-state">
+                                        <core:Icon src="sap-icon://simulate" size="2rem" color="#999"/>
+                                        <Text text="대기 중" class="text2sql-empty-text"/>
+                                    </VBox>
+                                </VBox>
+                            </Panel>
+                        </VBox>
+                    </HBox>
+                </content>            
+            </Panel>
+        </f:content>
+        
+        <f:footer>
+            <Toolbar class="text2sql-simple-toolbar">
+                <ToolbarSpacer/>
+                <Button text="초기화" press="onClearResults" icon="sap-icon://refresh"/>
+                <ToolbarSpacer/>
+            </Toolbar>
+        </f:footer>
+    </f:DynamicPage>
+</mvc:View>

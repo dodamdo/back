@@ -1,0 +1,1172 @@
+_schema-version: 3.3.0
+ID: bix-portal-card
+version: 0.0.1
+modules:
+  - name: bix-portal-card-deployer
+    type: com.sap.application.content
+    path: ./
+    requires:
+      - name: bix-portal-card-repo-host
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources
+      requires:
+        - artifacts:
+            - bixcarddivplugin.zip
+          name: bixcarddivplugin
+          target-path: resources/
+        
+        - artifacts:
+            - bixcardplUiTable.zip
+          name: bixcardplUiTable
+          target-path: resources/
+        - artifacts:
+            - bixcardoiUiTable.zip
+          name: bixcardoiUiTable
+          target-path: resources/
+        
+        - artifacts:
+            - bixcardsgaDetailTable.zip
+          name: bixcardsgaDetailTable
+          target-path: resources/
+        - artifacts:
+            - bixcardforecastPlUiTable.zip
+          name: bixcardforecastPlUiTable
+          target-path: resources/        
+        - artifacts:
+            - bixcardforecastOiUiTable.zip
+          name: bixcardforecastOiUiTable
+          target-path: resources/       
+       
+        - artifacts:
+            - bixcardplanPipelineDetailTable.zip
+          name: bixcardplanPipelineDetailTable
+          target-path: resources/
+
+        - artifacts:
+            - bixcardactualSaleMarginDetailTable.zip
+          name: bixcardactualSaleMarginDetailTable
+          target-path: resources/
+
+        - artifacts:
+            - bixcardplanSaleMarginTable.zip
+          name: bixcardplanSaleMarginTable
+          target-path: resources/
+
+        - artifacts:
+            - bixcardactualDTSalesTable.zip
+          name: bixcardactualDTSalesTable
+          target-path: resources/
+
+        - artifacts:
+            - bixcardplanDTSalesTable.zip
+          name: bixcardplanDTSalesTable
+          target-path: resources/
+
+        - artifacts:
+            - bixcardactualOiNonMMTable.zip
+          name: bixcardactualOiNonMMTable
+          target-path: resources/
+
+        - artifacts:
+            - bixcardactualBauTable.zip
+          name: bixcardactualBauTable
+          target-path: resources/
+
+        - artifacts:
+            - bixcardplanBauTable.zip
+          name: bixcardplanBauTable
+          target-path: resources/
+
+        - artifacts:
+            - bixcardplanOiNonMMTable.zip
+          name: bixcardplanOiNonMMTable
+          target-path: resources/
+
+        - artifacts:
+            - bixcardactualBrTable.zip
+          name: bixcardactualBrTable
+          target-path: resources/
+
+        - artifacts:
+            - bixcardplanBrTable.zip
+          name: bixcardplanBrTable
+          target-path: resources/
+
+        - artifacts:
+            - bixcardplanAccountTable.zip
+          name: bixcardplanAccountTable
+          target-path: resources/
+
+        - artifacts:
+            - bixcardactualRoHCTable.zip
+          name: bixcardactualRoHCTable
+          target-path: resources/
+
+        - artifacts:
+            - bixcardactualSaleMarginChart.zip
+          name: bixcardactualSaleMarginChart
+          target-path: resources/  
+
+        - artifacts:
+            - bixcardreportnewRegist.zip
+          name: bixcardreportnewRegist
+          target-path: resources/  
+        
+        - artifacts:
+            - bixcardreportnewRegistBau.zip
+          name: bixcardreportnewRegistBau
+          target-path: resources/ 
+
+        - artifacts:
+            - bixcardreportdeselected.zip
+          name: bixcardreportdeselected
+          target-path: resources/ 
+
+        - artifacts:
+            - bixcardreportdeselectedBau.zip
+          name: bixcardreportdeselectedBau
+          target-path: resources/ 
+
+        - artifacts:
+            - bixcardreportnegotiationStage.zip
+          name: bixcardreportnegotiationStage
+          target-path: resources/ 
+
+        - artifacts:
+            - bixcardreportnegotiationStageBau.zip
+          name: bixcardreportnegotiationStageBau
+          target-path: resources/ 
+
+        - artifacts:
+            - bixcardreportcompletedContract.zip
+          name: bixcardreportcompletedContract
+          target-path: resources/ 
+
+        - artifacts:
+            - bixcardreportcompletedContractBau.zip
+          name: bixcardreportcompletedContractBau
+          target-path: resources/ 
+
+        - artifacts:
+            - bixcardreportscheduledBiddingProjects.zip
+          name: bixcardreportscheduledBiddingProjects
+          target-path: resources/ 
+
+        - artifacts:
+            - bixcardreportscheduledBiddingProjectsBau.zip
+          name: bixcardreportscheduledBiddingProjectsBau
+          target-path: resources/ 
+
+        - artifacts:
+            - bixcardreportaiReport.zip
+          name: bixcardreportaiReport
+          target-path: resources/ 
+
+        - artifacts:
+            - bixcardreportaiReportBau.zip
+          name: bixcardreportaiReportBau
+          target-path: resources/ 
+
+        - artifacts:
+            - bixcardreportaiInsightBau.zip
+          name: bixcardreportaiInsightBau
+          target-path: resources/        
+
+        - artifacts:
+            - bixcardamountCard.zip
+          name: bixcardamountCard
+          target-path: resources/
+
+
+        - artifacts:
+            - bixcardplanSMTypeChartContainer.zip
+          name: bixcardplanSMTypeChartContainer
+          target-path: resources/
+
+        - artifacts:
+            - bixcardplanPipelineOrgDetailTable.zip
+          name: bixcardplanPipelineOrgDetailTable
+          target-path: resources/
+
+        - artifacts:
+            - bixcardreportdeliverymonthlytitle1.zip
+          name: bixcardreportdeliverymonthlytitle1
+          target-path: resources/
+        
+        - artifacts:
+            - bixcardreportdeliverymonthlytitle2.zip
+          name: bixcardreportdeliverymonthlytitle2
+          target-path: resources/
+ 
+        - artifacts:
+            - bixcardreportdeliverymonthlycontent1_1.zip
+          name: bixcardreportdeliverymonthlycontent1_1
+          target-path: resources/
+
+        - artifacts:
+            - bixcardreportdeliverymonthlycontent1_2.zip
+          name: bixcardreportdeliverymonthlycontent1_2
+          target-path: resources/
+
+        - artifacts:
+            - bixcardreportdeliverymonthlycontent1_3.zip
+          name: bixcardreportdeliverymonthlycontent1_3
+          target-path: resources/
+
+        - artifacts:
+            - bixcardreportdeliverymonthlycontent2_1.zip
+          name: bixcardreportdeliverymonthlycontent2_1
+          target-path: resources/
+
+        - artifacts:
+            - bixcardreportdeliverymonthlycontent2_2.zip
+          name: bixcardreportdeliverymonthlycontent2_2
+          target-path: resources/
+
+        - artifacts:
+            - bixcardreportdeliverymonthlycontent2_3.zip
+          name: bixcardreportdeliverymonthlycontent2_3
+          target-path: resources/
+
+        - artifacts:
+            - bixcardreportdeliverymonthlycontent2_4.zip
+          name: bixcardreportdeliverymonthlycontent2_4
+          target-path: resources/
+
+        - artifacts:
+            - bixcardreportdeliverymonthlycontent3_1.zip
+          name: bixcardreportdeliverymonthlycontent3_1
+          target-path: resources/
+
+        - artifacts:
+            - bixcardreportdeliverymonthlycontent3_2.zip
+          name: bixcardreportdeliverymonthlycontent3_2
+          target-path: resources/
+
+        - artifacts:
+            - bixcardreportdeliverymonthlycontent3_3.zip
+          name: bixcardreportdeliverymonthlycontent3_3
+          target-path: resources/
+        
+        - artifacts:
+            - bixcardreportallmonthlycontent2_1.zip
+          name: bixcardreportallmonthlycontent2_1
+          target-path: resources/
+        
+        - artifacts:
+            - bixcardreportallmonthlycontent2_2.zip
+          name: bixcardreportallmonthlycontent2_2
+          target-path: resources/
+
+        - artifacts:
+            - bixcardreportdeliverymonthlycontent3_3.zip
+          name: bixcardreportdeliverymonthlycontent3_3
+          target-path: resources/
+     
+        - artifacts:
+            - bixcardreportallmonthlycontent3_4.zip
+          name: bixcardreportallmonthlycontent3_4
+          target-path: resources/
+      
+        - artifacts:
+            - bixcardreportallmonthlycontent3_5.zip
+          name: bixcardreportallmonthlycontent3_5
+          target-path: resources/
+
+        - artifacts:
+            - bixcardreportmonthlycompletedcontract.zip
+          name: bixcardreportmonthlycompletedcontract
+          target-path: resources/
+     
+        - artifacts:
+            - bixcardreportmonthlydeselected.zip
+          name: bixcardreportmonthlydeselected
+          target-path: resources/
+
+        - artifacts:
+            - bixcardreportmonthlynegotiationstage.zip
+          name: bixcardreportmonthlynegotiationstage
+          target-path: resources/
+
+        - artifacts:
+            - bixcardreportmonthlynewregist.zip
+          name: bixcardreportmonthlynewregist
+          target-path: resources/
+
+        - artifacts:
+            - bixcardreportmonthlyscheduledbiddingprojects.zip
+          name: bixcardreportmonthlyscheduledbiddingprojects
+          target-path: resources/
+
+        - artifacts:
+            - bixcardreportaireportmonthlyaiinsight.zip
+          name: bixcardreportaireportmonthlyaiinsight
+          target-path: resources/
+
+        - artifacts:
+            - bixcardreportacountMonthlyContent2_2.zip
+          name: bixcardreportacountMonthlyContent2_2
+          target-path: resources/
+
+        - artifacts:
+            - bixcardactualCompanyTable.zip
+          name: bixcardactualCompanyTable
+          target-path: resources/
+        
+        - artifacts:
+            - bixcardplanCompanyTable.zip
+          name: bixcardplanCompanyTable
+          target-path: resources/
+
+        - artifacts:
+            - bixcardactualCompanyChart.zip
+          name: bixcardactualCompanyChart
+          target-path: resources/
+
+        - artifacts:
+            - bixcardplanPipelineDetailChart.zip
+          name: bixcardplanPipelineDetailChart
+          target-path: resources/
+
+        - artifacts:
+            - bixcardactualBrTableAiReport.zip
+          name: bixcardactualBrTableAiReport
+          target-path: resources/
+
+        - artifacts:
+            - bixcardactualDTSalesTableAiReport.zip
+          name: bixcardactualDTSalesTableAiReport
+          target-path: resources/
+
+        - artifacts:
+            - bixcardactualRoHCTableAiReport.zip
+          name: bixcardactualRoHCTableAiReport
+          target-path: resources/
+
+        - artifacts:
+            - bixcardactualSaleMarginDetailTableAiReport.zip
+          name: bixcardactualSaleMarginDetailTableAiReport
+          target-path: resources/
+
+        - artifacts:
+            - bixcardplanAccountTableAiReport.zip
+          name: bixcardplanAccountTableAiReport
+          target-path: resources/
+
+        - artifacts:
+            - bixcardplanBrTableAiReport.zip
+          name: bixcardplanBrTableAiReport
+          target-path: resources/
+
+        - artifacts:
+            - bixcardplanDTSalesTableAiReport.zip
+          name: bixcardplanDTSalesTableAiReport
+          target-path: resources/
+
+        - artifacts:
+            - bixcardplanPipelineDetailTableAiReport.zip
+          name: bixcardplanPipelineDetailTableAiReport
+          target-path: resources/
+
+        - artifacts:
+            - bixcardplanPipelineOrgDetailTableAiReport.zip
+          name: bixcardplanPipelineOrgDetailTableAiReport
+          target-path: resources/
+
+        - artifacts:
+            - bixcardplanSaleMarginTableAiReport.zip
+          name: bixcardplanSaleMarginTableAiReport
+          target-path: resources/
+
+        - artifacts:
+            - bixcardsgaDetailTableAiReport.zip
+          name: bixcardsgaDetailTableAiReport
+          target-path: resources/
+
+        - artifacts:
+            - bixcardactualOffshoring.zip
+          name: bixcardactualOffshoring
+          target-path: resources/
+        
+        - artifacts:
+            - bixcardplanOffshoring.zip
+          name: bixcardplanOffshoring
+          target-path: resources/
+         
+
+          
+  - name: bixcarddivplugin
+    type: html5
+    path: ./divPlugin
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+  
+  
+  - name: bixcardplUiTable
+    type: html5
+    path: ./plUiTable
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+  - name: bixcardsgaDetailTable
+    type: html5
+    path: ./sgaDetailTable
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []  
+  - name: bixcardoiUiTable
+    type: html5
+    path: ./oiUiTable
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: bixcardforecastPlUiTable
+    type: html5
+    path: ./forecastPlUiTable
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+  - name: bixcardforecastOiUiTable
+    type: html5
+    path: ./forecastOiUiTable
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: bixcardplanPipelineDetailTable
+    type: html5
+    path: ./planPipelineDetailTable
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []      
+
+  - name: bixcardactualSaleMarginDetailTable
+    type: html5
+    path: ./actualSaleMarginDetailTable
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: [] 
+
+  - name: bixcardplanSaleMarginTable
+    type: html5
+    path: ./planSaleMarginTable
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: [] 
+
+  - name: bixcardplanDTSalesTable
+    type: html5
+    path: ./planDTSalesTable
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: [] 
+
+  - name: bixcardactualDTSalesTable
+    type: html5
+    path: ./actualDTSalesTable
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: [] 
+
+  - name: bixcardplanOiNonMMTable
+    type: html5
+    path: ./planOiNonMMTable
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: [] 
+
+  - name: bixcardactualOiNonMMTable
+    type: html5
+    path: ./actualOiNonMMTable
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: [] 
+
+  - name: bixcardactualBauTable
+    type: html5
+    path: ./actualBauTable
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: [] 
+  
+  - name: bixcardplanBauTable
+    type: html5
+    path: ./planBauTable
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: [] 
+
+  - name: bixcardplanBrTable
+    type: html5
+    path: ./planBrTable
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: [] 
+
+  - name: bixcardactualBrTable
+    type: html5
+    path: ./actualBrTable
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+
+
+  - name: bixcardplanAccountTable
+    type: html5
+    path: ./planAccountTable
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: [] 
+
+  - name: bixcardactualRoHCTable
+    type: html5
+    path: ./actualRoHCTable
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: bixcardactualSaleMarginChart
+    type: html5
+    path: ./actualSaleMarginChart
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: bixcardreportnewRegist
+    type: html5
+    path: ./report/newRegist
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: bixcardreportnewRegistBau
+    type: html5
+    path: ./report/newRegistBau
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: bixcardreportdeselected
+    type: html5
+    path: ./report/deselected
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: bixcardreportdeselectedBau
+    type: html5
+    path: ./report/deselectedBau
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: bixcardreportnegotiationStage
+    type: html5
+    path: ./report/negotiationStage
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: bixcardreportnegotiationStageBau
+    type: html5
+    path: ./report/negotiationStageBau
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: bixcardreportcompletedContract
+    type: html5
+    path: ./report/completedContract
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: bixcardreportcompletedContractBau
+    type: html5
+    path: ./report/completedContractBau
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: bixcardreportscheduledBiddingProjects
+    type: html5
+    path: ./report/scheduledBiddingProjects
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: bixcardreportscheduledBiddingProjectsBau
+    type: html5
+    path: ./report/scheduledBiddingProjectsBau
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: bixcardreportaiReport
+    type: html5
+    path: ./report/aiReport
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: bixcardreportaiReportBau
+    type: html5
+    path: ./report/aiReportBau
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: bixcardreportaiInsightBau
+    type: html5
+    path: ./report/aiInsightBau
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+  
+  - name: bixcardamountCard
+    type: html5
+    path: ./amountCard
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+
+
+  - name: bixcardplanSMTypeChartContainer
+    type: html5
+    path: ./planSMTypeChartContainer
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: bixcardplanPipelineOrgDetailTable
+    type: html5
+    path: ./planPipelineOrgDetailTable
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: bixcardreportdeliverymonthlytitle1
+    type: html5
+    path: ./report/deliveryMonthlyTitle1
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []        
+
+  - name: bixcardreportdeliverymonthlytitle2
+    type: html5
+    path: ./report/deliveryMonthlyTitle2
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []        
+
+  - name: bixcardreportdeliverymonthlycontent1_1
+    type: html5
+    path: ./report/deliveryMonthlyContent1_1
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []        
+
+  - name: bixcardreportdeliverymonthlycontent1_2
+    type: html5
+    path: ./report/deliveryMonthlyContent1_2
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []        
+
+  - name: bixcardreportdeliverymonthlycontent1_3
+    type: html5
+    path: ./report/deliveryMonthlyContent1_3
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []        
+
+  - name: bixcardreportdeliverymonthlycontent2_1
+    type: html5
+    path: ./report/deliveryMonthlyContent2_1
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []           
+
+  - name: bixcardreportdeliverymonthlycontent2_2
+    type: html5
+    path: ./report/deliveryMonthlyContent2_2
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []   
+
+  - name: bixcardreportdeliverymonthlycontent2_3
+    type: html5
+    path: ./report/deliveryMonthlyContent2_3
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []        
+
+  - name: bixcardreportdeliverymonthlycontent2_4
+    type: html5
+    path: ./report/deliveryMonthlyContent2_4
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []        
+
+  - name: bixcardreportdeliverymonthlycontent3_1
+    type: html5
+    path: ./report/deliveryMonthlyContent3_1
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []        
+
+  - name: bixcardreportdeliverymonthlycontent3_2
+    type: html5
+    path: ./report/deliveryMonthlyContent3_2
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []  
+
+  - name: bixcardreportdeliverymonthlycontent3_3
+    type: html5
+    path: ./report/deliveryMonthlyContent3_3
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []              
+
+  - name: bixcardreportmonthlycompletedcontract
+    type: html5
+    path: ./report/monthlyCompletedContract
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []        
+
+  - name: bixcardreportmonthlydeselected
+    type: html5
+    path: ./report/monthlyDeselected
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []        
+
+  - name: bixcardreportmonthlynegotiationstage
+    type: html5
+    path: ./report/monthlyNegotiationStage
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []        
+
+  - name: bixcardreportmonthlynewregist
+    type: html5
+    path: ./report/monthlyNewRegist
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []              
+
+  - name: bixcardreportmonthlyscheduledbiddingprojects
+    type: html5
+    path: ./report/monthlyScheduledBiddingProjects
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []            
+
+  - name: bixcardreportallmonthlycontent2_1
+    type: html5
+    path: ./report/allMonthlyContent2_1
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []   
+
+  - name: bixcardreportallmonthlycontent2_2
+    type: html5
+    path: ./report/allMonthlyContent2_2
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []   
+
+  - name: bixcardreportallmonthlycontent3_4
+    type: html5
+    path: ./report/allMonthlyContent3_4
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []   
+
+  - name: bixcardreportallmonthlycontent3_5
+    type: html5
+    path: ./report/allMonthlyContent3_5
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []   
+
+  - name: bixcardreportaireportmonthlyaiinsight
+    type: html5
+    path: ./report/aiReportMonthlyAiInsight
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []     
+
+  - name: bixcardreportacountMonthlyContent2_2
+    type: html5
+    path: ./report/acountMonthlyContent2_2
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []   
+
+  - name: bixcardactualCompanyTable
+    type: html5
+    path: ./actualCompanyTable
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []   
+
+  - name: bixcardplanCompanyTable
+    type: html5
+    path: ./planCompanyTable
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []   
+
+  - name: bixcardactualCompanyChart
+    type: html5
+    path: ./actualCompanyChart
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []   
+      
+  - name: bixcardplanPipelineDetailChart
+    type: html5
+    path: ./planPipelineDetailChart
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []   
+      
+  - name: bixcardactualBrTableAiReport
+    type: html5
+    path: ./actualBrTableAiReport
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []   
+      
+  - name: bixcardactualDTSalesTableAiReport
+    type: html5
+    path: ./actualDTSalesTableAiReport
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []   
+      
+  - name: bixcardactualRoHCTableAiReport
+    type: html5
+    path: ./actualRoHCTableAiReport
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []   
+      
+  - name: bixcardactualSaleMarginDetailTableAiReport
+    type: html5
+    path: ./actualSaleMarginDetailTableAiReport
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []   
+      
+  - name: bixcardplanAccountTableAiReport
+    type: html5
+    path: ./planAccountTableAiReport
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []   
+      
+  - name: bixcardplanBrTableAiReport
+    type: html5
+    path: ./planBrTableAiReport
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []   
+      
+  - name: bixcardplanDTSalesTableAiReport
+    type: html5
+    path: ./planDTSalesTableAiReport
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []   
+      
+  - name: bixcardplanPipelineDetailTableAiReport
+    type: html5
+    path: ./planPipelineDetailTableAiReport
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []   
+      
+  - name: bixcardplanPipelineOrgDetailTableAiReport
+    type: html5
+    path: ./planPipelineOrgDetailTableAiReport
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []   
+      
+  - name: bixcardplanSaleMarginTableAiReport
+    type: html5
+    path: ./planSaleMarginTableAiReport
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []   
+      
+  - name: bixcardsgaDetailTableAiReport
+    type: html5
+    path: ./sgaDetailTableAiReport
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []   
+  
+  - name: bixcardactualOffshoring
+    type: html5
+    path: ./actualOffshoring
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []  
+  
+  - name: bixcardplanOffshoring
+    type: html5
+    path: ./planOffshoring
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: [] 
+
+  
+
+  
+resources:
+  - name: bix-portal-card-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true
+

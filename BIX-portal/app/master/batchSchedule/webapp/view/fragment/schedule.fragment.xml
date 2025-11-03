@@ -1,0 +1,135 @@
+
+<core:FragmentDefinition 
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    width="100%"
+	height="100%"
+	busyIndicatorDelay="0">
+
+    <Dialog id="scheduleDialog" class="sapUiContentPadding" draggable="true" resizable="false" showHeader="false" 
+        contentWidth="700px" contentHeight="auto">
+        <content>
+            <FlexBox width="100%" height="100%" direction="Column" fitContainer="true" >
+                <OverflowToolbar width="100%" height="3rem" style="Standard" class="custom-dialog-toolbar" >
+                    <Title text="Schedule {= ${uiModel>/edit} ? '수정' : '생성'}" class="custom-header-subtitle" />
+                    <ToolbarSpacer/>
+                    <Button id="closeButton" icon="sap-icon://decline" class="custom-button-color" />
+                </OverflowToolbar>
+
+                <form:SimpleForm 
+                    id="simpleForm"
+                    layout="ResponsiveGridLayout"
+                    editable="true">
+                    <form:content>
+                        <Text text="이름" class="custom-mg-tx-required" >
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M3 S12" />
+                            </layoutData>
+                        </Text>                    
+                        <Input value="{scheduleModel>/description}" maxLength="50" valueLiveUpdate="true" fieldGroupIds="schedule"
+                            liveChange=".onScheduleChange($event,'description')" valueStateText="이름은 필수 항목입니다.">
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M9 S12" />
+                            </layoutData>
+                        </Input> 
+
+                        <Text text="패턴" class="custom-mg-tx" >
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M3 S12" />
+                            </layoutData>
+                        </Text>                    
+                        <Text text="{scheduleModel>/type}" visible="{uiModel>/edit}">
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M9 S12" />
+                            </layoutData>
+                        </Text> 
+                        <Select selectedKey="{scheduleModel>/type}" visible="{= !${uiModel>/edit}}" change=".onScheduleChange($event,'type')">
+                            <core:Item key="one-time" text="one-time" />
+                            <core:Item key="recurring" text="recurring" />
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M9 S12" />
+                            </layoutData>
+                        </Select> 
+
+                        <Text text="값" class="custom-mg-tx-required" >
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M3 S12" />
+                            </layoutData>
+                        </Text>                            
+                        <Input value="{scheduleModel>/cron}" maxLength="50" visible="{= ${scheduleModel>/type} === 'recurring'}" 
+                            valueLiveUpdate="true" fieldGroupIds="schedule" placeholder="XSCron 포맷, Ex)'* * * * */1 0 0'"
+                            liveChange=".onScheduleChange($event,'cron')" valueStateText="값은 필수 항목입니다.">
+                            <layoutData>
+                                <layout:GridData span="{= ${scheduleModel>/type} === 'recurring' ? 'XL10 L10 M9 S12' : 'XL1 L1 M1 S1'}" />
+                            </layoutData>
+                        </Input>                        
+                        <Input value="{scheduleModel>/time}" maxLength="50" visible="{= ${scheduleModel>/type} !== 'recurring'}" 
+                            valueLiveUpdate="true" fieldGroupIds="schedule" placeholder="'now', 'tomorrow at 4pm', 또는 timestamp 등과 같은 값"
+                            liveChange=".onScheduleChange($event,'time')" valueStateText="값은 필수 항목입니다.">
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M9 S12" />
+                            </layoutData>
+                        </Input>
+
+                        <Text text="시작일" class="custom-mg-tx" >
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M3 S12" />
+                            </layoutData>
+                        </Text>                    
+                        <DateTimePicker dateValue="{scheduleModel>/startTime}" valueFormat="yyyy-MM-dd hh:mm:ss" displayFormat="yyyy-MM-dd hh:mm:ss" 
+                            liveChange=".onScheduleChange($event,'startTime')" fieldGroupIds="schedule" placeholder="yyyy-MM-dd hh:mm:ss">
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M9 S12" />
+                            </layoutData>
+                        </DateTimePicker>
+
+                        <Text text="종료일" class="custom-mg-tx" >
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M3 S12" />
+                            </layoutData>
+                        </Text>                    
+                        <DateTimePicker dateValue="{scheduleModel>/endTime}" valueFormat="yyyy-MM-dd hh:mm:ss" displayFormat="yyyy-MM-dd hh:mm:ss" 
+                            change=".onScheduleChange($event,'endTime')"
+                            liveChange=".onScheduleChange($event,'time')" fieldGroupIds="schedule" placeholder="yyyy-MM-dd hh:mm:ss">
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M9 S12" />
+                            </layoutData>
+                        </DateTimePicker>
+
+                        <Text text="데이터 (JSON)" class="custom-mg-tx" >
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M3 S12" />
+                            </layoutData>
+                        </Text>
+                        <TextArea value="{scheduleModel>/data}" rows="5" liveChange=".onScheduleChange($event,'data')" valueLiveUpdate="true"
+                            valueStateText="JSON 형식으로 입력해주세요." placeholder='\{"hour": "24"\}' fieldGroupIds="schedule"
+                            maxLength="500">
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M9 S12" />
+                            </layoutData>
+                        </TextArea>
+
+                        <Text text="활성화" class="custom-mg-tx" >
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M3 S12" />
+                            </layoutData>
+                        </Text>                   
+                        <Switch state="{scheduleModel>/active}" class="custom-switch" >
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M9 S12" />
+                            </layoutData>
+                        </Switch>
+                    </form:content>
+                </form:SimpleForm>
+
+				<FlexBox width="100%" direction="Row" justifyContent="End" fitContainer="true" >
+					<Button id="saveButton" width="auto" type="Emphasized" text="저장" class="custom-button-color custom-button-size sapUiTinyMarginBegin" 
+                        enabled="{= !${uiModel>/isError} &amp;&amp; ${uiModel>/hasPendingChanges}}"/>
+					<Button id="cancelButton" width="auto" type="Ghost" text="취소" class="custom-button-color custom-button-size sapUiTinyMarginBegin" />
+				</FlexBox>
+            </FlexBox>
+        </content>
+    </Dialog>
+</core:FragmentDefinition>

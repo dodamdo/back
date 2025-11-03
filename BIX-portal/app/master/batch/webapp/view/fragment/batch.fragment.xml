@@ -1,0 +1,270 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    height="100%"
+    busyIndicatorDelay="0"
+    width="100%"
+>
+    <Dialog
+        class="sapUiContentPadding"
+        draggable="true"
+        resizable="false"
+        showHeader="false"
+        contentWidth="45rem"
+        id="batchDialog"
+        busyIndicatorDelay="0"
+    >
+        <content>
+            <FlexBox width="100%" height="100%" direction="Column" fitContainer="true">
+                <OverflowToolbar width="100%" height="3rem" style="Standard"
+                    class="custom-dialog-toolbar">
+                    <Title text="{= ${uiModel>/popupEdit} ? '배치 스케줄 수정' : '배치 스케줄 생성'}"
+                        class="custom-header-subtitle" />
+                    <ToolbarSpacer />
+                    <Button icon="sap-icon://decline" class="custom-button-color"
+                        press="onPopoverClose($event, 'Level1')" />
+                </OverflowToolbar>
+
+                <form:SimpleForm id="simpleForm" layout="ResponsiveGridLayout" editable="true">
+                    <form:content>
+
+                        <Text text="배치 코드" class="custom-mg-tx-required">
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" />
+                            </layoutData>
+                        </Text>
+                        <Input id='jobNameInput' value="{batch1LvModel>/job_name}" maxLength="50"
+                            valueLiveUpdate="true" fieldGroupIds="validCheck"
+                            valueStateText="이름은 필수 항목입니다." editable="{= !${uiModel>/popupEdit}}"
+                            liveChange="onValidCheckLiveChange($event, 'Level1')">
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12" />
+                            </layoutData>
+                        </Input>
+
+                        <Text text="배치명" class="custom-mg-tx-required">
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"/>
+                            </layoutData>
+                        </Text>
+                        <Input id='jobInfoInput' value="{batch1LvModel>/job_info}" maxLength="50"
+                            valueLiveUpdate="true" fieldGroupIds="validCheck"
+                            valueStateText="값은 필수 항목입니다."
+                            liveChange="onValidCheckLiveChange($event, 'Level1')">
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12" />
+                            </layoutData>
+                        </Input>
+
+                        <Text text="상세 설명" class="custom-mg-tx-required">
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"/>
+                            </layoutData>
+                        </Text>
+                        <Input id='descInput' value="{batch1LvModel>/description}" maxLength="50"
+                            valueLiveUpdate="true" fieldGroupIds="validCheck"
+                            valueStateText="값은 필수 항목입니다."
+                            liveChange="onValidCheckLiveChange($event, 'Level1')">
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12" />
+                            </layoutData>
+                        </Input>
+
+                        <Text text="실행 단위" class="custom-mg-tx-required">
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"/>
+                            </layoutData>
+                        </Text>
+                        <Select 
+                            items="{path:'cm>/GetCodeItemView(category=\'batch_execute_type\')/Set', templateShareable: false}"
+                            selectedKey="{batch1LvModel>/period}">
+                            <core:Item key="{cm>value}" text="{cm>name}" />
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12" />
+                            </layoutData>
+                        </Select>
+
+                        <Text text="선행 조건" class="custom-mg-tx-required">
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"/>
+                            </layoutData>
+                        </Text>
+                        <Select
+                            width="100%"
+                            id="preConditionSelect"
+                            class="custom-select"
+                            selectedKey="{batch1LvModel>/before_step_job_name}"
+                        >
+                            <core:Item
+                                key="{value}"
+                                text="{name}"
+                            />
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12" />
+                            </layoutData>
+                        </Select>
+
+                        <Text text="실행 조건" class="custom-mg-tx-required">
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"/>
+                            </layoutData>
+                        </Text>
+                        <Select id="dialogSelect"
+                            items="{path:'executeSelectModel>/aOptions', templateShareable: false}"
+                            width="100%" class="custom-select"
+                            selectedKey="{executeSelectModel>/key}"
+                            change="on1LvSelectChange($event, 'Level1')">
+                            <core:Item key="{executeSelectModel>key}"
+                                text="{executeSelectModel>text}">
+                                <core:customData>
+                                    <core:CustomData key="{batch1LvModel>/condition}"
+                                        value="{batch1LvModel>/condition}" />
+                                </core:customData>
+                            </core:Item>
+
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12" />
+                            </layoutData>
+                        </Select>
+
+                        <!-- '즉시' 선택 시 -->
+                        <VBox visible="{= ${executeSelectModel>/key} === 'now'}">
+                            <Text text="마감일" class="custom-mg-tx-required" />
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12"
+                                    visibleM="{= ${executeSelectModel>/key} === 'now'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'now'}" linebreakM="true"/>
+                            </layoutData>
+                        </VBox>
+                        <VBox visible="{= ${executeSelectModel>/key} === 'now'}">
+                            <Input id="dueDate"
+                                value='{batch1LvModel>/due_date}'
+                                liveChange="onValidCheckLiveChange($event, 'Level1')"
+                                fieldGroupIds="{= ${executeSelectModel>/key} === 'now' ? 'validCheck' : ''}" />
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12"
+                                    visibleM="{= ${executeSelectModel>/key} === 'now'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'now'}" />
+                            </layoutData>
+                        </VBox>
+
+                        <!-- Monthly 월간 선택 시 -->
+                        <VBox visible="{= ${executeSelectModel>/key} === 'monthly'}">
+                            <Select id="monthlySelect" width="100%" class="custom-select"
+                                items="{path:'executeSelectModel>/aMonthlyModel', templateShareable: false}"
+                                visible="{= ${executeSelectModel>/key} === 'monthly'}"
+                                selectedKey="{batch1LvModel>/monthly}">
+                                <core:Item key="{executeSelectModel>key}"
+                                    text="{executeSelectModel>text}" />
+                            </Select>
+                            <layoutData>
+                                <layout:GridData indent="M4" span="M4 S12"
+                                    visibleM="{= ${executeSelectModel>/key} === 'monthly'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'monthly'}" linebreakM="true"/>
+                            </layoutData>
+                        </VBox>
+
+                        <!-- weekly 주간 선택 시 -->
+                        <VBox
+                            visible="{= ${executeSelectModel>/key} === 'weekly'}"
+                        >
+                            <Select
+                                id="weeklySelect"
+                                width="100%"
+                                class="custom-select"
+                                items="{dayOfWeekModel>/}"
+                                visible="{= ${executeSelectModel>/key} === 'weekly'}"
+                                selectedKey="{batch1LvModel>/weekly}"
+                            >
+                                <core:Item
+                                    key="{dayOfWeekModel>value}"
+                                    text="{dayOfWeekModel>name}"
+                                />
+                            </Select>
+                            <layoutData>
+                                <layout:GridData indent="M4" span="M4 S12"
+                                    visibleM="{= ${executeSelectModel>/key} === 'weekly'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'weekly'}" linebreakM="true"/>
+                            </layoutData>
+                        </VBox>
+
+                        <!-- 특정 날짜 + 시간 선택 시 -->
+                        <VBox visible="{= ${executeSelectModel>/key} === 'time'}">
+                            <DatePicker id="datePickerOfDay"
+                                visible="{= ${executeSelectModel>/key} === 'time'}"
+                                displayFormat="yyyy-MM-dd" valueFormat="yyyy-MM-dd"
+                                dateValue="{batch1LvModel>/date}"
+                                value="{batch1LvModel>/uiDate}"
+                                change="onValidCheckLiveChange($event, 'Level1')"
+                                liveChange="onValidCheckLiveChange($event, 'Level1')"
+                                valueState="{uiModel>/dateState}"
+                                valueStateText="{uiModel>/dateText}"
+                                fieldGroupIds="{= ${executeSelectModel>/key} === 'time' ? 'validCheck' : ''}" />
+                            <layoutData>
+                                <layout:GridData indent="M4" span="M4 S12"
+                                    visibleM="{= ${executeSelectModel>/key} === 'time'}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'time'}" linebreakM="true"/>
+                            </layoutData>
+                        </VBox>
+
+                        <!-- 특정 날짜 + 시간 + 월간 / 주간 선택 시 -->
+                        <VBox
+                            visible="{= ${executeSelectModel>/key} === 'monthly' || ${executeSelectModel>/key} === 'weekly' || ${executeSelectModel>/key} === 'time'  ? true : false}">
+                            <TimePicker id="timePicker"
+                                valueState="{uiModel>/timeState}"
+                                valueStateText="{uiModel>/timeText}"
+                                dateValue="{batch1LvModel>/time}"
+                                value="{batch1LvModel>/uiTime}"
+                                valueFormat="HH:mm:ss"
+                                visible="{= ${executeSelectModel>/key} === 'monthly' || ${executeSelectModel>/key} === 'weekly' || ${executeSelectModel>/key} === 'time'  ? true : false}"
+                                displayFormat="HH:mm:ss"
+                                fieldGroupIds="{= ${executeSelectModel>/key} === 'monthly' || ${executeSelectModel>/key} === 'weekly' || ${executeSelectModel>/key} === 'time'  ? 'validCheck' : ''}"
+                                change="onValidCheckLiveChange($event, 'Level1')"
+                                liveChange="onValidCheckLiveChange($event, 'Level1')"
+                            />
+                            <layoutData>
+                                <layout:GridData span="M4 S12"
+                                    visibleM="{= ${executeSelectModel>/key} === 'monthly' || ${executeSelectModel>/key} === 'weekly' || ${executeSelectModel>/key} === 'time' ? true : false}"
+                                    visibleS="{= ${executeSelectModel>/key} === 'monthly' || ${executeSelectModel>/key} === 'weekly' || ${executeSelectModel>/key} === 'time' ? true : false}" />
+                            </layoutData>
+                        </VBox>
+
+                        <!-- Cron 선택 시 -->
+                        <Input id="inputId" value="{batch1LvModel>/cron}"
+                            visible="{= ${executeSelectModel>/key} === 'cron'}"
+                            fieldGroupIds="{= ${executeSelectModel>/key} === 'cron' ? 'validCheck' : ''}"
+                            liveChange="onValidCheckLiveChange($event, 'Level1')"
+                            placeholder="연/ 월/ 일/ 요일/ 시/ 분/ 초, * 모든값 , ex) * * * fri 10 30 0"
+                        >
+                            <layoutData>
+                                <layout:GridData indent="M4" span="M8 S12" />
+                            </layoutData>
+                        </Input>
+
+                        <Text text="활성화" class="custom-mg-tx-required" id="activeLabel">
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M4 S12" linebreakM="true"/>
+                            </layoutData>
+                        </Text>
+                        <Switch state="{batch1LvModel>/use_yn}" class="custom-switch">
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M8 S12" />
+                            </layoutData>
+                        </Switch>
+                    </form:content>
+                </form:SimpleForm>
+
+                <FlexBox width="100%" direction="Row" justifyContent="End" fitContainer="true">
+                    <Button id="saveButton" width="auto" type="Emphasized" text="저장"
+                        class="custom-button-color custom-button-size sapUiTinyMarginBegin"
+                        press="handleSaveButton($event, 'Level1')"
+                        enabled="{uiModel>/hasPendingChanges}" />
+                    <Button id="cancelButton" width="auto" type="Ghost" text="취소"
+                        class="custom-button-color custom-button-size sapUiTinyMarginBegin"
+                        press="onPopoverClose($event, 'Level1')" />
+                </FlexBox>
+            </FlexBox>
+        </content>
+    </Dialog>
+    / </core:FragmentDefinition>

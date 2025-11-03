@@ -1,0 +1,76 @@
+<mvc:View controllerName="bix.card.monthlyNewRegist.card"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    height="100%"
+    width="100%"
+    displayBlock="true"
+    busyIndicatorDelay="0"
+    busy="{ui>/bBusyFlag}"
+>   
+    <form:SimpleForm id="cardContent" class="custom-back-white">
+        <form:content>
+            <VBox>                 
+
+                <VBox class="custom-card-box-padding">
+
+                <HBox visible="{=!!${Model>/first}}" wrap="Wrap" class="sapUiTinyMarginBottom">                    
+                    <HBox>
+                        <VBox justifyContent="Center">
+                            <core:Icon src="sap-icon://circle-task-2" size="0.5rem"/>
+                        </VBox>
+                        <Text emptyIndicatorMode="On" text="{Model>/first/biz_opp_nm} " class="sapUiTinyMarginBegin"/>                        
+                    </HBox>
+                    <HBox>
+                        <Text emptyIndicatorMode="On" text="({path: 'Model>/first/rodr_amt', formatter: '._formatTotal'}억)" class="custom-negative-state sapUiTinyMarginBegin"/>
+                    </HBox>
+                </HBox>
+
+                <HBox visible="{=!!${Model>/second}}" wrap="Wrap" class="sapUiTinyMarginBottom">                    
+                    <HBox>
+                        <VBox justifyContent="Center">
+                            <core:Icon src="sap-icon://circle-task-2" size="0.5rem"/>
+                        </VBox>
+                        <Text emptyIndicatorMode="On" text="{Model>/second/biz_opp_nm} " class="sapUiTinyMarginBegin"/>                        
+                    </HBox>
+                    <HBox>
+                        <Text emptyIndicatorMode="On" text="({path: 'Model>/second/rodr_amt', formatter: '._formatTotal'}억)" class="custom-negative-state sapUiTinyMarginBegin"/>
+                    </HBox>
+                </HBox>
+
+                <HBox visible="{=!!${Model>/third}}" wrap="Wrap" class="sapUiTinyMarginBottom">                    
+                    <HBox>
+                        <VBox justifyContent="Center">
+                            <core:Icon src="sap-icon://circle-task-2" size="0.5rem"/>
+                        </VBox>
+                        <Text emptyIndicatorMode="On" text="{Model>/third/biz_opp_nm} " class="sapUiTinyMarginBegin"/>                        
+                    </HBox>
+                    <HBox>
+                        <Text emptyIndicatorMode="On" text="({path: 'Model>/third/rodr_amt', formatter: '._formatTotal'}억)" class="custom-negative-state sapUiTinyMarginBegin"/>
+                    </HBox>
+                </HBox>
+
+                <HBox visible="{=!!${Model>/forth}}" wrap="Wrap" class="sapUiTinyMarginBottom">                    
+                    <HBox>
+                        <VBox justifyContent="Center">
+                            <core:Icon src="sap-icon://circle-task-2" size="0.5rem"/>
+                        </VBox>
+                        <Text emptyIndicatorMode="On" text="{Model>/third/biz_opp_nm} " class="sapUiTinyMarginBegin"/>                        
+                    </HBox>
+                    <HBox>
+                        <Text emptyIndicatorMode="On" text="({path: 'Model>/forth/rodr_amt', formatter: '._formatTotal'}억)" class="custom-negative-state sapUiTinyMarginBegin "/>
+                    </HBox>
+                </HBox>
+
+                <HBox visible="{=!!${Model>/account1thName}}">                    
+                    <HBox>                        
+                        <Text emptyIndicatorMode="On" text="기타 : {Model>/account1thName} 등 {Model>/etcCount}건" tooltip="{Model>/account1thName} 등 {Model>/etcCount}건" />                        
+                        <Text emptyIndicatorMode="On" text="({path: 'Model>/etcAmount', formatter: '._formatTotal'}억)" tooltip="({path: 'Model>/etcAmount', formatter: '._formatTotal'}억)" class="custom-negative-state sapUiTinyMarginBegin"/>                        
+                    </HBox>                    
+                </HBox>
+            </VBox>
+            </VBox>
+        </form:content>
+    </form:SimpleForm>         
+</mvc:View>

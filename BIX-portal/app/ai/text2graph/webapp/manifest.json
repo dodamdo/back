@@ -1,0 +1,158 @@
+{
+  "_version": "1.59.0",
+  "sap.app": {
+    "id": "bix.ai.text2graph",
+    "type": "application",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{}",
+    "description": "{}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.13.3",
+      "toolsId": "e5632398-6e85-4ca8-b5c9-73f02811933d"
+    },
+    "dataSources": {
+      "cm_service": {
+        "uri": "../../odata/v4/cm/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      },
+      "publishService": {
+        "uri": "../../odata/v4/publish/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      },
+      "aiService": {
+        "uri": "../../odata/v4/ai-api/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.135",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.ui.table": {},
+        "sap.ui.layout": {},
+        "sap.viz": {},
+        "sap.ui.integration": {},
+        "sap.ushell": {},
+        "sap.tnt": {}
+      }
+    },
+    "componentUsages": {
+      "workpageBuilderComponent": {
+        "name": "bix.common.library.home.library.ushell.components.workPageBuilder",
+        "lazy": true
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "cm": {
+        "dataSource": "cm_service",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "publish": {
+        "dataSource": "publishService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "ai": {
+        "dataSource": "aiService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "../../main/css/style.css"
+        },
+        {
+          "uri": "css/Text2Graph.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "path": "bix.ai.text2graph.view",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "clearControlAggregation": false
+      },
+      "routes": [
+        {
+          "name": "Text2Graph",
+          "pattern": "",
+          "target": [
+            "Text2Graph"
+          ]
+        }
+      ],
+      "targets": {
+        "Text2Graph": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Text2Graph",
+          "viewName": "Text2Graph"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "bix.ai.text2graph.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "App"
+    }
+  }
+}

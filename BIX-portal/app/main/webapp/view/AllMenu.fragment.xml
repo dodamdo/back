@@ -1,0 +1,4 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog id="allMenuDialog" class="custom-allmenu-dialog" showHeader="false" contentHeight="95vh" verticalScrolling="true"> 
+    </Dialog>
+</core:FragmentDefinition>

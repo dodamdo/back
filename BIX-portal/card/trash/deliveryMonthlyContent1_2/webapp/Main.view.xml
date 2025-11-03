@@ -1,0 +1,209 @@
+<mvc:View controllerName="bix.card.deliveryMonthlyContent1_2.Main"
+    xmlns:tnt="sap.tnt"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    height="100%"
+    width="100%" 
+    displayBlock="true"  
+    busyIndicatorDelay="0"
+    busy="{ui>/bBusyFlag}">
+    <VBox class="custom-ai-report-test-delivery-content1_2-container" busyIndicatorDelay="0" id="cardContent">
+        <HBox class="title">
+            <Title text="당월 누계 실적"/>
+        </HBox>
+        <VBox class="table-wrapper">
+            <HBox class="table-header" alignItems="Center">
+                <Text text="" textAlign="Center"/>
+                <Text text="억 (원)/%" width="100%" textAlign="Center"/>
+                <Text text="YoY(%)" width="100%" textAlign="Center"/>
+            </HBox>
+            <HBox class="table-content" alignItems="Center">
+                <Text text="매출"/>
+                <Text text="{
+                    parts: [
+                        {path: 'Model>/sale'}
+
+                    ], formatter: '.onFormatPerformance'}" width="100%" textAlign="End"/>
+                <tnt:InfoLabel text="{
+                    parts: [
+                        {path: 'Model>/sale_yoy'},
+                        {value: 'yoy'}
+                    ], formatter: '.onFormatPerformance'}" colorScheme="{= ${Model>/sale_yoy} === 0 ? 1 :
+                        ${Model>/sale_yoy} > 0 ? 8 : 2}" width="100%"/>
+            </HBox>
+            <HBox class="table-content" alignItems="Center">
+                <Text text="마진"/>
+                <Text text="{
+                    parts: [
+                        {path: 'Model>/margin'}
+                    ], formatter: '.onFormatPerformance'}" width="100%" textAlign="End"/>
+                <tnt:InfoLabel text="{
+                    parts: [
+                        {path: 'Model>/margin_yoy'},
+                        {value: 'yoy'}
+                    ], formatter: '.onFormatPerformance'}" colorScheme="{= ${Model>/margin_yoy} === 0 ? 1 :
+                        ${Model>/margin_yoy} > 0 ? 8 : 2}" width="100%"/>
+            </HBox>
+            <HBox class="table-content" alignItems="Center">
+                <Text text="마진율"/>
+                <Text text="{
+                    parts: [
+                        {path: 'Model>/margin_rate'}
+                    ], formatter: '.onFormatPerformance'}" width="100%" textAlign="End"/>
+                <tnt:InfoLabel text="{
+                    parts: [
+                        {path: 'Model>/margin_rate_yoy'},
+                        {value: 'yoy'}
+                    ], formatter: '.onFormatPerformance'}" colorScheme="{= ${Model>/margin_rate_yoy} === 0 ? 1 :
+                        ${Model>/margin_rate_yoy} > 0 ? 8 : 2}" width="100%"/>
+            </HBox>
+            <HBox class="table-content" alignItems="Center">
+                <Text text="SG&amp;A"/>
+                <Text text="{
+                    parts: [
+                        {path: 'Model>/sga'}
+                    ], formatter: '.onFormatPerformance'}" width="100%" textAlign="End"/>
+                <tnt:InfoLabel text="{
+                    parts: [
+                        {path: 'Model>/sga_yoy'},
+                        {value: 'yoy'}
+                    ], formatter: '.onFormatPerformance'}" colorScheme="{= ${Model>/sga_yoy} === 0 ? 1 :
+                        ${Model>/sga_yoy} > 0 ? 8 : 2}" width="100%"/>
+            </HBox>
+            <HBox class="table-content" alignItems="Center">
+                <Text text="공헌이익"/>
+                <Text text="{
+                    parts: [
+                        {path: 'Model>/contribytion'}
+                    ], formatter: '.onFormatPerformance'}" width="100%" textAlign="End"/>
+                <tnt:InfoLabel text="{
+                    parts: [
+                        {path: 'Model>/contribytion_yoy'},
+                        {value: 'yoy'}
+                    ], formatter: '.onFormatPerformance'}" colorScheme="{= ${Model>/contribytion_yoy} === 0 ? 1 :
+                        ${Model>/contribytion_yoy} > 0 ? 8 : 2}" width="100%" />
+            </HBox>
+            <HBox class="table-content" alignItems="Center" visible="{viewModel>/profitVisible}">
+                <Text text="영업이익"/>
+                <Text text="{
+                    parts: [
+                        {path: 'Model>/profit'}
+                    ], formatter: '.onFormatPerformance'}" width="100%" textAlign="End"/>
+                <tnt:InfoLabel text="{
+                    parts: [
+                        {path: 'Model>/profit_yoy'},
+                        {value: 'yoy'}
+                    ], formatter: '.onFormatPerformance'}" colorScheme="{= ${Model>/profit_yoy} === 0 ? 1 :
+                        ${Model>/profit_yoy} > 0 ? 8 : 2}" width="100%"/>
+            </HBox>
+            <HBox class="table-content" alignItems="Center" visible="{viewModel>/profitVisible}">
+                <Text text="영업이익률"/>
+                <Text text="{
+                    parts: [
+                        {path: 'Model>/profit_rate'}
+                    ], formatter: '.onFormatPerformance'}" width="100%" textAlign="End"/>
+                <tnt:InfoLabel text="{
+                    parts: [
+                        {path: 'Model>/profit_rate_yoy'},
+                        {value: 'yoy'}
+                    ], formatter: '.onFormatPerformance'}" colorScheme="{= ${Model>/profit_rate_yoy} === 0 ? 1 :
+                        ${Model>/profit_rate_yoy} > 0 ? 8 : 2}" width="100%"/>
+            </HBox>
+            <HBox class="table-content" alignItems="Center">
+                <Text text="BR"/>
+                <Text text="{
+                    parts: [
+                        {path: 'Model>/br'}
+                    ], formatter: '.onFormatPerformance'}" width="100%" textAlign="End"/>
+                <tnt:InfoLabel text="{
+                    parts: [
+                        {path: 'Model>/br_yoy'},
+                        {value: 'yoy'}
+                    ], formatter: '.onFormatPerformance'}" colorScheme="{= ${Model>/br_yoy} === 0 ? 1 :
+                        ${Model>/br_yoy} > 0 ? 8 : 2}" width="100%"/>
+            </HBox>
+            <HBox class="table-content" alignItems="Center">
+                <Text text="RoHC"/>
+                <Text text="{
+                    parts: [
+                        {path: 'Model>/rohc'}
+                    ], formatter: '.onFormatPerformance'}" width="100%" textAlign="End"/>
+                <tnt:InfoLabel text="{
+                    parts: [
+                        {path: 'Model>/rohc_yoy'},
+                        {value: 'yoy'}
+                    ], formatter: '.onFormatPerformance'}" colorScheme="{= ${Model>/rohc_yoy} === 0 ? 1 :
+                        ${Model>/rohc_yoy} > 0 ? 8 : 2}" width="100%"/>
+            </HBox>
+            <HBox class="table-content" alignItems="Center">
+                <Text text="DT매출"/>
+                <Text text="{
+                    parts: [
+                        {path: 'Model>/dt'}
+                    ], formatter: '.onFormatPerformance'}" width="100%" textAlign="End"/>
+                <tnt:InfoLabel text="{
+                    parts: [
+                        {path: 'Model>/dt_yoy'},
+                        {value: 'yoy'}
+                    ], formatter: '.onFormatPerformance'}" colorScheme="{= ${Model>/dt_yoy} === 0 ? 1 :
+                        ${Model>/dt_yoy} > 0 ? 8 : 2}" width="100%"/>
+            </HBox>
+            <HBox class="table-content" alignItems="Center">
+                <Text text="Offshoring"/>
+                <Text text="{
+                    parts: [
+                        {path: 'Model>/offshoring'}
+                    ], formatter: '.onFormatPerformance'}" width="100%" textAlign="End"/>
+                <tnt:InfoLabel text="{
+                    parts: [
+                        {path: 'Model>/offshoring_yoy'},
+                        {value: 'yoy'}
+                    ], formatter: '.onFormatPerformance'}" colorScheme="{= ${Model>/offshoring_yoy} === 0 ? 1 :
+                        ${Model>/offshoring_yoy} > 0 ? 8 : 2}" width="100%"/>
+            </HBox>
+            <HBox class="table-content" alignItems="Center">
+                <Text text="Nom-MM"/>
+                <Text text="{
+                    parts: [
+                        {path: 'Model>/nonMM'}
+                    ], formatter: '.onFormatPerformance'}" width="100%" textAlign="End"/>
+                <tnt:InfoLabel text="{
+                    parts: [
+                        {path: 'Model>/nonMM_yoy'},
+                        {value: 'yoy'}
+                    ], formatter: '.onFormatPerformance'}" colorScheme="{= ${Model>/nonMM_yoy} === 0 ? 1 :
+                        ${Model>/nonMM_yoy} > 0 ? 8 : 2}" width="100%"/>
+            </HBox>
+        </VBox>
+        <!-- <VBox class="table-wrapper">
+            <table:Table enableColumnReordering="false" rows="{Model>/}" id="table" selectionMode="None" class="table-content custom-table-container custom-table-header custom-table-body custom-pl-table custom-table-first-emphasis custom-uiTable-selection custom-inherit-height">
+                <table:extension>
+                    <Title class="title" text="당월 누계 실적" />
+                </table:extension>
+                <table:columns>
+                    <table:Column hAlign="Center" width="7rem" resizable="false">
+                        <Label text="구분" wrapping="true"/>
+                        <table:template>
+                            <Text text="{path : 'Model>type'}" wrapping="false" width="100%" textAlign="Begin" emptyIndicatorMode="On"/>
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="Center" resizable="false">
+                        <Label text="억 (원)/%" wrapping="true"/>
+                        <table:template>
+                            <Text text="{path : 'Model>amount', formatter : '.onFormatPerformance'}" wrapping="false" width="100%" textAlign="End" emptyIndicatorMode="On" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="Center" resizable="false">
+                        <Label text="YoY(%)" wrapping="true"/>
+                        <table:template>
+                            <tnt:InfoLabel text="{path: 'Model>yoy', formatter: '.onFormatPerformance'}" colorScheme="{= ${Model>yoy} === 0 ? 1 :
+                        ${Model>yoy} > 0 ? 8 : 2}" width="100%"/>
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:Table>
+        </VBox > -->
+
+    </VBox>
+</mvc:View>

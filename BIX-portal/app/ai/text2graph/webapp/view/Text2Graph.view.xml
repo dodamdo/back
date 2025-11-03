@@ -1,0 +1,157 @@
+<mvc:View 
+    controllerName="bix.ai.text2graph.controller.Text2Graph"
+    displayBlock="true" 
+    height="100%"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+    <f:DynamicPage showFooter="true" class="sapUiContentPadding custom-text2graph-page"> 
+        <f:content>
+            <Panel height="100%" class="text2graph-panel-container">
+                <content>
+                    <!-- 헤더 영역 -->
+                    <VBox class="text2graph-header">
+                        <HBox justifyContent="SpaceBetween" alignItems="Center" class="text2graph-title-bar">
+                            <VBox>
+                                <Text text="Text2Graph" class="text2graph-title"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <!-- 질문 입력 영역 -->
+                    <Panel headerText="질문 입력" class="text2graph-input-panel">
+                        <VBox class="text2graph-input-container">
+                            <TextArea 
+                                id="questionInput"
+                                placeholder="예: 조직별 BR 추이 그래프 &#10;예: 조직별 인건비와 투자비 그래프"
+                                value="{text2graph>/question}"
+                                rows="3"
+                                width="100%"
+                                class="text2graph-textarea"/>
+                            <HBox justifyContent="Center" class="text2graph-button-container">
+                                <Button 
+                                    text="차트 생성" 
+                                    press="onGenerateChart"
+                                    type="Emphasized" 
+                                    icon="sap-icon://line-chart"
+                                    enabled="{= ${text2graph>/question} !== '' &amp;&amp; !${text2graph>/loading}}"
+                                    class="text2graph-generate-button"/>
+                            </HBox>
+                        </VBox>
+                    </Panel>
+
+                    <!-- 결과 영역 -->
+                    <Panel headerText="생성 결과" class="text2graph-result-panel">
+                        <VBox class="text2graph-result-container">
+                            <!-- 로딩 표시 -->
+                            <VBox 
+                                visible="{text2graph>/loading}" 
+                                alignItems="Center" 
+                                class="text2graph-loading">
+                                <BusyIndicator size="2rem"/>
+                                <Text text="차트를 생성하고 있습니다..." class="text2graph-loading-text"/>
+                                <Text text="{text2graph>/progressMessage}" class="text2graph-progress-text"/>
+                            </VBox>
+                            
+                            <!-- 결과 표시 -->
+                            <VBox 
+                                visible="{= !${text2graph>/loading} &amp;&amp; ${text2graph>/result} !== null}" 
+                                class="text2graph-result-display">
+                                <!-- 처리 시간 -->
+                                <HBox justifyContent="SpaceBetween" alignItems="Center" class="text2graph-meta">
+                                    <Text text="처리시간: {text2graph>/formattedTime}" class="text2graph-processing-time"/>
+                                </HBox>
+                                <!-- 성공 -->
+                                <VBox visible="{= !${text2graph>/result/hasError}}" class="text2graph-success-section">
+                                    <!-- 차트 제목 -->
+                                    <Text 
+                                        text="{text2graph>/result/chartTitle}" 
+                                        class="text2graph-chart-title"/>
+                                    <!-- 동적 카드 컨테이너 -->
+                                    <Panel class="text2graph-card-panel">
+                                        <VBox id="cardContainer" width="100%">
+                                            <!-- 카드 뷰가 동적으로 로드됨 -->
+                                        </VBox>
+                                    </Panel>
+                                    <!-- 데이터 테이블 -->
+                                    <Panel 
+                                        headerText="📊 데이터 상세 보기"
+                                        expandable="true"
+                                        expanded="false"
+                                        visible="{= ${text2graph>/result/tableData} &amp;&amp; ${text2graph>/result/tableData}.length > 0}"
+                                        class="text2graph-data-panel">
+                                        <core:HTML 
+                                            content="{path: 'text2graph>/result/tableData', formatter: '.formatTableHTML'}" 
+                                            class="text2graph-data-table"/>
+                                    </Panel>
+                                </VBox>
+                                
+                                <!-- 에러 메시지 -->
+                                <VBox visible="{text2graph>/result/hasError}">
+                                    <MessageStrip 
+                                        text="{text2graph>/result/errorMessage}" 
+                                        type="Error" 
+                                        showIcon="true"
+                                        class="text2graph-error-message"/>  
+                                    <VBox class="text2graph-suggestions">
+                                        <Text text="💡 다음과 같이 시도해보세요:" class="text2graph-suggestions-title"/>
+                                        <List items="{text2graph>/result/suggestions}" showSeparators="None">
+                                            <StandardListItem 
+                                                title="{text2graph>}"
+                                                type="Active"
+                                                press="onSuggestionClick"/>
+                                        </List>
+                                    </VBox>
+                                </VBox>
+                            </VBox>
+                            
+                            <!-- 초기 상태 -->
+                            <VBox 
+                                visible="{= !${text2graph>/loading} &amp;&amp; ${text2graph>/result} === null}" 
+                                alignItems="Center" 
+                                class="text2graph-empty-state">
+                                <core:Icon 
+                                    src="sap-icon://line-chart-dual-axis" 
+                                    size="4rem" 
+                                    color="#0854a0"/>
+                                <Text text="자연어로 질문하면 차트를 생성합니다" class="text2graph-empty-title"/>
+                                <Text text="위의 입력창에 원하는 차트에 대해 설명해주세요" class="text2graph-empty-subtitle"/>
+                            </VBox>
+                        </VBox>
+                    </Panel>
+
+                    <!-- 예시 질문 -->
+                    <Panel 
+                        headerText="📝 예시 질문" 
+                        expandable="true"
+                        expanded="false"
+                        class="text2graph-examples-panel">
+                        <List 
+                            items="{text2graph>/exampleQuestions}"
+                            mode="None">
+                            <StandardListItem 
+                                title="{text2graph>question}"
+                                description="{text2graph>description}"
+                                type="Active"
+                                press="onExampleClick"
+                                icon="sap-icon://pushpin-off"/>
+                        </List>
+                    </Panel>
+                </content>
+            </Panel>
+        </f:content>
+        
+        <f:footer>
+            <Toolbar class="text2graph-toolbar">
+                <ToolbarSpacer/>
+                <Button 
+                    text="초기화" 
+                    press="onClearResult" 
+                    icon="sap-icon://refresh"
+                    enabled="{= ${text2graph>/result} !== null}"/>
+                <ToolbarSpacer/>
+            </Toolbar>
+        </f:footer>
+    </f:DynamicPage>
+</mvc:View>

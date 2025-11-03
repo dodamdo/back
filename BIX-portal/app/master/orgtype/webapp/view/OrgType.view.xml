@@ -1,0 +1,729 @@
+<mvc:View
+    controllerName="bix.master.orgtype.controller.OrgType"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    width="100%"
+    height="100%"
+    displayBlock="true"
+    busyIndicatorDelay="0"
+>
+    <Page
+        class="sapUiContentPadding"
+        showHeader="false"
+        showFooter="true"
+    >
+        <content>
+            <form:SimpleForm
+                editable="true"
+                class="custom-search-container"
+            >
+                <Title
+                    text="조직 속성 관리"
+                    class="custom-mg-title"
+                >
+                    <layoutData>
+                        <layout:GridData span="XL12 L12 M12 S12" />
+                    </layoutData>
+                </Title>
+                <HBox
+                    class="custom-search-field-box"
+                    alignItems="Center"
+                >
+                    <Label
+                        text="조직명"
+                        wrapping="false"
+                        labelFor="searchName"
+                    />
+                    <Input
+                        id="searchName"
+                        value="{searchModel>/name}"
+                        fieldGroupIds="Search"
+                        placeholder="조직명을 입력해 주세요"
+                    />
+                    <layoutData>
+                        <layout:GridData span="XL3 L3 M3 S12" />
+                    </layoutData>
+                </HBox>
+
+                <HBox
+                    class="custom-search-field-box"
+                    alignItems="Center"
+                >
+                    <Label
+                        text="조직ID"
+                        wrapping="false"
+                        labelFor="searchId"
+                    />
+                    <Input
+                        id="searchId"
+                        value="{searchModel>/id}"
+                        fieldGroupIds="Search"
+                    />
+                    <layoutData>
+                        <layout:GridData span="XL3 L3 M3 S12" />
+                    </layoutData>
+                </HBox>
+
+                <HBox
+                    class="custom-search-field-box"
+                    alignItems="Center"
+                >
+                    <Label
+                        text="코스트센터"
+                        wrapping="false"
+                        labelFor="searchCcorg_cd"
+                    />
+                    <Input
+                        id="searchCcorg_cd"
+                        value="{searchModel>/ccorg_cd}"
+                        fieldGroupIds="Search"
+                    />
+                    <layoutData>
+                        <layout:GridData span="XL3 L3 M3 S12" />
+                    </layoutData>
+                </HBox>
+
+                <HBox
+                    class="custom-search-field-box"
+                    alignItems="Center"
+                >
+                    <Label
+                        text="속성타입"
+                        wrapping="false"
+                        labelFor="orgTypeSelect"
+                    />
+                    <MultiComboBox
+                        id="orgTypeSelect"
+                        selectionChange=".onSelectionChange"
+                        selectedKeys="{searchModel>/org_tp}"
+                        width="100%"
+                        items="{
+                            path: 'cm>/GetCodeItemView(category=\'org_type\')/Set',
+                            templateShareable: false}"
+                    >
+                        <core:Item
+                            key="{cm>value}"
+                            text="{cm>name}"
+                        />
+                    </MultiComboBox>
+
+                    <layoutData>
+                        <layout:GridData span="XL3 L3 M3 S12" />
+                    </layoutData>
+                </HBox>
+
+                <HBox
+                    width="100%"
+                    justifyContent="End"
+                    class="custom-search-btn-container sapUiTinyMarginTop"
+                >
+                    <Button
+                        id="resetButton"
+                        text="초기화"
+                        icon="sap-icon://refresh"
+                        press=".onSearchReset"
+                        class="custom-mg-small-btn"
+                    />
+                    <Button
+                        id="searchButton"
+                        text="검색"
+                        type="Accept"
+                        icon="sap-icon://search"
+                        press=".onSearch"
+                        class="custom-mg-small-btn"
+                    />
+                    <layoutData>
+                        <layout:GridData span="XL12 L12 M12 S12" />
+                    </layoutData>
+                </HBox>
+            </form:SimpleForm>
+            <Panel
+                width="100%"
+                height="calc(100% - 13rem)"
+                class="sapUiSmallMarginTop"
+            >
+                <table:TreeTable
+                    id="treeTable"
+                    selectionMode="Single"
+                    selectionBehavior="RowOnly"
+                    enableColumnReordering="false"
+                    class="custom-mg-uiTable custom-table-rounding-border custom-mg-uiTable-noline"
+                    rows="{ 
+                            path: 'orgModel>/',
+                            parameters: {
+                                $count: true,
+                                arrayNames: ['children'],
+                                numberOfExpandedLevels: 6
+                            }
+                        }"
+                    busyIndicatorDelay="0"
+                    fixedColumnCount="1"
+                >
+                    <table:rowMode>
+                        <rowmodes:Auto />
+                    </table:rowMode>
+
+                    <table:columns>
+                        <table:Column width="18rem">
+                            <Label
+                                text="조직명"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <Text
+                                    text="{orgModel>name}"
+                                    tooltip="{orgModel>name}"
+                                    wrapping="false"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+
+                    <table:columns>
+                        <table:Column
+                            width="10rem"
+                            hAlign="Center"
+                        >
+                            <Label
+                                text="전사 SG&amp;A 집계여부"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <CheckBox
+                                    selected="{orgModel>is_total_cc}"
+                                    select=".onChange"
+                                    class="custom-checkBox"
+                                    editable="{uiModel>/edit}"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+
+                    <table:columns>
+                        <table:Column
+                            width="7rem"
+                            hAlign="Center"
+                        >
+                            <Label
+                                text="Delivery유무"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <CheckBox
+                                    selected="{orgModel>is_delivery}"
+                                    select=".onChange"
+                                    class="custom-checkBox"
+                                    editable="{uiModel>/edit}"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+
+                    <table:columns>
+                        <table:Column width="9rem">
+                            <Label
+                                text="속성 타입"
+                                textAlign="Center"
+                                width="100%"
+                            />
+
+                            <table:template>
+                                <HBox
+                                    width="100%"
+                                    justifyContent="Center"
+                                >
+                                    <Select
+                                        forceSelection="false"
+                                        selectedKey="{orgModel>org_tp}"
+                                        width="auto"
+                                        change=".onChange($event)"
+                                        items="{path: 'cm>/GetCodeItemView(category=\'org_type\')/Set', templateShareable: false}"
+                                        wrapItemsText="false"
+                                        visible="{uiModel>/edit}"
+                                    >
+                                        <core:Item
+                                            key="{cm>value}"
+                                            text="{cm>name}"
+                                        />
+                                    </Select>
+                                    <Text
+                                        text="{orgModel>org_tp_name}"
+                                        tooltip="{orgModel>org_tp_name}"
+                                        wrapping="false"
+                                        width="100%"
+                                        visible="{=!${uiModel>/edit}}"
+                                    />
+                                </HBox>
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+
+                    <table:columns>
+                        <table:Column width="8rem">
+                            <Label
+                                text="코스트센터 코드"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <HBox
+                                    justifyContent="Center"
+                                    width="100%"
+                                >
+                                    <Text
+                                        text="{orgModel>ccorg_cd}"
+                                        tooltip="{orgModel>ccorg_cd}"
+                                        wrapping="false"
+                                    />
+                                </HBox>
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+
+                    <table:columns>
+                        <table:Column
+                            width="10rem"
+                            hAlign="Center"
+                        >
+                            <Label
+                                text="KPI 적용조직 여부 "
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <!-- <Switch
+                                class="custom-switch"
+                                customTextOn=" "
+                                customTextOff=" "
+                                state="{orgModel>kpi_use_yn}"
+                                enabled="{uiModel>/edit}"
+                                change=".onChange"
+                                /> -->
+                                <CheckBox
+                                    selected="{orgModel>kpi_use_yn}"
+                                    class="custom-checkBox"
+                                    editable="{uiModel>/edit}"
+                                    select=".onChange"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+
+                    <table:columns>
+                        <table:Column
+                            width="5rem"
+                            hAlign="Center"
+                        >
+                            <Label
+                                text="KPI 매출"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <CheckBox
+                                    selected="{orgModel>kpi_sale_yn}"
+                                    class="custom-checkBox"
+                                    editable="{uiModel>/edit}"
+                                    select=".onChange"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+
+                    <table:columns>
+                        <table:Column
+                            width="5rem"
+                            hAlign="Center"
+                        >
+                            <Label
+                                text="KPI 마진"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <CheckBox
+                                    selected="{orgModel>kpi_margin_yn}"
+                                    class="custom-checkBox"
+                                    editable="{uiModel>/edit}"
+                                    select=".onChange"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+
+                    <table:columns>
+                        <table:Column
+                            width="7rem"
+                            hAlign="Center"
+                        >
+                            <Label
+                                text="KPI 마진율"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <CheckBox
+                                    selected="{orgModel>kpi_margin_rate_yn}"
+                                    class="custom-checkBox"
+                                    editable="{uiModel>/edit}"
+                                    select=".onChange"
+                                    wrapping="false"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+                    <table:columns>
+                        <table:Column
+                            width="7rem"
+                            hAlign="Center"
+                        >
+                            <Label
+                                text="KPI SG&amp;A"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <CheckBox
+                                    selected="{orgModel>kpi_sga_yn}"
+                                    class="custom-checkBox"
+                                    editable="{uiModel>/edit}"
+                                    select=".onChange"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+
+                    <table:columns>
+                        <table:Column
+                            width="7rem"
+                            hAlign="Center"
+                        >
+                            <Label
+                                text="KPI 공헌이익"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <CheckBox
+                                    selected="{orgModel>kpi_contribute_yn}"
+                                    class="custom-checkBox"
+                                    editable="{uiModel>/edit}"
+                                    select=".onChange"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+                    <table:columns>
+                        <table:Column
+                            width="7rem"
+                            hAlign="Center"
+                        >
+                            <Label
+                                text="KPI 전사SG&amp;A"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <CheckBox
+                                    selected="{orgModel>kpi_ent_sga_yn}"
+                                    class="custom-checkBox"
+                                    editable="{uiModel>/edit}"
+                                    select=".onChange"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+
+                    <table:columns>
+                        <table:Column
+                            width="7rem"
+                            hAlign="Center"
+                        >
+                            <Label
+                                text="KPI 영업이익"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <CheckBox
+                                    selected="{orgModel>kpi_profit_yn}"
+                                    class="custom-checkBox"
+                                    editable="{uiModel>/edit}"
+                                    select=".onChange"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+                    <table:columns>
+                        <table:Column
+                            width="7rem"
+                            hAlign="Center"
+                        >
+                            <Label
+                                text="KPI 영업이익율"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <CheckBox
+                                    selected="{orgModel>kpi_profit_rate_yn}"
+                                    class="custom-checkBox"
+                                    editable="{uiModel>/edit}"
+                                    select=".onChange"
+                                    wrapping="false"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+
+                    <table:columns>
+                        <table:Column
+                            width="7rem"
+                            hAlign="Center"
+                        >
+                            <Label
+                                text="KPI DT매출"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <CheckBox
+                                    selected="{orgModel>kpi_dt_sale_yn}"
+                                    class="custom-checkBox"
+                                    editable="{uiModel>/edit}"
+                                    select=".onChange"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+                    <table:columns>
+                        <table:Column
+                            width="8rem"
+                            hAlign="Center"
+                        >
+                            <Label
+                                text="KPI Offshoring"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <CheckBox
+                                    selected="{orgModel>kpi_offshoring_yn}"
+                                    class="custom-checkBox"
+                                    editable="{uiModel>/edit}"
+                                    select=".onChange"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+
+                    <table:columns>
+                        <table:Column
+                            width="7rem"
+                            hAlign="Center"
+                        >
+                            <Label
+                                text="KPI NON-MM"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <CheckBox
+                                    selected="{orgModel>kpi_non_mm_yn}"
+                                    class="custom-checkBox"
+                                    editable="{uiModel>/edit}"
+                                    select=".onChange"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+                    <table:columns>
+                        <table:Column
+                            width="5rem"
+                            hAlign="Center"
+                        >
+                            <Label
+                                text="KPI BR"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <CheckBox
+                                    selected="{orgModel>kpi_br_yn}"
+                                    class="custom-checkBox"
+                                    editable="{uiModel>/edit}"
+                                    select=".onChange"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+
+                    <table:columns>
+                        <table:Column
+                            width="7rem"
+                            hAlign="Center"
+                        >
+                            <Label
+                                text="KPI RoHC"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <CheckBox
+                                    selected="{orgModel>kpi_rohc_yn}"
+                                    class="custom-checkBox"
+                                    editable="{uiModel>/edit}"
+                                    select=".onChange"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+                    <table:columns>
+                        <table:Column
+                            width="7rem"
+                            hAlign="Center"
+                        >
+                            <Label
+                                text="KPI 총액인건비"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <CheckBox
+                                    selected="{orgModel>kpi_total_labor_yn}"
+                                    class="custom-checkBox"
+                                    editable="{uiModel>/edit}"
+                                    select=".onChange"
+                                    wrapping="false"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+
+                    <table:columns>
+                        <table:Column width="14rem">
+                            <Label
+                                text="생성자"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <Text
+                                    text="{orgModel>createdBy}"
+                                    tooltip="{orgModel>createdBy}"
+                                    wrapping="false"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+
+                    <table:columns>
+                        <table:Column width="6rem">
+                            <Label
+                                text="생성일"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <Text
+                                    text="{= ${orgModel>createdAt} ? ${orgModel>createdAt}.substr(0,10): ''}"
+                                    tooltip="{= ${orgModel>createdAt} ? ${orgModel>createdAt}.substr(0,10): ''}"
+                                    wrapping="false"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+
+                    <table:columns>
+                        <table:Column width="14rem">
+                            <Label
+                                text="수정자"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <Text
+                                    text="{orgModel>modifiedBy}"
+                                    tooltip="{orgModel>modifiedBy}"
+                                    wrapping="false"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+
+                    <table:columns>
+                        <table:Column width="6rem">
+                            <Label
+                                text="수정일"
+                                textAlign="Center"
+                                width="100%"
+                            />
+                            <table:template>
+                                <Text
+                                   text="{= ${orgModel>modifiedAt} ? ${orgModel>modifiedAt}.substr(0,10): ''}"
+                                    tooltip="{= ${orgModel>modifiedAt} ? ${orgModel>modifiedAt}.substr(0,10): ''}"
+                                    wrapping="false"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+                </table:TreeTable>
+            </Panel>
+        </content>
+        <footer>
+            <OverflowToolbar
+                style="Clear"
+                class="custom-mg-footer sapUiTinyMargin"
+            >
+                <ToolbarSpacer />
+                <Button
+                    type="Accept"
+                    class="custom-mg-btn"
+                    icon="sap-icon://edit"
+                    text="수정"
+                    tooltip="수정"
+                    press=".onFooterButton($event,'edit')"
+                    visible="{= !${uiModel>/edit}}"
+                >
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+                <Button
+                    type="Accept"
+                    class="custom-mg-btn"
+                    icon="sap-icon://save"
+                    text="저장"
+                    tooltip="저장"
+                    press=".onFooterButton($event,'save')"
+                    enabled="{=${uiModel>/hasUpdatingChanges} || ${uiModel>/hasCreateChanges}}"
+                    visible="{uiModel>/edit}"
+                >
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+                <Button
+                    class="custom-mg-btn"
+                    icon="sap-icon://cancel"
+                    text="취소"
+                    tooltip="취소"
+                    press=".onFooterButton($event,'cancel')"
+                    visible="{uiModel>/edit}"
+                >
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

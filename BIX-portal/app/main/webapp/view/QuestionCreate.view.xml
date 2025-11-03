@@ -1,0 +1,162 @@
+<mvc:View
+    controllerName="bix.main.controller.QuestionCreate"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:richtexteditor="sap.ui.richtexteditor"
+    xmlns:mdc="sap.ui.mdc"
+    xmlns:layout="sap.ui.layout"
+    xmlns:upload="sap.m.upload"
+    xmlns:plugin="sap.m.plugins"
+    xmlns:dnd="sap.ui.core.dnd"
+    busyIndicatorDelay="0"
+    xmlns:mvc="sap.ui.core.mvc" height="100%">
+    <VBox fitContainer="true" renderType="Bare" height="100%">
+   <ScrollContainer vertical="true" height="520px">
+            <form:SimpleForm id="inquiryCreateForm"
+                layout="ResponsiveGridLayout"
+                editable="true"
+                class="custom-simpleForm custom-inquiry-simpleForm sapUiNoContentPadding">
+                <form:content>
+                    <VBox height="30px" renderType="Bare" justifyContent="End">
+                        <Label design="Bold" textAlign="Begin" text="문의 항목 선택" required="true"
+                            class="custom-inquiry-simpleForm-label"
+                            showColon="false">
+                        </Label>
+                        <layoutData>
+                            <layout:GridData span="XL2 L2 M2 S12" />
+                        </layoutData>
+                    </VBox>
+                    <RadioButtonGroup
+                        class="cutsom-inquiry-simpleForm-radio"
+                        buttons="{path : 'cm>/GetCodeItemView(category=\'inquiry_type\')/Set', templateShareable: false}"
+                        columns="4" select="onRadioButtonSelect"
+                    >
+                        <RadioButton text="{cm>name}" />
+                        <layoutData>
+                            <layout:GridData span="XL10 L10 M10 S12" />
+                        </layoutData>
+                    </RadioButtonGroup>
+                    <VBox height="30px" renderType="Bare" justifyContent="End">
+                        <Label design="Bold" text="제목" required="true" showColon="false"
+                            class="custom-inquiry-simpleForm-label">
+                        </Label>
+                        <layoutData>
+                            <layout:GridData span="XL2 L2 M2 S12" />
+                        </layoutData>
+                    </VBox>
+                    <Input value="{cm>title}" width="100%" class="custom-mg-input"
+                        placeholder="제목을 입력해주세요."
+                        valueLiveUpdate="true">
+                        <layoutData>
+                            <layout:GridData span="XL10 L10 M10 S12" />
+                        </layoutData>
+                    </Input>
+                    <VBox height="30px" renderType="Bare" justifyContent="End">
+                        <Label design="Bold" text="내용" required="true" showColon="false"
+                            class="custom-inquiry-simpleForm-label">
+                        </Label>
+                        <layoutData>
+                            <layout:GridData span="XL2 L2 M2 S12" />
+                        </layoutData>
+                    </VBox>
+                    <richtexteditor:RichTextEditor id="richTextEditorCreate" width="100%"
+                        height="280px" value="{cm>description}" editorType="TinyMCE6"
+                        sanitizeValue="false" beforeEditorInit="onBeforeEditorInit"
+                        readyRecurring="onEditorReady" busyIndicatorDelay="0"
+                        showGroupFont="false" showGroupTextAlign="true"
+                        showGroupStructure="true" showGroupUndo="true" showGroupLink="true">
+                        <richtexteditor:layoutData>
+                            <layout:GridData span="XL10 L10 M10 S12" />
+                        </richtexteditor:layoutData>
+                    </richtexteditor:RichTextEditor>
+    
+                    <VBox height="30px" renderType="Bare" justifyContent="End">
+                        <Label design="Bold" text="첨부파일" class="custom-mg-tx" showColon="false">
+                        </Label>
+                        <layoutData>
+                            <layout:GridData span="XL2 L2 M2 S12" />
+                        </layoutData>
+                    </VBox>
+                    <upload:ActionsPlaceholder id="uploadCreateButton"
+                        placeholderFor="UploadButtonPlaceholder">
+                        <upload:layoutData>
+                            <layout:GridData span="XL10 L10 M10 S12" />
+                        </upload:layoutData>
+                    </upload:ActionsPlaceholder>
+                 <ScrollContainer vertical="true" height="100px">
+                        <table:Table id="uploadSetCreateTable" rows="{cm>files}"
+                            selectionMode="None" width="100%" class="custom-inquiry-upload-table" visible="{uiInquiryPopupModel>/uploadTable}"
+                            columnHeaderVisible="false">
+                            <table:extension>
+                            </table:extension>
+                            <table:dependents>
+                                <plugin:UploadSetwithTable multiple="true"
+                                    beforeUploadStarts="onBeforeUploadStarts"
+                                    uploadCompleted="onUploadCompleted"
+                                    onActivated="onPluginActivated" actions="uploadCreateButton">
+                                    <upload:UploadItemConfiguration
+                                        fileNamePath="name"
+                                        mediaTypePath="type"
+                                        urlPath="url"
+                                        fileSizePath="size" />
+                                </plugin:UploadSetwithTable>
+                            </table:dependents>
+                            <table:columns>
+                                <table:Column width="20rem">
+                                    <Label design="Bold" text="파일명" />
+                                    <table:template>
+                                        <Link text="{cm>name}" press="openPreview"
+                                            class="custom-faq-noFocus" wrapping="false" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column width="10rem">
+                                    <Label text="파일 유형" />
+                                    <table:template>
+                                        <Text text="{cm>type}" tooltip="{cm>type}"
+                                            wrapping="false" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column width="10rem">
+                                    <Label text="파일 크기" wrapping="false" />
+                                    <table:template>
+                                        <Text
+                                            text="{
+                                                                    path: 'cm>size',
+                                                                    formatter: '.formatFileSize'
+                                                                }"
+                                            tooltip="{cm>size}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column width="7rem">
+                                    <table:template>
+                                       <VBox justifyContent="Center" width="100%" alignItems="Center">
+                                            <Button text="삭제" icon="sap-icon://decline" iconFirst="false" 
+                                                press="onDeleteSelectedFiles" />
+                                       </VBox>
+                                    </table:template>
+                                </table:Column>
+                            </table:columns>
+                        </table:Table>
+                        <layoutData>
+                            <layout:GridData span="XL10 L10 M10 S12" indent="XL2 L2 M2"/>
+                        </layoutData>
+                 </ScrollContainer>
+                </form:content>
+            </form:SimpleForm>
+   </ScrollContainer>
+        <VBox>
+            <Toolbar class="custom-inquiry-footer">
+                <ToolbarSpacer />
+                <Button text="문의하기" class="custom-inquiry-btn-ghost"
+                    enabled="{uiInquiryPopupModel>/save}"
+                    type="Ghost" press="onInquirySave" />
+                <Button text="목록보기" class="custom-inquiry-btn-default" press=".onInquiryNavigate"
+                    type="Default" />
+                <ToolbarSpacer />
+            </Toolbar>
+        </VBox>
+    </VBox>
+</mvc:View>

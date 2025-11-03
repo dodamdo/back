@@ -1,0 +1,22 @@
+<mvc:View
+    controllerName="bix.card.report.deliveryMonthlyTitle1.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    height="100%"
+    width="100%"
+    displayBlock="true">
+    <VBox id="cardContent" class="custom-ai-report-test-delivery-title-board-container">
+        <VBox class="title-board">
+            <HBox justifyContent="Center" alignItems="Center" class="logo-wrapper">
+                <Image src="./resource/image/logo_white.png" class="logo" />
+            </HBox>
+            <VBox class="borad-title">
+                <Title text="Monthly Report" />
+                <Text text="{ui>/date}" />
+            </VBox>
+            <HBox justifyContent="Center" alignItems="Center" class="board-footer">
+                <Link text="경영정보 시스템 Portal Link" press="onPressLink" />
+            </HBox >
+        </VBox>
+    </VBox>
+</mvc:View>

@@ -1,0 +1,65 @@
+{
+  "agent_id": "report_agent",
+  "processing_flow": {
+    "flow_type": "langchain_sequential",
+    "execution_mode": "sequential",
+    "steps": [
+      {
+        "step_id": "get_meta_report_list",
+        "step_sequence": 1,
+        "component": {
+          "id": "tool_01",
+          "type": "tool",
+          "description": "메타 보고서 리스트 조회",
+          "tool_file": "report_list_tool",
+          "input_variables": {
+            "auth_org": "$input:auth_org"
+          },
+          "output_variable": "reports_info"
+        }
+      },
+      {
+        "step_id": "report_navigator",
+        "step_sequence": 2,
+        "component": {
+          "id": "prompt_01",
+          "type": "prompt",
+          "description": "보고서 네비게이터",
+          "template": {
+            "type": "static",
+            "path": "reportAgent.static.navigator"
+          },
+          "model_config": {
+            "model_id": "model_01",
+            "model_name": "gemini-2.0-flash-lite",
+            "model_params": {
+                "temperature": 0.3,
+                "max_tokens": 4000
+            },
+            "model_version": "001"
+          },
+          "input_variables": {
+            "user_input": "$input:user_input",
+            "reports_info": "$var:reports_info"
+          },
+          "output_variable": "selected_reports"
+        }
+      },
+      {
+        "step_id": "extract_report_navigation_route",
+        "step_sequence": 3,
+        "component": {
+          "id": "tool_02",
+          "type": "tool",
+          "description": "메타 보고서 경로 추출",
+          "tool_file": "report_route_extract_tool",
+          "input_variables": {
+            "auth_org": "$input:auth_org",
+            "selected_reports": "$var:selected_reports"
+          },
+          "output_variable": "final"
+        }
+      }
+    ]
+  }
+}

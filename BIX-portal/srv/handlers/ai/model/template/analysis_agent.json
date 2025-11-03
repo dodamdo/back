@@ -1,0 +1,81 @@
+{
+  "agent_id": "analysis_agent",
+  "processing_flow": {
+    "flow_type": "langchain_sequential",
+    "execution_mode": "sequential",
+    "steps": [
+      {
+        "step_id": "extract_meta_view_schema_info",
+        "step_sequence": 1,
+        "component": {
+          "id": "tool_01",
+          "type": "tool",
+          "description": "메타 뷰 스키마 정보 추출",
+          "tool_file": "meta_view_schema_extract_tool",
+          "input_variables": {
+            "table_name": "$var:table_name"
+          },
+          "output_variable": "table_schema"
+        }
+      },
+      {
+        "step_id": "get_and_filter_data",
+        "step_sequence": 2,
+        "component": {
+          "id": "tool_02",
+          "type": "tool",
+          "description": "데이터 조회 및 필터링",
+          "tool_file": "data_fetch_tool",
+          "input_variables": {
+            "function_name": "$input:function_name",
+            "function_params": "$input:function_params",
+            "filter_type": "$input:filter_type"
+          },
+          "output_variable": "drilldown_data"
+        }
+      },
+      {
+        "step_id": "transform_data",
+        "step_sequence": 3,
+        "component": {
+          "id": "tool_03",
+          "type": "tool",
+          "description": "데이터 변환",
+          "tool_file": "data_transform_tool",
+          "input_variables": {
+            "table_schema": "$var:table_schema",
+            "selected_info": "$input:selected_info",
+            "drilldown_data": "$var:drilldown_data"
+          },
+          "output_variable": "transform_data"
+        }
+      },
+      {
+        "step_id": "create_report",
+        "step_sequence": 4,
+        "component": {
+          "id": "prompt_01",
+          "type": "prompt",
+          "description": "리포트 생성",
+          "template": {
+            "type": "static",
+            "path": "analysisAgent.static.reportGeneration"
+          },
+          "model_config": {
+            "model_id": "model_02",
+            "model_name": "gpt-4.1-nano",
+            "model_params": {
+                "temperature": 0.3
+            },
+            "model_version": "2025-04-14"
+          },
+          "input_variables":{
+            "transform_data": "$var:transform_data",
+            "key_definition": "$input:key_definition"
+          },
+          "output_variable": "final"
+        }
+      }
+    ]
+  }
+}

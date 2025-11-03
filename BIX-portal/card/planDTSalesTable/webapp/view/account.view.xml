@@ -1,0 +1,314 @@
+<mvc:View controllerName="bix.card.planDTSalesTable.controller.account"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:tnt="sap.tnt"
+    width="100%"
+    height="100%"
+    displayBlock="true"
+    busyIndicatorDelay="0"
+>
+    <table:Table
+        id="plan_dt"
+        rows="{path:'/'}"
+        class="custom-table-container custom-table-header custom-table-body custom-pl-detail-table custom-uiTable-selection custom-inherit-height"
+        selectionMode="Single"
+        selectionBehavior="RowOnly"
+        rowsUpdated=".onRowsUpdated"
+        rowSelectionChange=".onRowSelectionChange"
+        fixedColumnCount="1"
+        busyIndicatorDelay="0"
+        visibleRowCountMode="Auto"
+        alternateRowColors="true"
+        noData=" "
+    >
+        <table:layoutData>
+            <FlexItemData growFactor="1" />
+        </table:layoutData>
+
+        <table:columns>
+            <table:Column
+                hAlign="Center"
+                width="12rem"
+                resizable="true"
+            >
+                <Label
+                    text="Account"
+                    wrapping="false"
+                />
+                <table:template>
+                    <Text
+                        emptyIndicatorMode="On"
+                        text="{account_nm}"
+                        tooltip="{account_nm}"
+                        wrapping="false"
+                        width="100%"
+                        textAlign="Begin"
+                    />
+                </table:template>
+                <table:customData>
+                    <core:CustomData
+                        key="mergeKey"
+                        value="account_nm"
+                    />
+                </table:customData>
+            </table:Column>
+
+            <table:Column
+                hAlign="Center"
+                headerSpan="6"
+                resizable="true"
+                width="7rem"
+            >
+                <table:multiLabels>
+                    <Label
+                        text="연간 추정"
+                        wrapping="false"
+                    />
+                    <Label
+                        text="합계"
+                        textAlign="Center"
+                        width="100%"
+                        class="plan-emphasize"
+                    />
+                </table:multiLabels>
+                <table:template>
+                    <Text
+                        emptyIndicatorMode="On"
+                        text="{
+                                    parts:[
+                                        {path:'forecast_value', targetType: 'any'},
+                                        {value:''}
+
+                                    ],
+                                    formatter: '.onFormatValue'
+                                }"
+                        tooltip="{
+                                    parts:[
+                                        {path:'forecast_value', targetType: 'any'},
+                                        {value:'tooltip'}
+                                    ],
+                                    formatter: '.onFormatValue'                                
+                                }"
+                        wrapping="false"
+                        width="100%"
+                        textAlign="End"
+                    />
+                </table:template>
+            </table:Column>
+            <table:Column
+                hAlign="Center"
+                width="7rem"
+                resizable="true"
+            >
+                <table:multiLabels>
+                    <Label
+                        text="연간 추정"
+                        wrapping="false"
+                    />
+                    <Label
+                        text="확보"
+                        textAlign="Center"
+                        width="100%"
+                        class="plan-emphasize"
+                    />
+                </table:multiLabels>
+                <table:template>
+                    <Text
+                        emptyIndicatorMode="On"
+                        text="{
+                                    parts:[
+                                        {path:'secured_value', targetType: 'any'},
+                                        {value:''}
+
+                                    ],
+                                    formatter: '.onFormatValue'
+                                }"
+                        tooltip="{
+                                    parts:[
+                                        {path:'secured_value', targetType: 'any'},
+                                        {value:'tooltip'}
+                                    ],
+                                    formatter: '.onFormatValue'                                
+                                }"
+                        wrapping="false"
+                        width="100%"
+                        textAlign="End"
+                    />
+                </table:template>
+            </table:Column>
+
+            <table:Column
+                hAlign="Center"
+                width="7rem"
+                resizable="true"
+            >
+                <table:multiLabels>
+                    <Label
+                        text="연간 추정"
+                        wrapping="false"
+                    />
+                    <Label
+                        text="미확보"
+                        textAlign="Center"
+                        width="100%"
+                        class="plan-emphasize"
+                    />
+                </table:multiLabels>
+                <table:template>
+                    <Text
+                        emptyIndicatorMode="On"
+                        text="{
+                                    parts:[
+                                        {path:'not_secured_value', targetType: 'any'},
+                                        {value:''}
+                                    ],
+                                    formatter: '.onFormatValue'
+                                }"
+                        tooltip="{
+                                    parts:[
+                                        {path:'not_secured_value', targetType: 'any'},
+                                        {value:'tooltip'}
+                                    ],
+                                    formatter: '.onFormatValue'                                
+                                }"
+                        wrapping="false"
+                        width="100%"
+                        textAlign="End"
+                    />
+                </table:template>
+            </table:Column>
+
+            <table:Column
+                hAlign="Center"
+                width="7rem"
+                resizable="true"
+                visible="{planModel>/ratio}">
+                <table:multiLabels>
+                    <Label
+                        text="연간 추정"
+                        wrapping="false"
+                    />
+                    <Label
+                        text="계획비"
+                        textAlign="Center"
+                        width="100%"
+                    />
+                </table:multiLabels>
+                <table:template>
+                    <tnt:InfoLabel
+                        text="{
+                            parts:[
+                                {path:'plan_ratio', targetType: 'any'},
+                                {value: 'infoLabel'} 
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                        tooltip="{
+                            parts:[
+                                {path:'plan_ratio', targetType: 'any'},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                        colorScheme="{
+                            parts: [
+                                {path: 'plan_ratio', targetType: 'any' },
+                                {value: ''}
+                            ],
+                            formatter: '.onFormatInfoLabel'}"
+                        icon="{
+                            parts: [
+                                {path: 'plan_ratio', targetType: 'any' },
+                                {value: 'icon'}
+                            ],
+                            formatter: '.onFormatInfoLabel'}"
+                        class="custom-pl-cell-color"
+                        width="100%"
+                    />
+                </table:template>
+            </table:Column>
+            <table:Column
+                hAlign="Center"
+                width="7rem"
+                resizable="true"
+                visible="{= !${planModel>/ratio}}">
+                <table:multiLabels>
+                    <Label
+                        text="연간 추정"
+                        wrapping="true"
+                    />
+                    <Label
+                        text="계획비"
+                        textAlign="Center"
+                        width="100%"
+                    />
+                </table:multiLabels>
+                <table:template>
+                    <HBox
+                        width="100%"
+                        height="100%"
+                        class="cutsom-table-empty-cell"
+                    >
+                        <Text
+                            text=""
+                            width="100%"
+                        />
+                    </HBox>
+                </table:template>
+            </table:Column>
+
+
+            <table:Column
+                hAlign="Center"
+                width="7rem"
+                resizable="true"
+            >
+                <table:multiLabels>
+                    <Label
+                        text="연간 추정"
+                        wrapping="false"
+                    />
+                    <Label
+                        text="전년비"
+                        textAlign="Center"
+                        width="100%"
+                    />
+                </table:multiLabels>
+                <table:template>
+                    <tnt:InfoLabel
+                        text="{
+                            parts:[
+                                {path:'yoy', targetType: 'any'},
+                                {value: 'infoLabel'} 
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                        tooltip="{
+                            parts:[
+                                {path:'yoy', targetType: 'any'},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                        colorScheme="{
+                            parts: [
+                                {path: 'yoy', targetType: 'any' },
+                                {value: ''}
+                            ],
+                            formatter: '.onFormatInfoLabel'}"
+                        icon="{
+                            parts: [
+                                {path: 'yoy', targetType: 'any' },
+                                {value: 'icon'}
+                            ],
+                            formatter: '.onFormatInfoLabel'}"
+                        class="custom-pl-cell-color"
+                        width="100%"
+                    />
+                </table:template>
+            </table:Column>
+        </table:columns>
+    </table:Table>
+</mvc:View>

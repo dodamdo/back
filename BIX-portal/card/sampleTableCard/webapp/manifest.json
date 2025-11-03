@@ -1,0 +1,90 @@
+{
+	"_version": "1.15.0",
+	"sap.app": {
+		"id": "bix.card.<cardname>",
+		"type": "card",
+		"title": "<title>",
+		"applicationVersion": {
+			"version": "1.0.0"
+		},
+		"info": "widgetCategory_02",
+		"description": "A long description for this Card",
+		"tags": {
+			"keywords": [
+				"Component",
+				"Card"
+			]
+		},
+		"dataSources": {
+			"targetService": {
+				"uri": "../../../odata/v4/<api>/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "4.0"
+				}
+			},
+			"cmService": {
+				"uri": "../../../odata/v4/cm/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "4.0"
+				}
+			}
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"models": {
+			"<api>": {
+				"dataSource": "targetService",
+				"preload": true,
+				"settings": {
+					"operationMode": "Server",
+					"autoExpandSelect": true,
+					"earlyRequests": true
+				}
+			},
+			"cm": {
+				"dataSource": "cmService",
+				"preload": true,
+				"settings": {
+					"operationMode": "Server",
+					"autoExpandSelect": true,
+					"earlyRequests": true
+				}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"rootView": {
+			"viewName": "bix.card.<cardname>.view.Main",
+			"type": "XML",
+			"async": true,
+			"id": "app"
+		},
+		"dependencies": {
+			"minUI5Version": "1.135",
+			"libs": {
+				"sap.m": {},
+				"sap.ui.core": {},
+				"sap.ui.table": {},
+				"bix.common.library": {},
+				"bix.common.ai": {},
+				"sap.tnt": {}
+			}
+		}
+	},
+	"sap.card": {
+		"type": "Component",
+		"header": {}
+	}
+}

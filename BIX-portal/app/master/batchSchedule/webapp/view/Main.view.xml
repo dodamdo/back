@@ -1,0 +1,176 @@
+<mvc:View controllerName="bix.master.batchSchedule.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    busyIndicatorDelay="0" 
+    width="100%" 
+    height="100%"
+    displayBlock="true"> 
+    
+    <Page class="sapUiContentPadding" showHeader="false">
+        <content>
+            <FlexBox width="100%" height="100%" fitContainer="true" direction="Row" >
+                <FlexBox width="100%" height="100%"  class="sapUiSmallMarginEnd">
+                    <Panel width="100%" height="100%">
+                        <table:Table 
+                            id="jobTable"
+                            rows="{
+                                path: 'if>/get_job_list()',
+                                events: {
+                                    dataRequested: '.onJobDataReceived',
+                                    dataReceived: '.onJobDataReceived'
+                                },
+                                parameters: {
+                                    $count: true
+                                }
+                            }"
+                            class="custom-mg-uiTable custom-selection-uiTable custom-table-rounding-border" 
+                            selectionMode="None" 
+                            busyIndicatorDelay="0" 
+                            rowSelectionChange="onCodeHeaderTableSelect"
+                            rowActionCount="1" >
+                            <table:rowMode>
+                                <rowmodes:Auto/>
+                            </table:rowMode>
+
+                            <table:extension>
+                                <OverflowToolbar width="100%" height="3rem" style="Clear" >
+                                    <Title id="jobTableTitle" text="{= ${if>$count} ? '총 ' + ${if>$count} + ' 개' : '총 0 개'}" class="custom-text-medium"/>                                    <ToolbarSpacer />
+                                </OverflowToolbar>
+                            </table:extension>
+
+                            <table:columns>
+                                <table:Column width="15rem" hAlign="Center" autoResizable="true">
+                                    <Label text="Job" wrapping="true" />
+                                    <table:template>
+                                        <Text text="{if>name}" tooltip="{if>name}" wrapping="false" />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="auto" hAlign="Center" autoResizable="true">
+                                    <Label text="설명" wrapping="true" />
+                                    <table:template>
+                                        <Text text="{if>description}" tooltip="{if>description}" wrapping="false" />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="5rem" hAlign="Center" autoResizable="true">
+                                    <Label text="활성화" wrapping="true" />
+                                    <table:template>
+                                        <Switch state="{if>active}" class="custom-switch" enabled="false"/>
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="10rem" hAlign="Center" autoResizable="true">
+                                    <Label text="시작일" wrapping="true" />
+                                    <table:template>
+                                        <Text text="{path: 'if>startTime', targetType: 'any'}" 
+                                            wrapping="false" emptyIndicatorMode="On" />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="10rem" hAlign="Center" autoResizable="true">
+                                    <Label text="종료일" wrapping="true" />
+                                    <table:template>
+                                        <Text text="{path: 'if>endTime', targetType: 'any'}" 
+                                            wrapping="false" emptyIndicatorMode="On" />
+                                    </table:template>
+                                </table:Column>
+                            </table:columns>
+
+                            <table:rowActionTemplate>
+                                <table:RowAction>
+                                    <!-- <table:RowActionItem type="Custom" icon="sap-icon://edit" press=".onJobTableButton($event,'edit')" /> -->
+                                    <table:RowActionItem type="Navigation" press=".onNavItem" />
+                                </table:RowAction>
+                            </table:rowActionTemplate>
+                        </table:Table>
+                    </Panel>
+                </FlexBox>
+                
+                <FlexBox width="100%" height="100%" >
+                    <Panel width="100%" height="100%">
+                        <table:Table id="scheduleTable"
+                            class="custom-mg-uiTable custom-selection-uiTable custom-table-rounding-border" 
+                            selectionMode="MultiToggle"
+                            busyIndicatorDelay="0" 
+                            rowSelectionChange="onScheduleTableSelect"
+                            rowActionCount="1"
+                            noData="{= ${uiModel>/scheduleCreateButton} ? 'Schedule이 없습니다.' : 'Job을 선택해주세요.' }">
+                            <table:rowMode>
+                                <rowmodes:Auto />
+                            </table:rowMode>
+
+                            <table:extension>
+                                <OverflowToolbar width="100%" height="3rem" style="Clear" >
+                                    <Title id="scheduleTableTitle" text="{= ${if>$count} ? '총 ' + ${if>$count} + ' 개' : '총 0 개'}" class="custom-text-medium"/>
+                                    <Title id="scheduleTableTitle2" text="{= ${if>name} ? '(' + ${if>name} + ')' : null }" class="sapUiTinyMarginBegin" />
+                                    
+                                    <ToolbarSpacer />
+                                    <Button icon="sap-icon://add" text="추가" press="onScheduleTableButton($event,'add')" 
+                                        enabled="{uiModel>/scheduleCreateButton}" class="custom-mg-small-btn" />
+                                    <Button icon="sap-icon://less" text="삭제" press="onScheduleTableButton($event,'delete')" 
+                                        enabled="{uiModel>/scheduleDeleteButton}" class="custom-mg-small-btn"/>
+                                </OverflowToolbar>
+                            </table:extension>
+
+                            <table:columns>
+                                <table:Column width="auto" hAlign="Center" autoResizable="true">
+                                    <Label text="Schedule" wrapping="true" />
+                                    <table:template>
+                                        <Text text="{if>description}" tooltip="{if>description}" wrapping="false" />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="6rem" hAlign="Center" autoResizable="true">
+                                    <Label text="패턴" wrapping="true" />
+                                    <table:template>
+                                        <Text text="{if>type}" tooltip="{if>type}" wrapping="false" />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="10rem" hAlign="Center" autoResizable="true">
+                                    <Label text="값" wrapping="true" />
+                                    <table:template>
+                                        <Text text="{= ${if>type} === 'recurring' ? ${if>cron} : ${if>time} }" 
+                                            tooltip="{= ${if>type} === 'recurring' ? ${if>cron} : ${if>time} }" wrapping="false" />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="5rem" hAlign="Center" autoResizable="true">
+                                    <Label text="활성화" wrapping="true" />
+                                    <table:template>
+                                        <Switch state="{if>active}" class="custom-switch" enabled="false"/>
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="10rem" hAlign="Center" autoResizable="true">
+                                    <Label text="시작일" wrapping="true" />
+                                    <table:template>
+                                        <Text text="{path: 'if>startTime', targetType: 'any'}" 
+                                            wrapping="false" emptyIndicatorMode="On" />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="10rem" hAlign="Center" autoResizable="true">
+                                    <Label text="종료일" wrapping="true" />
+                                    <table:template>
+                                        <Text text="{path: 'if>endTime', targetType: 'any'}" 
+                                            wrapping="false" emptyIndicatorMode="On" />
+                                    </table:template>
+                                </table:Column>
+                            </table:columns>
+
+                            <table:rowActionTemplate>
+                                <table:RowAction>
+                                    <table:RowActionItem type="Custom" icon="sap-icon://edit" press=".onScheduleTableButton($event,'edit')" />
+                                </table:RowAction>
+                            </table:rowActionTemplate>
+                        </table:Table>
+                    </Panel>
+                </FlexBox>
+            </FlexBox>            
+        </content>
+    </Page>
+</mvc:View>

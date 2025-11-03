@@ -1,0 +1,170 @@
+<mvc:View
+    controllerName="bix.master.projectmap.controller.ProjectMap"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    busyIndicatorDelay="0"
+    displayBlock="true"
+    width="100%"
+    height="100%"
+>
+    <Page
+        class="sapUiContentPadding"
+        showHeader="false"
+    >
+        <content>
+            <form:SimpleForm
+                editable="true"
+                class="custom-search-container"
+            >
+                <form:content>
+                    <Title
+                        text="프로젝트 수기 관리"
+                        class="custom-mg-title"
+                    >
+                        <layoutData>
+                            <layout:GridData span="XL12 L12 M12 S12" />
+                        </layoutData>
+                    </Title>
+                    <HBox
+                        class="custom-search-field-box"
+                        alignItems="Center"
+                    >
+                        <Label
+                            width="100%"
+                            text="프로젝트 번호"
+                            labelFor="projectNo"
+                        />
+                        <Input
+                            id="projectNo"
+                            width="100%"
+                            value="{searchModel>/prj_no}"
+                        />
+                        <layoutData>
+                            <layout:GridData span="XL3 L3 M3 S12" />
+                        </layoutData>
+                    </HBox>
+                    <HBox
+                        class="custom-search-field-box"
+                        alignItems="Center"
+                    >
+                        <Label
+                            width="100%"
+                            text="프로젝트 명"
+                            labelFor="projectName"
+                        />
+                        <Input
+                            id="projectName"
+                            width="100%"
+                            value="{searchModel>/prj_nm}"
+                        />
+                        <layoutData>
+                            <layout:GridData span="XL3 L3 M3 S12" />
+                        </layoutData>
+                    </HBox>
+                    <HBox
+                        class="custom-search-field-box"
+                        alignItems="Center"
+                    >
+                        <Label width="100%"
+                            text="인터페이스 출처"
+                            labelFor="orgInput"
+                            tooltip="인터페이스 출처"
+                        />
+                        <Select width="100%" selectedKey="{searchModel>/if_source}" 
+                            forceSelection="false"
+                            items="{
+                                path: 'codeModel>/', 
+                                filters: [
+                                    { path: 'category', operator: 'EQ', value1: 'if_source' }
+                                ],
+                                templateShareable: true
+                            }" class="custom-mg-select">
+                            <core:Item key="{codeModel>value}" text="{codeModel>name}" />
+                        </Select>
+                        <layoutData>
+                            <layout:GridData span="XL3 L3 M3 S12" />
+                        </layoutData>
+                    </HBox>
+
+                    <HBox
+                        width="100%"
+                        justifyContent="End"
+                        class="custom-search-btn-container"
+                    >
+                        <Button
+                            text="초기화"
+                            press=".onSearch($event, 'refresh')"
+                            class="custom-mg-small-btn"
+                            icon="sap-icon://refresh"
+                        />
+                        <Button
+                            text="검색"
+                            type="Accept"
+                            id="searchButton"
+                            press=".onSearch($event, 'search')"
+                            class="custom-mg-small-btn"
+                            icon="sap-icon://search"
+                        />
+                        <layoutData>
+                            <layout:GridData span="XL3 L3 M3 S12" />
+                        </layoutData>
+                    </HBox>
+                </form:content>
+            </form:SimpleForm>
+
+            <Panel
+                width="100%"
+                height="calc(100% - 12rem)"
+                class="sapUiSmallMarginTop sapUiSmallMarginEnd"
+            >
+                <table:Table
+                    id="projectMapTable"
+                    selectionMode="MultiToggle"
+                    class="custom-mg-uiTable custom-table-rounding-border"
+                    selectionBehavior="Row"
+                    rowActionCount="1"
+                    busyIndicatorDelay="0"
+                    showNoData="true"                  
+                >
+                    <table:extension>
+                        <OverflowToolbar
+                            width="100%"
+                            height="4rem"
+                            style="Clear"
+                        >
+                            <Title
+                                id="projectTitle"
+                                text="{= ${$count} ? '총 ' + ${$count} + ' 개' : '총 0 개'}"
+                                class="custom-text-medium"
+                            />
+                            <ToolbarSpacer />
+                            
+                            <Button icon="sap-icon://download" text="엑셀 다운로드"  press="onExcelDownload" class="custom-mg-small-btn"/>
+                            <Button icon="sap-icon://add" text="등록" press="onRegister"  class="custom-mg-small-btn"/>
+                            <Button icon="sap-icon://edit" text="수정" press="onEdit"      class="custom-mg-small-btn"/>
+                            <Button icon="sap-icon://less" text="삭제" press="onDelete"    class="custom-mg-small-btn"/>
+                            
+                        </OverflowToolbar>
+                    </table:extension>
+
+                    <table:columns>
+                        <table:Column headerSpan="1" width="100%">
+                            <table:template>
+                                <Text width="100%" text="" tooltip="" wrapping="false" textAlign="Center"  />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+                </table:Table>
+                <layoutData>
+                    <FlexItemData growFactor="1" />
+                </layoutData>
+            </Panel>
+        </content>
+
+    </Page>
+</mvc:View>

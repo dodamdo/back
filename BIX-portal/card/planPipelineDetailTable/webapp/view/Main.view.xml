@@ -1,0 +1,44 @@
+<mvc:View controllerName="bix.card.planPipelineDetailTable.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    width="100%"
+    height="100%"
+    displayBlock="true"
+    busyIndicatorDelay="0"
+>
+    <VBox width="100%" >
+        <OverflowToolbar
+            width="100%"
+            height="4rem"
+            class="custom-overflow-toolbar" >
+            
+            <ToolbarSpacer />
+            
+            <SegmentedButton
+                id="detailSelect"
+                selectionChange=".onUiChange"
+                selectedKey="{uiModel>/sub_key}"
+                class="custom-detail-select-btn"
+                items="{path: 'selectModel>/'}">
+                <items>
+                    <SegmentedButtonItem key="{selectModel>sub_key}" text="{selectModel>sub_text}" />
+                </items>
+            </SegmentedButton>
+        </OverflowToolbar>
+    </VBox>
+
+    <Panel
+        id="panel"
+        expandable="false"
+        expanded="true"
+        width="100%"
+        height="100%"
+        class="sapUiNoContentPadding"
+        busyIndicatorDelay="0">
+        <content>
+            <mvc:XMLView viewName="bix.card.planPipelineDetailTable.view.deal_stage" id="deal_stage" height="100%" visible="{= ${uiModel>/sub_key} === 'deal_stage'}" />
+            <mvc:XMLView viewName="bix.card.planPipelineDetailTable.view.month" id="month" height="100%" visible="{= ${uiModel>/sub_key} === 'month'}" />
+            <mvc:XMLView viewName="bix.card.planPipelineDetailTable.view.rodr" id="rodr" height="100%" visible="{= ${uiModel>/sub_key} === 'rodr'}" />
+        </content>
+    </Panel>
+</mvc:View>

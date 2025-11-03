@@ -1,0 +1,58 @@
+<mvc:View
+    controllerName="bix.card.deliveryMonthlyContent2_3.card"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:table="sap.ui.table"
+    xmlns="sap.m"
+    width="100%"
+    height="100%"
+    displayBlock="true"
+    busyIndicatorDelay="0"
+    busy="{ui>/bBusyFlag}"
+>
+    <VBox
+        id="cardContent"
+        fitContainer="true"
+        width="100%"
+        height="100%"
+        class="custom-ai-report-test-delivery-content5-container"
+    >
+        <table:Table
+            id="table"
+            rowActionCount="1"
+            rows="{Model>/}"
+            visibleRowCountMode="Auto"
+            selectionMode="None"
+            class="table-content"
+            noData=" "
+        >
+            <table:columns>
+                <table:Column width="70%">
+                    <Label
+                        text="조직명"
+                        textAlign="Center"
+                    />
+                    <table:template>
+                        <Text text="{Model>org_name}" />
+                    </table:template>
+                </table:Column>
+                <table:Column width="30%">
+                    <Label
+                        text="당월 실적"
+                        textAlign="Center"
+                    />
+                    <table:template>
+                        <Text
+                            text="{
+                            parts: [
+                                {path: 'Model>rohc'},
+                                {value: 'figure'}
+                            ],
+                            formatter: '.onFormatPerformance'}"
+                            textAlign="End"
+                        />
+                    </table:template>
+                </table:Column>
+            </table:columns>
+        </table:Table>
+    </VBox>
+</mvc:View>

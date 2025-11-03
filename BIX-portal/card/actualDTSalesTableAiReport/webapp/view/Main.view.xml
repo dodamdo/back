@@ -1,0 +1,22 @@
+<mvc:View controllerName="bix.card.actualDTSalesTableAiReport.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    width="100%"
+    height="100%"
+    displayBlock="true"
+    busyIndicatorDelay="0"
+>
+    <Panel
+        expandable="false"
+        expanded="true"
+        width="100%"
+        height="100%"
+        class="sapUiNoContentPadding">
+        <content>
+            <mvc:XMLView viewName="bix.card.actualDTSalesTableAiReport.view.org_delivery" id="org_delivery" height="100%" visible="{= ${uiModel>/sub_key} === 'org_delivery'}" />
+            <mvc:XMLView viewName="bix.card.actualDTSalesTableAiReport.view.org_account" id="org_account" height="100%" visible="{= ${uiModel>/sub_key} === 'org_account'}" />
+            <mvc:XMLView viewName="bix.card.actualDTSalesTableAiReport.view.org" id="org" height="100%" visible="{= ${uiModel>/sub_key} === 'org'}" />
+            <mvc:XMLView viewName="bix.card.actualDTSalesTableAiReport.view.account" id="account" height="100%" visible="{= ${uiModel>/sub_key} === 'account'}" />
+        </content>
+    </Panel>
+</mvc:View>

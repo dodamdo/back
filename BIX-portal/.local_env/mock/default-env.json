@@ -1,0 +1,22 @@
+{
+    "destinations": [
+        {
+            "name": "srv-api",
+            "url": "http://localhost:4004",
+            "forwardAuthToken": true,
+            "timeout": 600000
+        },
+        {
+            "name": "ui5",
+            "url": "https://ui5.sap.com/1.135.0",
+            "forwardAuthToken": false
+        },
+        {
+            "name": "ERP_HTTP_DEST",
+            "url": "http://ERP_HTTP_DEST.dest",
+            "proxyHost": "localhost",
+            "proxyPort": "8887",
+            "timeout": 600000
+        }
+    ]
+}

@@ -1,0 +1,27 @@
+<mvc:View controllerName="bix.master.subsidiary.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:unified="sap.ui.unified"
+    xmlns:f="sap.f"
+    busyIndicatorDelay="0"
+    width="100%"
+    height="100%" >   
+    <Page class="sapUiContentPadding" showFooter="true" showHeader="false">
+        <content>
+            <Toolbar height="4rem" style="Clear" design="Info" class="custom-background-transparent custom-no-padding" >
+                <HeaderContainer id="toggleContainer" showDividers="false" width="100%">
+                    <ToggleButton press="onTogglePress" class="custom-depth-btn" text="실적" pressed="true" id="actualToggleId"/>
+                    <ToggleButton press="onTogglePress" class="custom-depth-btn" text="인건비" />
+                    <ToggleButton press="onTogglePress" class="custom-depth-btn" text="경비" />
+                </HeaderContainer>
+            </Toolbar>
+            <Panel width="100%" height="calc(100% - 5rem)" class="sapUiNoContentPadding" >
+                <mvc:XMLView viewName="bix.master.subsidiary.view.Actual" async="true" width="100%" height="100%" visible="{= ${uiModel>/table} === '실적'}"/>
+                <mvc:XMLView viewName="bix.master.subsidiary.view.Labor" async="true" width="100%" height="100%" visible="{= ${uiModel>/table} === '인건비'}"/>
+                <mvc:XMLView viewName="bix.master.subsidiary.view.Expense" async="true" width="100%" height="100%" visible="{= ${uiModel>/table} === '경비'}"/>
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>

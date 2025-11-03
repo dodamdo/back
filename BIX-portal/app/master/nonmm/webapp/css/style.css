@@ -1,0 +1,5 @@
+/* 중요 */
+/* layoutData Grid에서 visible false인 요소가 자리를 차지하지 않도록 하는 css */
+.sapUiRespGridSpanInvisible {
+    display: none !important;
+}

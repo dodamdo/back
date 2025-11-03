@@ -1,0 +1,126 @@
+{
+  "welcomeFile": "/main/index.html",
+  "authenticationMethod": "route",
+  "logout": {
+    "logoutEndpoint": "/logout"
+  },
+  "routes": [
+    {
+      "source": "^/ui5/(.*)$",
+      "target": "$1",
+      "destination": "ui5",
+      "csrfProtection": false,
+      "cacheControl": "no-cache, no-store, must-revalidate, private",
+      "authenticationType": "none"
+    },
+    {
+      "source": "^/favicon.ico$",
+      "localDir": "../resources/",
+      "csrfProtection": false,
+      "authenticationType": "none"
+    },
+    {
+      "source": "^/genI18n/(.*)$",
+      "target": "/$1",
+      "destination": "srv-api",
+      "csrfProtection": true,
+      "authenticationType": "none"
+    },
+    {
+      "source": "^/sap/(.*)$",
+      "target": "/sap/$1",
+      "destination": "ERP_HTTP_DEST",
+      "authenticationType": "none"
+    },
+    {
+      "source": "^/sfdc/(.*)$",
+      "target": "$1",
+      "destination": "SKCC-SFDC",
+      "authenticationType": "none"
+    },
+    {
+      "source": "^/http/(.*)$",
+      "target": "/http/$1",
+      "destination": "ERP_IT_CAP",
+      "authenticationType": "none"
+    },
+    {
+      "source": "^/user-api(.*)",
+      "target": "$1",
+      "service": "sap-approuter-userapi"
+    },
+    {
+      "source": "^/?odata/(.*)$",
+      "target": "/odata/$1",
+      "destination": "srv-api",
+      "cacheControl": "no-cache, no-store, must-revalidate",
+      "csrfProtection": false
+    },
+    {
+      "source": "^/bix/portal/i18n/(.*)$",
+      "target": "$1",
+      "localDir": "../resources/i18n",
+      "cacheControl": "no-cache, no-store, must-revalidate",
+      "authenticationType": "none",
+      "csrfProtection": true
+    },
+    {
+      "source": "^/main/(.*)$",
+      "target": "app/main/webapp/$1",
+      "localDir": "../../",
+      "cacheControl": "no-cache, no-store, must-revalidate"
+    },
+    {
+      "source": "^/cardcomponent/([^/]+)/(.*)$",
+      "target": "$1/webapp/$2",
+      "localDir": "../../card",
+      "authenticationType": "none",
+      "cacheControl": "no-cache, no-store, must-revalidate"
+    },
+    {
+      "source": "^/common/library/(.*)$",
+      "target": "src/$1",
+      "localDir": "../../app/common/library",
+      "cacheControl": "no-cache, no-store, must-revalidate",
+      "authenticationType": "none",
+      "csrfProtection": true
+    },
+    {
+      "source": "^/common/ai/(.*)$",
+      "target": "src/$1",
+      "localDir": "../../app/common/ai",
+      "cacheControl": "no-cache, no-store, must-revalidate",
+      "authenticationType": "none",
+      "csrfProtection": true
+    },
+    {
+      "source": "^/bix/card/report/([^/]+)/(.*)$",
+      "target": "report/$1/webapp/$2",
+      "localDir": "../../card",
+      "cacheControl": "no-cache, no-store, must-revalidate",
+      "authenticationType": "none",
+      "csrfProtection": true
+    },
+    {
+      "source": "^/bix/card/([^/]+)/(.*)$",
+      "target": "$1/webapp/$2",
+      "localDir": "../../card",
+      "cacheControl": "no-cache, no-store, must-revalidate",
+      "authenticationType": "none",
+      "csrfProtection": true
+    },
+    {
+      "source": "^/bix/([^/]+)/([^/]+)/(.*)$",
+      "target": "app/$1/$2/webapp/$3",
+      "localDir": "../../",
+      "cacheControl": "no-cache, no-store, must-revalidate"
+    },
+    {
+      "source": "^/([^/]+)/([^/]+)/(.*)$",
+      "target": "app/$1/$2/webapp/$3",
+      "localDir": "../../",
+      "authenticationType": "none",
+      "cacheControl": "no-cache, no-store, must-revalidate"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+	"mVersionDependency": {
+		"UI5.sap/ushell.sap_horizon": "1.136.0",
+		"UI5.sap/ushell": "1.136.0",
+		"UI5": "1.136.0"
+	},
+	"sEntity": "Theme",
+	"sId": "bix_theme",
+	"sLabel": "BIX Portal 테마",
+	"oExtends": "UI5.sap/ushell.sap_horizon",
+	"sTextDirections": "LTR",
+	"sType": "STANDARD",
+	"sThemability": "PUBLIC",
+	"sReleaseStage": "GENERAL_AVAILABILITY"
+}

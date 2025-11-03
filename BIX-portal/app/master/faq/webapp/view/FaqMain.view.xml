@@ -1,0 +1,88 @@
+<mvc:View controllerName="bix.master.faq.controller.FaqMain"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:core="sap.ui.core"
+    busyIndicatorDelay="0"
+    width="100%"
+    height="100%"
+    displayBlock="true">
+    <Page showHeader="false" class="custom-project-page ">
+        <content>
+            <table:Table id="faqTable"
+                enableColumnReordering="false"
+                selectionMode="Single"
+                class="custom-mg-uiTable custom-selection-uiTable custom-table-rounding-border custom-mg-uiTable-noline"
+                selectionBehavior="RowOnly"
+                busyIndicatorDelay="0"
+                rowSelectionChange=".onNavigate($event,'detail')"
+                noData="데이터가 없습니다.">
+                <table:rowMode>
+                    <rowmodes:Auto />
+                </table:rowMode>
+                <table:extension>
+                    <OverflowToolbar width="100%" height="3rem" style="Clear">
+                        <Title id="faqTitle" text="{= ${cm>$count} ? '총 ' + ${cm>$count} + ' 개' : '총 0개'}"
+                            class="custom-text-medium" />
+                        <ToolbarSpacer />
+                        <Button icon="sap-icon://add-activity" type="Accept" text="생성"
+                            press=".onNavigate($event,'create')"
+                            class="custom-mg-small-btn" />
+                    </OverflowToolbar>
+                </table:extension>
+
+                <table:columns>
+                    <table:Column hAlign="Center" width="6rem" autoResizable="true">
+                        <Label text="NO" wrapping="true" />
+                        <table:template>
+                            <Text text="{cm>seq}" wrapping="false" width="100%" textAlign="Center" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="Center" width="6rem" autoResizable="true">
+                        <Label text="카테고리" wrapping="true" />
+                        <table:template>
+                            <Text text="{cm>category/name}" wrapping="false" width="100%"
+                                textAlign="Center" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="Center" width="auto" autoResizable="true">
+                        <Label text="제목" wrapping="true" />
+                        <table:template>
+                            <Text text="{cm>title}" wrapping="false" width="100%" textAlign="Begin"
+                                class="custom-text-medium" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="Center" width="6rem" autoResizable="true">
+                        <Label text="첨부" wrapping="true" />
+                        <table:template>
+                            <core:Icon src="sap-icon://attachment" visible="{file_yn}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="Center" width="6rem" autoResizable="true">
+                        <Label text="조회수" wrapping="true" />
+                        <table:template>
+                            <Text text="{cm>count}" wrapping="false" width="100%" textAlign="Center" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="Center" width="6rem" autoResizable="true">
+                        <Label text="조회 여부" wrapping="true" />
+                        <table:template>
+                            <HBox justifyContent="Center">
+                                <core:Icon
+                                    src="{=${cm>view_yn} ? 'sap-icon://accept' : 'sap-icon://decline' }" />
+                            </HBox>
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="Center" width="15rem" autoResizable="true">
+                        <Label text="등록일자" wrapping="true" />
+                        <table:template>
+                            <Text text="{cm>createdAt}" wrapping="false" width="100%"
+                                textAlign="Center" />
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:Table>
+        </content>
+    </Page>
+</mvc:View>

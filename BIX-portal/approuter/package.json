@@ -1,0 +1,16 @@
+{
+  "name": "bix-portal-approuter",
+  "dependencies": {
+    "@sap/approuter": "^20.6.0",
+    "@sap/xsenv": "^5.6.1",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.1"
+  },
+  "engines": {
+    "node": "^20"
+  },
+  "scripts": {
+    "start": "node ./approuter-ext.js",
+    "start-local": "node ./approuter-ext.js -w ./local"
+  }
+}

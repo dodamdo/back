@@ -1,0 +1,102 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "bix.admin.plmanage",
+    "type": "application",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{}",
+    "description": "{}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.16.5",
+      "toolsId": "3df907c1-95f6-455b-beaf-196522c4bd9f"
+    },
+    "dataSources": {
+      "common": {
+        "uri": "../../odata/v4/cm/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.135",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "": {
+        "dataSource": "common",
+        "preload": true,
+        "settings": {
+          "autoExpandSelect": true,
+          "earlyRequests": true,
+          "operationMode": "Server",
+          "updateGroupId": "Update"
+        }
+      }
+    },
+    "resources": {
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "bix.admin.plmanage.view"
+      },
+      "routes": [
+        {
+          "name": "RoutePlManage",
+          "pattern": ":?query:",
+          "target": [
+            "TargetPlManage"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetPlManage": {
+          "id": "PlManage",
+          "name": "PlManage"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "bix.admin.plmanage.view.App",
+      "type": "XML",
+      "id": "App"
+    }
+  }
+}

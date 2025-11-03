@@ -1,0 +1,43 @@
+<core:FragmentDefinition 
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table"
+	busyIndicatorDelay="0"
+>
+    <Dialog id="accountDtExcelUpload" class="sapUiContentPadding" contentWidth="80%" >
+		<customHeader>
+			<OverflowToolbar>
+				<content>
+					<Title text="엑셀 업로드" />
+					<ToolbarSpacer/>
+					<Button press=".onExcelUploadDialogButton($event,'Close')" icon="sap-icon://decline" class="custom-button-color" />
+				</content>
+			</OverflowToolbar>
+		</customHeader>
+        <content>
+			<VBox>
+				<table:Table
+					id="Table"
+					selectionMode="None"
+                    class="custom-mg-uiTable custom-noPadding custom-table-container custom-mg-table-header custom-table-rounding-border"
+                    threshold="10"
+					rowsUpdated="onRowsUpdated"
+					rows="{
+						path : 'excelUploadModel>/'
+					}">
+					<table:extension>
+						<OverflowToolbar style="Standard" height="1px" />
+					</table:extension>
+
+					<table:columns>
+					</table:columns>
+                </table:Table>
+			</VBox>
+        </content>
+
+		<FlexBox class="sapUiTinyMarginTop" width="100%" direction="Row" fitContainer="true" justifyContent="End">
+            <Button type="Emphasized" text="등록" class="custom-button-color custom-button-size sapUiTinyMarginBegin" press=".onExcelUploadDialogButton($event,'Save')"/>
+            <Button type="Ghost" text="취소" class="custom-button-color custom-button-size sapUiTinyMarginBegin" press=".onExcelUploadDialogButton($event,'Close')"/>
+        </FlexBox>
+    </Dialog>
+</core:FragmentDefinition>

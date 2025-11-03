@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>BIX Portal</title>
+    <style>
+        html, body, body > div, #container, #container-uiarea {
+            height: 100%;
+        }
+    </style>
+    <!-- "bix_theme": "/themes/themeroot/v1/UI5/" -->
+    <script
+        id="sap-ui-bootstrap"
+        src="/ui5/resources/sap-ui-core.js"
+        data-sap-ui-versionedLibCss="true"
+        data-sap-ui-theme="bix_theme"
+        data-sap-ui-theme-roots='{
+            "bix_theme": "./themes/bix_theme"
+        }'
+        data-sap-ui-resourceroots='{
+            "bix": "../../"
+        }'
+        data-sap-ui-oninit="module:sap/ui/core/ComponentSupport"
+        data-sap-ui-compatVersion="edge"
+        data-sap-ui-async="true"
+        data-sap-ui-frameOptions="trusted"
+        data-sap-ui-language="ko"
+    ></script>
+
+    <script src="./util/ChartJs.js"></script>
+    <script src="./util/ChartJsPluginDataLabel.js"></script>
+    <script src="./util/ExcelJs.js"></script>
+    <script src="./util/Jszip.js"></script>
+    <script src="./util/SheetJs.js"></script>
+    <script src="./util/jspdf.umd.min.js"></script>
+    <script src="./util/html2canvas.min.js"></script>
+    <script src="./util/chartjs-plugin-annotation.min.js"></script>
+    <script src="./util/chartjs-plugin-datalabels.min.js"></script>    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="./fonts/NanumGothicLight.js"></script>
+
+    <!-- <link rel="stylesheet" href="/themes/themeroot/v1/UI5/sap/ui/core/themes/bix_theme/custom.css?version=1.135&sap-ui-dist-version=1.135"> -->
+</head>
+<body class="sapUiBody sapUiSizeCompact" id="content">
+    <div
+        data-sap-ui-component
+        data-name="bix.ai.list"
+        data-id="aiReportMonth"
+        data-settings='{"id" : "bix.ai.list"}'
+        data-handle-validation="true"
+    ></div>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<mvc:View
+    controllerName="bix.card.planDTSalesTableAiReport.controller.account"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    width="100%"
+    height="100%"
+    displayBlock="true"
+    busyIndicatorDelay="0"
+>
+    <table:Table
+        id="table"
+        rows="{path:'/'}"
+        class="custom-table-container custom-table-header custom-table-body custom-pl-detail-table custom-uiTable-selection custom-inherit-height"
+        selectionMode="Single"
+        selectionBehavior="RowOnly"
+        rowsUpdated=".onRowsUpdated"
+        fixedColumnCount="1"
+        busyIndicatorDelay="0"
+        visibleRowCountMode="Auto"
+        noData=" "
+    >
+        <table:extension>
+            <OverflowToolbar width="100%" height="3rem" style="Standard" class="custom-aireport-header">
+
+                <Image src="./resource/icon/aipopup/aipopup_icon01.png" width="24px" height="24px"/>
+                <Text text="세부 데이터" class="table-title"/>
+                <ToolbarSpacer />
+                <Button text="엑셀 다운로드" class="custom-text-semibold" icon="sap-icon://excel-attachment" type="Neutral" press="onExcelDownload" visible="false" />
+                <ToolbarSeparator visible="false" />
+                <Text emptyIndicatorMode="On"  text="단위 (억)" visible="false"/>
+            </OverflowToolbar>
+        </table:extension>
+
+        <table:layoutData>
+                <FlexItemData growFactor="1"/>
+            </table:layoutData>
+
+        
+
+        <table:columns>
+            <table:Column
+                hAlign="Center"
+                width="12rem"
+                resizable="false"
+            >
+                    <Label
+                        text="고객사명"
+                        wrapping="false"
+                    />
+                <table:template>
+                    <Text emptyIndicatorMode="On"
+                        text="{cstco_nm}"
+                        tooltip="{cstco_nm}"
+                        wrapping="false"
+                        width="100%"
+                        textAlign="Begin"
+                    />
+                </table:template> 
+                <table:customData>
+                    <core:CustomData key="mergeKey" value="cstco_nm" />
+                </table:customData>
+            </table:Column>
+
+            
+
+            <table:Column
+                hAlign="Center"
+                headerSpan="5"
+                resizable="false"
+                width="7rem"
+            >
+                <table:multiLabels>
+                    <Label
+                        text="연간 추정"
+                        wrapping="false"
+                    />
+                    <Label
+                        text="합계"
+                        textAlign="Center"
+                        width="100%"
+                    />
+                </table:multiLabels>
+                <table:template>
+                    <Text emptyIndicatorMode="On"
+                        text="{
+                            parts:[
+                                {path:'forecast', targetType: 'any'},
+                                {value:''}
+
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                        tooltip="{
+                            parts:[
+                                {path:'forecast', targetType: 'any'},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                        wrapping="false"
+                        width="100%"
+                        textAlign="End"
+                    />
+                </table:template>
+            </table:Column>
+
+            <table:Column
+                hAlign="Center"
+                width="7rem"
+                resizable="false"
+            >
+                <table:multiLabels>
+                    <Label
+                        text="연간 추정"
+                        wrapping="false"
+                    />
+                    <Label
+                        text="확보"
+                        textAlign="Center"
+                        width="100%"
+                    />
+                </table:multiLabels>
+                <table:template>
+                    <Text emptyIndicatorMode="On"
+                        text="{
+                            parts:[
+                                {path:'secured', targetType: 'any'},
+                                {value:''}
+
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                        tooltip="{
+                            parts:[
+                                {path:'secured', targetType: 'any'},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                        wrapping="false"
+                        width="100%"
+                        textAlign="End"
+                    />
+                </table:template>
+            </table:Column>
+
+            <table:Column
+                hAlign="Center"
+                width="7rem"
+                resizable="false"
+            >
+                <table:multiLabels>
+                    <Label
+                        text="연간 추정"
+                        wrapping="false"
+                    />
+                    <Label
+                        text="미확보"
+                        textAlign="Center"
+                        width="100%"
+                    />
+                </table:multiLabels>
+                <table:template>
+                    <Text emptyIndicatorMode="On"
+                        text="{
+                            parts:[
+                                {path:'not_secured', targetType: 'any'},
+                                {value:''}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                        tooltip="{
+                            parts:[
+                                {path:'not_secured', targetType: 'any'},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                        wrapping="false"
+                        width="100%"
+                        textAlign="End"
+                    />
+                </table:template>
+            </table:Column>
+
+            <table:Column
+                hAlign="Center"
+                width="7rem"
+                resizable="false"
+            >
+                <table:multiLabels>
+                    <Label
+                        text="연간 추정"
+                        wrapping="false"
+                    />
+                    <Label
+                        text="계획비"
+                        textAlign="Center"
+                        width="100%"
+                    />
+                </table:multiLabels>
+                <table:template>
+                    <HBox width="100%" height="100%" class="cutsom-table-empty-cell">
+                        <Text text="" width="100%"  />
+                    </HBox>
+                </table:template>
+            </table:Column>
+
+            <table:Column
+                hAlign="Center"
+                width="7rem"
+                resizable="false"
+            >
+                <table:multiLabels>
+                    <Label
+                        text="연간 추정"
+                        wrapping="false"
+                    />
+                    <Label
+                        text="전년비"
+                        textAlign="Center"
+                        width="100%"
+                    />
+                </table:multiLabels>
+                <table:template>
+                    <HBox width="100%" height="100%" class="cutsom-table-empty-cell">
+                        <Text text="" width="100%"  />
+                    </HBox>
+                </table:template>
+            </table:Column>
+        </table:columns>
+    </table:Table>
+</mvc:View>

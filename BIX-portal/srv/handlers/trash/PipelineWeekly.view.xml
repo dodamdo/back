@@ -1,0 +1,157 @@
+<mvc:View controllerName="bix.ai.list.controller.PipelineWeekly"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:w="sap.ui.integration.widgets"
+    xmlns:form="sap.ui.layout.form" displayBlock="true" height="100%">
+    <Page class="sapUiContentPadding custom-ai-report-test-container detail" id="carouselPage" enableScrolling="true" showHeader="false" showFooter="false">
+        <content>
+            <form:SimpleForm editable="false" class="sapUiSmallMarginBottom custom-ai-simpleform">
+                <OverflowToolbar class="custom-toolbar sapUiSmallMarginBegin sapUiSmallMarginEnd" style="Clear">
+                    <Button id="aiAgentButton" icon="./resource/icon/ai_agent/report.png" text="보고서 에이전트" type="Neutral" class="custom-button-color"/>
+                    <ToolbarSpacer />
+                    
+                    <!-- 주차 선택 콤보박스 -->
+                    <HBox width="200px" alignContent="Center" alignItems="Center" justifyContent="Center" class="custom-ai-report-box" visible="true">
+                        <Select selectedKey="{uiModel>/selectedKey}"
+                                change=".onChange"
+                                id="selectWeek"
+                                items="{path:'selectModel>/'}"
+                                class="custom-ai-report-box">
+                            <core:Item text="{path : 'selectModel>report_period', formatter : '.onRePortPeriodToKor'}" key="{selectModel>id}" />
+                        </Select>
+                    </HBox>
+                    
+                    <!-- PDF 다운로드 -->
+                    <Button text="PDF 다운로드" 
+                            id="pdfDownload"
+                            class="custom-text-semibold"
+                            icon="sap-icon://pdf-attachment"
+                            type="Neutral"
+                            press="onPDF"
+                            enabled="{uiModel>/bPdfFlag}" />
+                </OverflowToolbar>
+            </form:SimpleForm>
+            <VBox alignItems="Center" height="100%" width="100%">
+                <Carousel width="1000px" height="1457px" id="carousel" pageChanged="onPageChanged" busyIndicatorDelay="0">
+                    <VBox alignItems="Center" id="vbox1" class="page1" renderType="Bare">
+                        <HBox width="95%" justifyContent="Center" class="custom-ai-report-test-title-box">
+                            <Label text="{= (${uiModel>/weekName} || '') + ' Pipeline 주간 리포트'}" />
+                        </HBox>
+                        <VBox width="98%" class="sapUiNoContentPadding " height="280px">
+                            <w:Card manifest="../bix/card/report/aiReport/manifest.json" dataMode="Active" busyIndicatorDelay="0" overflow="Default"/>
+                        </VBox>
+                        <VBox width="95%" height="30px" backgroundDesign="Transparent" alignItems="Center" justifyContent="Center" class="custom-ai-report-test-box">
+                            <Text class="custom-ai-report-test-text" text="금주 DT Pipeline 변동 현황" />
+                        </VBox>
+                        <HBox width="95%">
+                            <VBox width="45%" class="custom-ai-report-test-card-box1">
+                                <HBox class="custom-ai-report-test-header-box" width="100%">
+                                    <Text text="신규등록" />
+                                    <Text text="{='(총 ' + ${newData>/iAmount} +'억원 / '  + ${newData>/iCount} + '건)' }" class="custom-ai-report-test-bau-text sapUiTinyMarginBegin" visible="{= %{newData>/iCount} > 0}"/>
+                                </HBox>
+                                <w:Card id="newRegist" class="custom-ai-report-test-card-content" manifest="../bix/card/report/newRegist/manifest.json" dataMode="Active" busyIndicatorDelay="0" height="250px" overflow="Default" />
+                            </VBox>
+                            <VBox width="65%" class="custom-ai-report-test-card-box2">
+                                <HBox class="custom-ai-report-test-header-box" width="100%">
+                                    <Text text="Deal Lost / Deselected" />
+                                    <Text text="{='(총 ' + ${deselData>/iTotalAmount} +'억원/ '  + ${deselData>/iCount} + '건)' }" class="custom-ai-report-test-bau-text sapUiTinyMarginBegin" visible="{= %{deselData>/iCount} > 0}" />
+                                </HBox>
+                                <w:Card id="deselected" class="custom-ai-report-test-card-content" manifest="../bix/card/report/deselected/manifest.json" dataMode="Active" busyIndicatorDelay="0" height="250px" overflow="Default" />
+                            </VBox>
+                        </HBox>
+                        <VBox width="95%" height="30px" backgroundDesign="Transparent" alignItems="Center" justifyContent="Center" class="custom-ai-report-test-box">
+                            <Text class="custom-ai-report-test-text" text="금주 DT Pipeline 실적" />
+                        </VBox>
+                        <HBox width="95%">
+                            <VBox width="50%" class="custom-ai-report-test-card-box1">
+                                <HBox class="custom-ai-report-test-header-box">
+                                    <Text text="우선 협상 단계" />
+                                    <Text text="{='(총 ' + ${negoData>/iAmount} +'억원 / '  + ${negoData>/iCount} + '건)' }" class="custom-ai-report-test-bau-text sapUiTinyMarginBegin" visible="{= %{negoData>/iCount} > 0}"/>
+                                </HBox>
+                                <w:Card id="negotiationStage" class="custom-ai-report-test-card-content" manifest="../bix/card/report/negotiationStage/manifest.json" dataMode="Active" busyIndicatorDelay="0" width="100%" height="250px" overflow="Default" />
+                            </VBox>
+                            <VBox width="50%" class="custom-ai-report-test-card-box2">
+                                <HBox class="custom-ai-report-test-header-box">
+                                    <Text text="계약 완료" />
+                                    <Text text="{='(총 ' + ${comData>/iAmount} +'억원 / '  + ${comData>/iCount} + '건)' }" class="custom-ai-report-test-bau-text sapUiTinyMarginBegin" visible="{= %{comData>/iCount} > 0}"/>
+                                </HBox>
+                                <w:Card id="completedContract" class="custom-ai-report-test-card-content" manifest="../bix/card/report/completedContract/manifest.json" dataMode="Active" busyIndicatorDelay="0" width="100%" height="250px" overflow="Default" />
+                            </VBox>
+                        </HBox>
+                        <VBox width="95%" height="30px" backgroundDesign="Transparent" alignItems="Center" justifyContent="Center" class="custom-ai-report-test-box">
+                            <Text class="custom-ai-report-test-text" text="{= ${uiModel>/halfYear} + ' 입찰 예정 사업'}" />
+                        </VBox>
+                        <VBox width="95%">
+                            <w:Card id="scheduledBiddingProjects" class="custom-ai-report-test-card-content" manifest="../bix/card/report/scheduledBiddingProjects/manifest.json" dataMode="Active" busyIndicatorDelay="0" width="100%" height="220px" overflow="Default" />
+                        </VBox>
+                        <VBox height="80px">
+                        </VBox>
+                        <HBox class="ai-report-page-footer" justifyContent="SpaceBetween">
+                            <Text text="1"/>
+                            <Image src="./resource/image/sk.svg"/>
+                        </HBox>
+                    </VBox>
+                    <VBox alignItems="Center" class="page2" renderType="Bare">
+                        <VBox width="98%">
+                            <w:Card manifest="../bix/card/report/aiReportBau/manifest.json" dataMode="Active" busyIndicatorDelay="0" height="280px" overflow="Default" />
+                        </VBox>
+                        <VBox width="95%" height="30px" backgroundDesign="Transparent" alignItems="Center" justifyContent="Center" class="custom-ai-report-test-box">
+                            <Text class="custom-ai-report-test-text" text="금주 BAU Pipeline 변동 현황" />
+                        </VBox>
+                        <HBox width="95%">
+                            <VBox width="45%" class="custom-ai-report-test-card-box1">
+                                <HBox class="custom-ai-report-test-header-box" width="100%">
+                                    <Text text="신규등록" />
+                                    <Text text="{='(총 ' + ${newBauData>/iAmount} +'억원 / '  + ${newBauData>/iCount} + '건)' }" class="custom-ai-report-test-bau-text sapUiTinyMarginBegin" visible="{= %{newBauData>/iCount} > 0}"/>
+                                </HBox>
+                                <w:Card id="newRegistBau" class="custom-ai-report-test-card-content" manifest="../bix/card/report/newRegistBau/manifest.json" dataMode="Active" busyIndicatorDelay="0" height="250px" overflow="Default" />
+                            </VBox>
+                            <VBox width="65%" class="custom-ai-report-test-card-box2">
+                                <HBox class="custom-ai-report-test-header-box" width="100%">
+                                    <Text text="Deal Lost / Deselected" />
+                                    <Text text="{='(총 ' + ${deselBauData>/iTotalAmount} +'억원/ '  + ${deselBauData>/iCount} + '건)' }" class="custom-ai-report-test-bau-text sapUiTinyMarginBegin" visible="{= %{deselBauData>/iCount} > 0}" />
+                                </HBox>
+                                <w:Card id="deselectedBau" class="custom-ai-report-test-card-content" manifest="../bix/card/report/deselectedBau/manifest.json" dataMode="Active" busyIndicatorDelay="0" height="250px" overflow="Default" />
+                            </VBox>
+                        </HBox>
+                        <VBox width="95%" height="30px" backgroundDesign="Transparent" alignItems="Center" justifyContent="Center" class="custom-ai-report-test-box">
+                            <Text class="custom-ai-report-test-text" text="금주 BAU Pipeline 실적" />
+                        </VBox>
+                        <HBox width="95%">
+                            <VBox width="50%" class="custom-ai-report-test-card-box1">
+                                <HBox class="custom-ai-report-test-header-box">
+                                    <Text text="우선 협상 단계" />
+                                    <Text text="{='(총 ' + ${negoBauData>/iAmount} +'억원 / '  + ${negoBauData>/iCount} + '건)' }" class="custom-ai-report-test-bau-text sapUiTinyMarginBegin" visible="{= %{negoBauData>/iCount} > 0}"/>
+                                </HBox>
+                                <w:Card id="negotiationStagebau" class="custom-ai-report-test-card-content" manifest="../bix/card/report/negotiationStageBau/manifest.json" dataMode="Active" busyIndicatorDelay="0" width="100%" height="250px" overflow="Default" />
+                            </VBox>
+                            <VBox width="50%" class="custom-ai-report-test-card-box2">
+                                <HBox class="custom-ai-report-test-header-box">
+                                    <Text text="계약완료" />
+                                    <Text text="{='(총 ' + ${comBauData>/iAmount} +'억원 / '  + ${comBauData>/iCount} + '건)' }" class="custom-ai-report-test-bau-text sapUiTinyMarginBegin" visible="{= %{comBauData>/iCount} > 0}"/>
+                                </HBox>
+                                <w:Card id="completedContractbau" class="custom-ai-report-test-card-content" manifest="../bix/card/report/completedContractBau/manifest.json" dataMode="Active" busyIndicatorDelay="0" width="100%" height="250px" overflow="Default" />
+                            </VBox>
+                        </HBox>
+                        <VBox width="95%" height="30px" backgroundDesign="Transparent" alignItems="Center" justifyContent="Center" class="custom-ai-report-test-box">
+                            <Text class="custom-ai-report-test-text" text="차주 입찰 예정 사업" />
+                        </VBox>
+                        <VBox width="95%">
+                            <w:Card id="scheduledBiddingProjectsbau" class="custom-ai-report-test-card-content" manifest="../bix/card/report/scheduledBiddingProjectsBau/manifest.json" dataMode="Active" busyIndicatorDelay="0" height="180px" overflow="Default" />
+                        </VBox>
+                        <VBox width="98%">
+                            <w:Card id="aiInsightBau" manifest="../bix/card/report/aiInsightBau/manifest.json" height="200px" dataMode="Active" busyIndicatorDelay="0" overflow="Default" />
+                        </VBox>
+                        <VBox height="40px">
+                        </VBox>
+                        <HBox class="ai-report-page-footer" justifyContent="SpaceBetween">
+                            <Text text="2"/>
+                            <Image src="./resource/image/sk.svg"/>
+                        </HBox>
+                    </VBox>
+                </Carousel>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

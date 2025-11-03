@@ -1,0 +1,377 @@
+sap.ui.define([
+    "sap/ui/core/mvc/Controller",
+    "sap/ui/model/json/JSONModel",
+    "sap/ui/core/EventBus",
+    "bix/common/library/control/Modules",
+    "bix/common/ai/util/InteractionUtils",
+    "bix/common/ai/service/AgentService",
+    "bix/common/library/customDialog/AIPopupManager",
+], function (Controller, JSONModel, EventBus, Modules, InteractionUtils, AgentService, AIPopupManager) {
+    "use strict";
+
+    /**
+     * @typedef {sap.ui.base.Event} Event
+     */
+    return Controller.extend("bix.card.planSaleMarginTableAiReport.controller.org_delivery", {
+        /**
+         * @type {sap.ui.core.EventBus} 글로벌 이벤트버스
+         */
+        _oEventBus: EventBus.getInstance(),
+
+        /**
+         * @type {Number} 화면에 꽉 찬 테이블의 row 갯수
+         */
+        _iColumnCount: null,
+
+        onInit: function () {
+            // EventBus 한 번만 수신
+            let sCardName = this.getOwnerComponent().getModel("uiModel").getProperty("/cardName");
+            let sViewName = this.getView().getViewName().split(".").pop();
+            this._oEventBus.subscribeOnce("pl", `${sCardName}_${sViewName}`, this._bindTable, this);
+
+            this._aiPopupManager = new AIPopupManager();
+        },
+
+        /**
+         * 테이블 바인딩
+         * @param {String} sChannelId 
+         * @param {String} sEventId 
+         * @param {Object} oEventData 
+         */
+        _bindTable: async function (sChannelId, sEventId, oEventData) {
+            // Table 없는 경우 Return
+            let oTable = this.byId("table");
+            if (!oTable) return;
+
+            // 조직 ID가 없는 경우 Return
+            let oAiData = JSON.parse(sessionStorage.getItem("aiModel"));
+            if (!oAiData.orgId) return;
+
+            this.getView().setBusy(true);
+
+            // 이전 데이터 보이지 않게 비우기
+            oTable.setModel(new JSONModel([]));
+
+            // 선택한 마감년월
+            let oStorageData = JSON.parse(sessionStorage.getItem("initSearchModel"));
+            let dYearMonth = new Date(oStorageData.yearMonth);
+            let iYear = dYearMonth.getFullYear();
+            let sMonth = String(dYearMonth.getMonth() + 1).padStart(2, "0");
+
+            const oPlModel = this.getOwnerComponent().getModel("pl");
+            const sBindingPath = `/get_forecast_pl_sale_margin_org_detail(year='${iYear}',month='${sMonth}',org_id='${oAiData.orgId}',org_tp='delivery')`;
+
+            await oPlModel.bindContext(sBindingPath).requestObject()
+                .then(async (oResult) => {
+                    // type에 따른 데이터 필터링
+                    oResult.value = oResult.value.filter(item => item.type === oAiData.type)
+                    // Empty 상태 설정 및 BindingPath를 테이블 변수 _sBindingPath로 설정
+                    let oBox = oTable.getParent();
+                    // Empty 상태 설정
+                    Modules.displayStatusForEmpty(oTable, oResult.value, oBox);
+
+                    // _sBindingPath 설정
+                    oTable._sBindingPath = sBindingPath;
+
+                    // 모델 바인딩 (테이블 당 하나의 모델만 사용하므로 따로 view에 모델을 선언하지 않고 각 테이블에 JSONModel을 바인딩)
+                    oTable.setModel(new JSONModel(oResult.value));
+
+                    // 테이블 로우 셋팅
+                    this._setVisibleRowCount(oResult.value);
+
+                    // // 테이블 셀 병합
+                    await this._setTableMerge();
+                })
+                .catch((oErr) => {
+                    // 추후 호출 분리 필요
+                    let oBox = oTable.getParent();
+                    Modules.displayStatusForError(oTable, oErr, oBox);
+                });
+
+            this.getView().setBusy(false);
+        },
+
+        /**
+         * 
+         * @param {Array} aData 
+         */
+        _setVisibleRowCount: function (aData) {
+            let oTable = this.byId("table");
+
+            // 처음 화면 렌더링시 table의 visibleCountMode auto 와 <FlexItemData growFactor="1"/>상태에서
+            // 화면에 꽉 찬 테이블의 row 갯수를 전역변수에 저장하기 위함
+            if (oTable && !oTable?.mEventRegistry?.cellContextmenu) {
+                oTable.attachCellClick(this.onCellClick, this);
+                oTable.attachCellContextmenu(this.onCellContextmenu, this);
+            }
+
+            if (this._iColumnCount === null) {
+                this._iColumnCount = oTable.getVisibleRowCount();
+            }
+
+            // 전역변수의 row 갯수 기준을 넘어가면 rowcountmode를 자동으로 하여 넘치는것을 방지
+            // 전역변수의 row 갯수 기준 이하면 rowcountmode를 수동으로 하고, 각 데이터의 길이로 지정
+            if (aData.length > this._iColumnCount) {
+                oTable.setVisibleRowCountMode("Auto");
+            } else {
+                oTable.setVisibleRowCountMode("Fixed");
+                oTable.setVisibleRowCount(aData.length);
+            }
+        },
+
+        /**
+         * 테이블 병합
+         */
+        _setTableMerge: async function () {
+            const oTable = this.byId("table");
+
+            Modules.setTableMergeWithAltColor(oTable);
+        },
+
+        /**
+         * 테이블 첫 번째 행 변경 이벤트
+         * @param {Event} oEvent 
+         */
+        onRowsUpdated: function (oEvent) {
+            // 테이블 필드 병합
+            this._setTableMerge();
+        },
+
+        /**
+         * 필드 Formatter
+         * @param {*} iValue 기본값
+         * @param {String} sTooltip 
+         * @returns 
+         */
+        onFormatValue: function (iValue, sType, sTooltip) {
+            return Modules.valueFormat(sType, iValue, '', sTooltip)
+        },
+
+        /**
+         * 셀 클릭 이벤트 핸들러
+         */
+        onCellClick: function (oEvent) {
+            const table_id = oEvent.getSource().getId();
+            var result = InteractionUtils.processTableCellClick(this, oEvent, table_id);
+            this._lastClickedCellInfo = result.cellInfo;
+
+            this._excludeClick = false;
+
+
+            // 선택된 행의 org_id 추출
+            var oTable = this.byId(table_id);
+            var iRowIndex = oEvent.getParameter("rowIndex");
+            var oRowContext = oTable.getContextByIndex(iRowIndex);
+            var oRowData = oRowContext ? oRowContext.getObject() : null;
+
+            // org_id, org_name 저장 (fallback으로 세션 데이터 사용)
+            var oSessionData = JSON.parse(sessionStorage.getItem("initSearchModel"));
+            this._selectedOrgId = oRowData && oRowData.org_id ? oRowData.org_id : oSessionData.orgId;
+            this._selectedOrgName = oRowData && oRowData.org_name ? oRowData.org_name : oSessionData.orgNm;
+
+            this._selectedType = oRowData.type;
+
+            //대내/내외 , 신규/이월 은 type2 가 보내야되는 구분
+            if (!oRowData.type) {
+                this._selectedType = oRowData.type2;
+            }
+
+            // 합계 클릭 금지 
+            if (oRowData.org_name === "합계" || oRowData.account_nm === "합계" || oRowData.org_id === "total") {
+                this._excludeClick = true;
+            }
+
+            if (!oRowData.org_name) {
+                this._excludeClick = true;
+            }
+        },
+
+        /**
+         * 셀 우클릭 이벤트 핸들러 - AI 분석 실행
+         */
+        onCellContextmenu: function (oEvent) {
+            oEvent.preventDefault();
+
+            // 클릭 이벤트 로직으로 org_id 추출
+            this.onCellClick(oEvent);
+
+            // 우클릭 예외사항 체크
+            if (this._excludeClick) {
+                return
+            }
+
+            // 분석 데이터 준비
+            const oAnalysisData = this._prepareAnalysisData();
+
+            let oUiData = JSON.parse(sessionStorage.getItem("aiModel"));
+            this._selectedSubTitle = oUiData.subTitle;
+            
+            sessionStorage.setItem("aiModel",
+                JSON.stringify({
+                    orgId: this._selectedOrgId,
+                    orgNm: this._selectedOrgName,
+                    type: this._selectedType,
+                    subTitle: oUiData.subTitle,
+                    subKey : oUiData.subKey
+                })
+            )
+
+            // 팝업 표시 및 분석 ID 획득
+            const sAnalysisId = this._aiPopupManager.showLoadingPopup(
+                oAnalysisData.tokenData,
+                "planSaleMarginTableAiReport",
+                this
+            );
+
+            // AI 분석 시작
+            this._startAnalysis(oEvent, oAnalysisData.params, sAnalysisId);
+        },
+
+        _prepareAnalysisData: function () {
+            let oSearchData = JSON.parse(sessionStorage.getItem("initSearchModel"));
+            let oUiData = JSON.parse(sessionStorage.getItem("aiModel"));
+            
+            var dYearMonth = new Date(oSearchData.yearMonth);
+
+            const params = {
+                year: String(dYearMonth.getFullYear()),
+                month: String(dYearMonth.getMonth() + 1).padStart(2, "0"),
+                org_id: this._selectedOrgId || oSearchData.orgId,
+                org_tp:'delivery'
+            };
+
+            var tokenData = {
+                yearMonth: dYearMonth,
+                orgName: this._selectedOrgName || oSearchData.orgNm,
+                menuName: "매출/마진 상세",
+                type: oUiData.subKey === "account" ? oUiData.subKey : this._selectedType,
+                subTitle: oUiData.subTitle
+            };
+
+            return { params, tokenData };
+        },
+
+        /**
+         * AI 분석 시작
+         * @private
+         */
+        _startAnalysis: function (oEvent, oParams, sAnalysisId) {
+            // 테이블에 바인딩된 _sBindingPath를 기반으로 함수명 반환
+            const oTable = oEvent.getSource();
+            let sBindingPath = oTable._sBindingPath;
+            let func_nm = sBindingPath.split("/")[1].split("(")[0];
+
+            // 1단계: 인터랙션 처리
+            InteractionUtils.handleTableInteraction(this, oEvent, oTable.getId(), {
+                gridName: "매출/마진 상세",
+                viewName: "table",
+                viewTitle: "매출/마진 상세 테이블",
+                storageType: "session",
+                storageKey: "initSearchModel",
+                selectedCell: this._lastClickedCellInfo,
+                params: oParams,
+                functionName: func_nm
+            })
+                .then((result) => {
+                    if (!this._aiPopupManager.isValidAnalysis(sAnalysisId)) {
+                        return; // 취소된 분석
+                    }
+
+                    if (result && result.success) {
+                        this._executeAIAnalysis(result.interactionData, sAnalysisId);
+                    }
+                    else {
+                        this._handleError(sAnalysisId, "데이터 처리 중 오류가 발생했습니다.");
+                    }
+                })
+                .catch((error) => {
+                    if (this._aiPopupManager.isValidAnalysis(sAnalysisId)) {
+                        console.error("인터랙션 처리 오류:", error);
+                        this._handleError(sAnalysisId, "데이터 처리 중 오류가 발생했습니다.");
+                    }
+                });
+        },
+
+        /**
+         * AI 분석 실행
+         * @private
+         */
+        _executeAIAnalysis: function (interactionData, sAnalysisId) {
+            AgentService.processInteraction(interactionData, {
+                showBusyDialog: false,
+                showProgressPercentage: false,
+                onProgress: (progress) => {
+                    console.log("AI 분석 진행률:", progress + "%");
+                    this._aiPopupManager.updateProgress(sAnalysisId, progress);
+                }
+            })
+                .then((result) => {
+                    if (this._aiPopupManager.isValidAnalysis(sAnalysisId)) {
+                        this._handleSuccess(sAnalysisId, result);
+                    }
+                })
+                .catch((error) => {
+                    if (this._aiPopupManager.isValidAnalysis(sAnalysisId)) {
+                        console.error("AI 분석 오류:", error);
+                        this._handleError(sAnalysisId, "AI 분석 중 오류가 발생했습니다: " + (error.message || "알 수 없는 오류"));
+                    }
+                });
+        },
+
+        /**
+         * 성공 결과 처리
+         * @private
+         */
+        _handleSuccess: function (sAnalysisId, result) {
+            try {
+                const parsedResult = typeof result === 'string' ? JSON.parse(result) : result;
+
+                if (parsedResult.agent_result) {
+                    const agentResult = parsedResult.agent_result;
+                    const masterResult = parsedResult.master_result;
+
+                    // AgentInfo 객체 생성
+                    const agentInfo = {
+                        name: masterResult.agent_name,
+                        description: masterResult.agent_description,
+                        iconPath: masterResult.agent_icon_path
+                    };
+
+                    this._aiPopupManager.updateContent(sAnalysisId, {
+                        agentInfo: agentInfo,
+                        aiContent: agentResult.executive_summary || "분석이 완료되었습니다.",
+                        isLoading: false
+                    });
+                } else {
+                    // 기본값 처리
+                    const defaultAgentInfo = {
+                        name: "AI 에이전트",
+                        description: "AI 에이전트 설명입니다.",
+                        iconPath: "default-agent-icon"
+                    };
+
+                    this._aiPopupManager.updateContent(sAnalysisId, {
+                        agentInfo: defaultAgentInfo,
+                        aiContent: "요청하신 분석을 완료했습니다.",
+                        isLoading: false
+                    });
+                }
+            } catch (error) {
+                console.error("결과 처리 오류:", error);
+                this._handleError(sAnalysisId, "결과 처리 중 오류가 발생했습니다.");
+            }
+        },
+
+        /**
+         * 에러 처리
+         * @private
+         */
+        _handleError: function (sAnalysisId, sErrorMessage) {
+            this._aiPopupManager.updateContent(sAnalysisId, {
+                aiAgentName: "처리 중 문제가 발생했습니다",
+                aiContent: sErrorMessage,
+                isLoading: false
+            });
+        },
+    });
+});

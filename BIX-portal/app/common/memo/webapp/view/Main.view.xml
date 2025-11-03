@@ -1,0 +1,109 @@
+<mvc:View 
+    controllerName="bix.common.memo.controller.Main"
+    displayBlock="true" height="100%"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f"
+    xmlns:card="sap.f.cards"
+    xmlns:core="sap.ui.core"
+    xmlns:tnt="sap.tnt"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"   
+    xmlns:w="sap.ui.integration.widgets" 
+    xmlns:rtf="sap.ui.richtexteditor"
+    xmlns="sap.m">
+    <f:DynamicPage showFooter="true" class="sapUiContentPadding custom-memo-page"> 
+        <f:content>
+            <Panel height="100%" class="memo-panel-container">
+                <content>
+                    <form:SimpleForm class="custom-memo-header">
+                        <form:content>
+                            <HBox justifyContent="SpaceBetween" alignItems="Center">
+                                <SearchField width="95%" class="custom-memo-searchField" search="onSearch">
+                                    <layoutData>
+                                        <FlexItemData growFactor="1"/>
+                                    </layoutData>
+                                </SearchField>
+                                <Button icon="sap-icon://decline" press="onExit" tooltip="닫기" class="chat-close-button"/>
+                            </HBox>
+                        </form:content>                        
+                    </form:SimpleForm >
+                    <VBox height="73vh" visible="{=${uiModel>/mode}==='create' || ${uiModel>/mode}==='edit' }" class="custom-memo-write">
+                        <Text text="메모 작성하기" class ="custom-memo-title"></Text>
+                        <Input id="titleInput" value="{memoModel>/title}" liveChange="" placeholder="제목을 입력해주세요" class="custom-title-input"/>
+                        <rtf:RichTextEditor 
+                            id="rte"
+                            width="100%"
+                            height="60vh"
+                            value="{memoModel>/description}"
+                            required="true"
+                            editorType="TinyMCE6"
+                            sanitizeValue="false"
+                            beforeEditorInit="onBeforeEditorInit"
+                            customToolbar="false"
+                            showGroupFont="true"
+                            showGroupInsert="true"
+                            busyIndicatorDelay="0" 
+                            showGroupTextAlign="true" 
+                            showGroupStructure="true" 
+                            showGroupUndo="true" 
+                            showGroupLink="true"
+                            class="custom-richTextEditor">
+                        </rtf:RichTextEditor>
+                    </VBox>
+                    <ScrollContainer vertical="true" height="80vh" width="100%" visible="{=${uiModel>/mode}==='list'}" class="custom-memo-list">
+                        <f:GridContainer
+                            id="memoList"
+                            items="{
+                                path:'/Memo',
+                                parameters:{ $$updateGroupId: 'memoGroup'},
+                                sorter : {path:'modifiedAt', descending:true}
+                            }">
+                            <f:layout>
+                                <f:GridContainerSettings columns="2" columnSize="calc(50% - 5px)" rowSize="14rem" gap="10px"/>
+                            </f:layout>
+                            <f:items>
+                                <f:Card width="98%" height="95%" press="onDetail">
+                                    <f:header>
+                                        <card:Header title="{title}"/> 
+                                    </f:header>
+                                    <f:content>
+                                       <core:HTML content="{description}" preferDOM="false" sanitizeContent="false"></core:HTML>
+                                    </f:content>
+                                </f:Card>
+                            </f:items>
+                        </f:GridContainer>
+                    </ScrollContainer>
+                    <VBox visible="{=${uiModel>/mode}==='detail' }" class="custom-memo-detail">
+                        <Text id="" text="{memoModel>/title}" class ="custom-memo-title"/>
+                        <ScrollContainer vertical="true" height="66vh" width="100%">
+                            <core:HTML content="{memoModel>/description}" preferDOM="false" sanitizeContent="false"></core:HTML>
+                        </ScrollContainer>
+                    </VBox>
+                    <HBox gap="10px" class="btn-box">
+                        <Button width="45px" icon="sap-icon://write-new" tooltip="메모 작성" press="onCreate" visible="{=${uiModel>/mode}==='list' }" class="emphaized-btn"/>
+                        <Button width="45px" icon="sap-icon://list" tooltip="메모 목록" press="onList" class="emphaized-btn" visible="{= ${uiModel>/mode}==='detail' || ${uiModel>/mode}==='edit'}"/>
+                        <Button width="45px" icon="sap-icon://save" tooltip="메모 저장" class="emphaized-btn" press="onSave" visible="{=${uiModel>/mode}==='create' }"></Button>                        
+                        <Button width="45px" icon="sap-icon://save" tooltip="메모 저장" class="emphaized-btn" press="onEdit" visible="{=${uiModel>/mode}==='edit' }"></Button>
+                        <Button width="45px" icon="sap-icon://decline" tooltip="메모 작성 취소" class="emphaized-btn" press="onCancel" visible="{=${uiModel>/mode}==='create' || ${uiModel>/mode}==='edit' }" ></Button>
+                        <Button width="45px" icon="sap-icon://edit" tooltip="메모 수정" class="emphaized-btn" press="onSetEdit" visible="{=${uiModel>/mode}==='detail' }"></Button>
+                        <Button width="45px" icon="sap-icon://delete" tooltip="메모 삭제" class="emphaized-btn" press="onDelete" visible="{=${uiModel>/mode}==='detail' }"></Button>
+                    </HBox>
+                </content>            
+            </Panel>
+        </f:content>        
+        <!-- <f:footer>
+            <Toolbar class="custom-ai-toolbar">
+                <ToolbarSpacer />
+                
+                <Button text="작성" width="50%"   press="onCreate" visible="{=${uiModel>/mode}==='list' }"></Button>
+                <Button text="취소하기" width="50%" class="custom-memo-button1" press="onList" visible="{=${uiModel>/mode}==='create' || ${uiModel>/mode}==='edit' }" ></Button>
+                <Button text="저장하기" width="50%" class="custom-memo-button2" press="onSave" visible="{=${uiModel>/mode}==='create' }"></Button>                        
+                <Button text="저장하기" width="50%" class="custom-memo-button2" press="onEdit" visible="{=${uiModel>/mode}==='edit' }"></Button>
+                <Button text="삭제하기" width="50%" class="custom-memo-button1" press="onDelete" visible="{=${uiModel>/mode}==='detail' }"></Button>
+                <Button text="수정하기" width="50%" class="custom-memo-button2" press="onSetEdit" visible="{=${uiModel>/mode}==='detail' }"></Button>
+            
+            </Toolbar>
+        </f:footer> -->
+
+    </f:DynamicPage>
+</mvc:View>

@@ -1,0 +1,91 @@
+<mvc:View 
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:w="sap.ui.integration.widgets"
+    controllerName="bix.pl.overview.controller.PL"
+    displayBlock="true"
+    width="100%"
+    height="calc(100% - 1rem)">
+    <Page backgroundDesign="List" showHeader="true" enableScrolling="true" class="custom-page-content-top sapUiNoContentPadding custom-page-backcolor" > <!-- custom-page-padding-left custom-page-padding-bottom -->
+        <customHeader>
+            <Toolbar height="4rem" style="Clear" design="Info" class="custom-pl-section-header custom-background-transparent">
+                <HBox width="12rem" alignContent="Center" alignItems="Center" justifyContent="Center" class="custom-dashboard-datepicker">
+                    <Label text="마감년월" class="sapUiTinyMarginEnd" />
+                    <DatePicker id="datePicker" fieldGroupIds="Search,Required" class="sapUiSmallarginEnd"
+                        value="{
+                            path: 'searchModel>/yearMonth',
+                            type: 'sap.ui.model.type.Date',
+                            formatOptions: {
+                                format: 'yyyyMM',
+                                pattern: 'yyyy-MM'
+                            }
+                        }" change=".onChangeDate" editable="{= ${main_userModel>/auth} === '관리자' || ${main_userModel>/auth} === 'SYS ADMIN'}"/>
+                </HBox>
+                <HBox width="100%" alignContent="Center" alignItems="Center" justifyContent="Center" class="custom-dashboard-datepicker">
+                    <Label text="조직" class="sapUiTinyMarginEnd" />
+                    <Input value="{searchModel>/orgNm}" name="{searchModel>/orgId}"
+                        showClearIcon="true" startSuggestion="0"
+                        showValueHelp="true" valueHelpRequest=".onOrgSingleSelectDialogOpen" 
+                        showSuggestion="true" change=".onOrgSingleChange" valueStateText="입력한 조직이 존재하지 않습니다."
+                        suggestionItems="{ 
+                            path: 'cm>/get_available_org_list(minLevel=\'hdqt\')', 
+                            sorter: { path: 'org_name' }, 
+                            parameters: { $select: 'org_id,org_name' },
+                            length: 2000
+                        }" 
+                        class="custom-pl2-org-Btn">
+                        <suggestionItems>
+                            <core:Item key="{cm>org_id}" text="{cm>org_name}" />
+                        </suggestionItems>
+                    </Input>
+                </HBox>
+            </Toolbar>
+        </customHeader>
+        <subHeader>
+            <Toolbar height="4.5rem" style="Clear" design="Solid" class="custom-border-radius custom-pl-section-padding sapUiSmallMarginBottom">
+                <SegmentedButton id="plTypeButton" selectedKey="{hashModel>/page}" selectionChange=".onSelectionChange" class="custom-segment-btn" >
+                    <items>
+                        <SegmentedButtonItem key="actual" icon="sap-icon://vertical-bar-chart" text="실적PL" tooltip="실적"/>
+                        <SegmentedButtonItem key="plan" icon="sap-icon://vertical-bullet-chart" text="추정PL" tooltip="계획" />
+                    </items>
+                    <layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+                </SegmentedButton>
+
+                <ToolbarSpacer />
+
+                <Button text="엑셀" class="custom-text-semibold" icon="sap-icon://excel-attachment" type="Neutral" press="onExcelDownload"
+                    visible="{= ${main_userModel>/auth} === '관리자' || ${main_userModel>/auth} === 'SYS ADMIN'}"/>
+                <Button text="메모" class="custom-text-semibold" icon="sap-icon://notes" type="Neutral" press="onExpandMemo"
+                    visible="{= ${main_userModel>/auth} === '관리자' || ${main_userModel>/auth} === 'SYS ADMIN'}"/>
+                <Button text="AI 스페셜리스트" class="custom-text-semibol custom-ai-btn" icon="sap-icon://ai" press="onExpandAI"/>
+
+                <ToolbarSeparator visible="false"/>
+
+                <!-- Grid <-> Table 전환 버튼 -->
+                <Button id="gridBtn" icon="sap-icon://bar-chart" press="onSwitchPL($event,'grid')" enabled="false"
+                    type="{= ${hashModel>/pageView} === 'grid' ? 'Neutral' : 'Default' }" tooltip="그리드" visible="true"/>
+                <Button id="tableBtn" icon="sap-icon://screen-split-two" press="onSwitchPL($event,'table')" 
+                    type="{= ${hashModel>/pageView} === 'table' ? 'Neutral' : 'Default' }" tooltip="테이블" visible="true"/>
+            </Toolbar>
+        </subHeader>
+        <content> 
+            <FlexBox id="detailBox" width="100%" height="100%" direction="Column"
+                    backgroundDesign="Solid" fitContainer="true"
+                    class="custom-pl-detail-section-padding-pl custom-border-radius"/>
+                    <!-- <w:Card id="plCard" width="100%" height="100%" class="custom-no-box-shadow custom-card-size" 
+                        useProgressiveDisclosure="false" busyIndicatorDelay="0">
+                        <w:layoutData>
+                            <FlexItemData growFactor="1" />
+                        </w:layoutData>
+                    </w:Card>
+                    <w:Card id="oiCard" width="100%" height="100%" class="custom-no-box-shadow custom-card-size" 
+                        useProgressiveDisclosure="false" busyIndicatorDelay="0">
+                        <w:layoutData>
+                            <FlexItemData growFactor="1" />
+                        </w:layoutData>
+                    </w:Card>
+            </FlexBox> -->
+        </content>
+    </Page>
+</mvc:View>

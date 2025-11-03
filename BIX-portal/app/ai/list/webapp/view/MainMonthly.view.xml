@@ -1,0 +1,60 @@
+<mvc:View controllerName="bix.ai.list.controller.MainMonthly"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:w="sap.ui.integration.widgets"
+    xmlns:form="sap.ui.layout.form"
+    displayBlock="true"
+    height="100%">
+    <Page class="sapUiContentPadding custom-ai-report-test-container detail" id="aiMonthlyReport" showHeader="false" showFooter="false" enableScrolling="false">
+        <content>
+            <form:SimpleForm editable="false" class="custom-ai-simpleform">
+                <OverflowToolbar class="custom-toolbar sapUiSmallMarginBegin sapUiSmallMarginEnd">
+                    <!-- <core:Icon src="sap-icon://undo" press=".onCancel" width="36px" height="36px" class="back-icon"/> -->
+                    <!-- <Title id="detailTitle" text="월마감 AI 리포트" class="custom-mg-title sapUiSmallMarginBegin" visible="{= !${uiModel>/edit}}"/> -->
+                    <Button id="aiAgentButton" icon="./resource/icon/ai_agent/report.png" text="보고서 에이전트" type="Neutral" class="custom-button-color" width="15%"/>
+                    <ToolbarSpacer/>
+                     <!-- <HBox width="200px" alignContent="Center" alignItems="Center" justifyContent="Center" class="custom-ai-report-box" visible="true">
+                          <Select width="100%" id="selectType" forceSelection="true" items="{
+                                path: '/GetCodeItemView(category=\'ai_report_type\')/Set'
+                            }"  change="onSelectTypeChange" >
+                            <core:Item key="{value}" text="{name}" />
+                        </Select>
+                    </HBox> -->
+                    <HBox width="200px" alignContent="Center" alignItems="Center" justifyContent="Center" class="custom-ai-report-box" >
+                        <Select items="{path:'selectModel>/'}" change=".onSelectOrg" selectedKey="{uiModel>/orgId}"  id="selectOrg">
+                            <core:Item key="{selectModel>org_id}" text="{selectModel>org_name}">
+                            </core:Item>
+                        </Select>
+                    </HBox>
+                    <HBox width="200px" alignContent="Center" alignItems="Center" justifyContent="Center" class="custom-ai-report-box" visible="true">
+                        <DatePicker id="datePicker" fieldGroupIds="Search,Required" value="{
+                            path: 'uiModel>/date',
+                            type: 'sap.ui.model.type.Date',
+                            formatOptions: {
+                                format: 'yyyyMM',
+                                pattern: 'yyyy-MM'
+                            }
+                        }" change="onDateChange"/>
+                    </HBox>
+                    <Button text="PDF 다운로드" id="pdfDownload" class="custom-text-semibold" icon="sap-icon://pdf-attachment" type="Neutral" press="onPDF" enabled="{uiModel>/bPdfFlag}" busy="{uiModel>/busyFlag}" busyIndicatorDelay="0"/>
+                </OverflowToolbar>
+            </form:SimpleForm>
+            <NavContainer id="navCon" height="90%" navigationFinished="onNavFinished">
+                <mvc:XMLView viewName="bix.ai.list.view.AllMonthly" id="all" height="100%" visible="false" />
+                <mvc:XMLView viewName="bix.ai.list.view.DeliveryMonthly" id="delivery" height="100%" visible="false" />
+                <mvc:XMLView viewName="bix.ai.list.view.AccountMonthly" id="account"  height="100%" visible="false" />
+            </NavContainer>
+        </content>
+        <footer>
+            <OverflowToolbar style="Clear" class="sapUiTinyMargin custom-mg-footer">
+                <ToolbarSpacer />
+                <Button class="custom-mg-btn" icon="sap-icon://cancel" text="{i18n>cancel}" tooltip="{i18n>cancel}" press=".onCancel">
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

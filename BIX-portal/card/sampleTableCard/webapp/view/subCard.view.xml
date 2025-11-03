@@ -1,0 +1,201 @@
+<mvc:View
+    controllerName="bix.card.<cardname>.controller.<subCardName>""
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:tnt="sap.tnt"
+    width="100%"
+    height="100%"
+    displayBlock="true"
+    busyIndicatorDelay="0"
+>
+    <table:Table
+        id="tableId"
+        rows="{path:'/'}"
+        class="custom-table-container custom-table-header custom-table-body custom-pl-detail-table custom-uiTable-selection custom-inherit-height"
+        selectionMode="Single"
+        selectionBehavior="RowOnly"
+        rowsUpdated=".onRowsUpdated"
+        rowSelectionChange=".onRowSelectionChange"
+        fixedColumnCount="2"
+        busyIndicatorDelay="0"
+        visibleRowCountMode="Auto"
+        noData=" "
+    >
+        <table:layoutData>
+            <FlexItemData growFactor="1" />
+        </table:layoutData>
+
+        <table:columns>
+            <!-- 제목 컬럼 -->
+            <table:Column
+                hAlign="Center"
+                width="10rem"
+                resizable="true"
+            >
+                <Label
+                    text="Account"
+                    wrapping="true"
+                />
+                <table:template>
+                    <Text
+                        emptyIndicatorMode="On"
+                        text="{name 컬렴(수정)}"
+                        tooltip="{name 컬렴(수정)}"
+                        wrapping="false"
+                        width="100%"
+                        textAlign="Begin"
+                    />
+                </table:template>
+                <!-- 병합하는 컬럼에 삽입 필요 -->
+                <table:customData>
+                    <core:CustomData
+                        key="mergeKey"
+                        value="name 컬렴(수정)"
+                    />
+                </table:customData>
+            </table:Column>
+            <!-- 기본형 컬럼 -->
+            <table:Column
+                hAlign="Center"
+                width="7rem"
+                resizable="true"            
+            >
+                <Label
+                    text="컬럼명(수정)"
+                    wrapping="true"
+                />
+                <table:template>
+                    <Text
+                        emptyIndicatorMode="On"
+                        text="{
+                            parts:[ 
+                                {path:'value(수정)', targetType: 'any'}, 
+                                {value:''}, 
+                                {path:'type',  targetType: 'any'},
+                                {value:'target'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                        tooltip="{
+                            parts:[ 
+                                {path:'value(수정)', targetType: 'any'}, 
+                                {value:''},
+                                {path:'type',  targetType: 'any'},
+                                {value:'targetTooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                            }"
+                        wrapping="false"
+                        width="100%"
+                        textAlign="End"
+                    />
+                </table:template>
+            </table:Column>
+            <!-- 제목 컬럼 2행 짜리 첫째 컬럼 병합 2번째 컬럼 분류 -->
+            <table:Column
+                hAlign="Center"
+                headerSpan="병합 컬럼 열 갯수(수정)"
+                resizable="true"                
+                width="7rem"
+            >
+                <table:multiLabels>
+                    <Label
+                        text="병합 컬럼 명(수정)"
+                        wrapping="true"
+                    />
+                    <Label
+                        text="세부 컬럼 명(수정)"
+                        textAlign="Center"
+                        width="100%"
+                    />
+                </table:multiLabels>
+                <table:template>
+                    <Text
+                        emptyIndicatorMode="On"
+                        text="{
+                            parts:[ 
+                                {path:'value(수정)', targetType: 'any'}, 
+                                {value:''}, 
+                                {path:'type',  targetType: 'any'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                        tooltip="{
+                            parts:[                                             
+                                {path:'value(수정)', targetType: 'any'},                                             
+                                {value:''},
+                                {path:'type',  targetType: 'any'},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                        wrapping="false"
+                        width="100%"
+                        textAlign="End"
+                    />
+                </table:template>
+            </table:Column>
+
+            
+            <!-- 특수 컬럼 -->
+            <table:Column
+                hAlign="Center"
+                width="7rem"
+                resizable="true"
+            >
+                <table:multiLabels>
+                    <Label
+                        text="컬럼 병합 명(수정)"
+                        wrapping="true"
+                    />
+                    <Label
+                        text="세부 명(수정)"
+                        textAlign="Center"
+                        width="100%"
+                    />
+                </table:multiLabels>
+                <!-- 수치관련 상승일 경우 +수치(파란색) 하락일경우 △수치(빨간색) 사용용 컬럼-->
+                <table:template>
+                    <tnt:InfoLabel
+                        text="{
+                            parts:[ 
+                                {path:'비교 value(수정)', targetType: 'any'},                                                 
+                                {path:'기준 value(수정)', targetType: 'any'},                                                 
+                                {path:'type',  targetType: 'any'},
+                                {value:'infoLabel'}
+                            ],
+                            formatter: '.onFormatValue'
+                        }"
+                        tooltip="{
+                            parts:[                                             
+                                {path:'비교 value(수정)', targetType: 'any'},                                             
+                                {path:'기준 value(수정)', targetType: 'any'},
+                                {path:'type',  targetType: 'any'},
+                                {value:'tooltip'}
+                            ],
+                            formatter: '.onFormatValue'                                
+                        }"
+                        colorScheme="{
+                            parts: [
+                                {path: '비교 value(수정)', targetType: 'any' },
+                                {path: '기준 value(수정)', targetType: 'any' },
+                                {value: ''}
+                            ],
+                            formatter: '.onFormatInfoLabel'}"
+                        icon="{
+                            parts: [
+                                {path: '비교 value(수정)', targetType: 'any' },
+                                {path: '기준 value(수정)', targetType: 'any' },
+                                {value: 'icon'}
+                            ],
+                            formatter: '.onFormatInfoLabel'}"
+                        class="custom-pl-cell-color"
+                        width="100%"
+                    />
+                </table:template>
+            </table:Column>            
+        </table:columns>
+    </table:Table>
+</mvc:View>

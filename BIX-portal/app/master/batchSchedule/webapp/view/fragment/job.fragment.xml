@@ -1,0 +1,116 @@
+
+<core:FragmentDefinition 
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    width="100%"
+	height="100%"
+	busyIndicatorDelay="0">
+
+    <Dialog id="jobDialog" class="sapUiContentPadding" draggable="true" resizable="false" showHeader="false" 
+        contentWidth="700px" contentHeight="auto">
+        <content>
+            <FlexBox width="100%" height="100%" direction="Column" fitContainer="true" >
+                <OverflowToolbar width="100%" height="3rem" style="Standard" class="custom-dialog-toolbar" >
+                    <Title text="Job 수정" class="custom-header-subtitle" />
+                    <ToolbarSpacer/>
+                    <Button id="closeButton" icon="sap-icon://decline" class="custom-button-color" />
+                </OverflowToolbar>
+
+                <form:SimpleForm 
+                    id="simpleForm"
+                    layout="ResponsiveGridLayout"
+                    editable="true">
+                    <form:content>
+                        <Text text="이름" class="custom-mg-tx" >
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M3 S12" />
+                            </layoutData>
+                        </Text>                    
+                        <Input value="{/name}">
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M9 S12" />
+                            </layoutData>
+                        </Input> 
+
+                        <Text text="설명" class="custom-mg-tx" >
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M3 S12" />
+                            </layoutData>
+                        </Text>                    
+                        <Input value="{/description}">
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M9 S12" />
+                            </layoutData>
+                        </Input> 
+
+                        <Text text="액션" class="custom-mg-tx" >
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M3 S12" />
+                            </layoutData>
+                        </Text>                    
+                        <Input value="{/action}">
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M9 S12" />
+                            </layoutData>
+                        </Input>
+
+                        <Text text="http 요청" class="custom-mg-tx" >
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M3 S12" />
+                            </layoutData>
+                        </Text>                    
+                        <Select selectedKey="{/httpMethod}">
+                            <core:Item key="GET" text="GET" />
+                            <core:Item key="POST" text="POST" />
+                            <core:Item key="DELETE" text="DELETE" />
+                            <core:Item key="PUT" text="PUT" />
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M9 S12" />
+                            </layoutData>
+                        </Select>
+
+                        <Text text="시작일" class="custom-mg-tx" >
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M3 S12" />
+                            </layoutData>
+                        </Text>                    
+                        <DateTimePicker value="{/startTime}" valueFormat="yyyy-MM-dd">
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M9 S12" />
+                            </layoutData>
+                        </DateTimePicker>
+
+                        <Text text="종료일" class="custom-mg-tx" >
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M3 S12" />
+                            </layoutData>
+                        </Text>                    
+                        <DateTimePicker value="{/startTime}" valueFormat="yyyy-MM-dd">
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M9 S12" />
+                            </layoutData>
+                        </DateTimePicker>
+
+                        <Text text="활성화" class="custom-mg-tx" >
+                            <layoutData>
+                                <layout:GridData span="XL2 L2 M3 S12" />
+                            </layoutData>
+                        </Text>                   
+                        <Switch state="{/active}" class="custom-switch" >
+                            <layoutData>
+                                <layout:GridData span="XL10 L10 M9 S12" />
+                            </layoutData>
+                        </Switch>
+                    </form:content>
+                </form:SimpleForm>
+
+				<FlexBox width="100%" direction="Row" justifyContent="End" fitContainer="true" >
+					<Button id="saveButton" width="auto" type="Emphasized" text="저장" class="custom-button-color custom-button-size sapUiTinyMarginBegin" />
+					<Button id="cancelButton" width="auto" type="Ghost" text="취소" class="custom-button-color custom-button-size sapUiTinyMarginBegin" />
+				</FlexBox>
+            </FlexBox>
+        </content>
+    </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,51 @@
+<core:FragmentDefinition 
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"  
+    xmlns:table="sap.ui.table"  
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+>
+    
+
+    <Dialog class="sapUiContentPadding" contentWidth="10%" >
+
+    <customHeader>
+			<OverflowToolbar>
+				<content>
+					<Title text="엑셀 다운로드"/>
+					<ToolbarSpacer/>
+				</content>
+			</OverflowToolbar>
+	</customHeader>
+    
+        <content>
+            <VBox>
+                <table:Table
+                    id="excelExportSelect"
+                    class="custom-selection-uiTable  highlight-custom"
+                    rows="{excelList>/}"
+                    selectionMode="MultiToggle"
+                    fieldGroupIds="downloadTable"
+                >                    
+
+                    <table:columns>
+                        <table:Column>
+                            <Label text="마감년월" textAlign="Center" width="100%"/>
+                            <table:template>
+                                <Text text="{excelList>date}" textAlign="Center" width="100%"/>
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+                    
+                </table:Table>
+            </VBox>
+        </content>
+        <footer>
+            <OverflowToolbar height="3rem">
+                <ToolbarSpacer/>
+                <Button icon="sap-icon://download" text="엑셀 Export" press=".onExcelDownloadDialogButton($event,'Export')" class="custom-mg-small-btn" />
+                <Button type="Ghost" text="취소" press=".onExcelDownloadDialogButton($event,'Close')"/>
+            </OverflowToolbar>
+        </footer>
+    </Dialog>
+    
+</core:FragmentDefinition>

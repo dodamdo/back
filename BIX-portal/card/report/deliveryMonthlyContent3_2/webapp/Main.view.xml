@@ -1,0 +1,16 @@
+<mvc:View controllerName="bix.card.report.deliveryMonthlyContent3_2.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    height="100%"
+    width="100%"
+    displayBlock="true">
+    <VBox id="cardContent"
+          class="custom-ai-report-test-delivery-content3_2-container">
+        <VBox width="100%">
+            <Text text="{LLMModel>/title}" 
+                  class="custom-ai-report-review-header sapUiTinyMarginBegin" />
+            <FormattedText htmlText="{LLMModel>/full}"
+                          class="custom-ai-report-review-content sapUiTinyMarginBegin" />
+        </VBox>
+    </VBox>
+</mvc:View>
